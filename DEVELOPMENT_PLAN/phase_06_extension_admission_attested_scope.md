@@ -35,7 +35,7 @@ predecessor is [Phase 5](phase_05_substrates_lanes_image_recipe.md).
 
 ## Phase Status
 
-⏸️ Blocked — NOT VALIDATED.
+🔄 Active — NOT VALIDATED.
 
 An earlier verifier accepted [Phase 5](phase_05_substrates_lanes_image_recipe.md) and activated this phase.
 The missing inherited legacy analyzer/evidence join subsequently caused receipt revocation and a
@@ -189,7 +189,7 @@ negative: case:UnboundCapability | input=same app and need in a recompiled unlin
 negative: case:LaneUnavailable | input=cuda request with only cpu lanes | tag=LaneUnavailable | stage=lower
 negative: case:AstEvasion | input=located native AST or pragma node | tag=AstEvasion | stage=extension-astcheck
 negative: case:UnattestedScope | input=unlabeled object | tag=UnattestedScope | stage=render
-mutants: stages=Amoebius.Extension.Spec,Amoebius.Extension.Linked,Amoebius.Extension.AstCheck,Amoebius.Scope.Attested,Amoebius.Extension.Calculi,Amoebius.Dsl.Lower per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Extension.Spec:extensions.spec.,Amoebius.Extension.Linked:extensions.graph.,Amoebius.Extension.AstCheck:astcheck.,Amoebius.Scope.Attested:scope.,Amoebius.Extension.Calculi:workflow.,Amoebius.Dsl.Lower:extensions.lower.
+mutants: stages=Amoebius.Extension.Spec,Amoebius.Extension.Linked,Amoebius.Extension.AstCheck,Amoebius.Scope.Attested,Amoebius.Extension.Calculi,Amoebius.Dsl.Lower per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Extension.Spec:extensions.,Amoebius.Extension.Spec:astcheck.,Amoebius.Extension.Spec:scope.,Amoebius.Extension.Spec:workflow.,Amoebius.Extension.Spec:case:,Amoebius.Extension.Spec:runtime.,Amoebius.Extension.Spec:lower.,Amoebius.Extension.Spec:bake.,Amoebius.Extension.Spec:build-argv.,Amoebius.Extension.Spec:recipe.,Amoebius.Extension.Spec:chain.,Amoebius.Extension.Spec:claims.,Amoebius.Extension.Spec:consume.,Amoebius.Extension.Spec:decode.,Amoebius.Extension.Spec:dry-run.,Amoebius.Extension.Spec:endpoint.,Amoebius.Extension.Spec:fake-apply.,Amoebius.Extension.Spec:freeze.,Amoebius.Extension.Spec:lanes.,Amoebius.Extension.Spec:pipeline.,Amoebius.Extension.Spec:plan.,Amoebius.Extension.Spec:provision.,Amoebius.Extension.Spec:render.,Amoebius.Extension.Spec:substrates.,Amoebius.Extension.Linked:extensions.,Amoebius.Extension.Linked:astcheck.,Amoebius.Extension.Linked:scope.,Amoebius.Extension.Linked:workflow.,Amoebius.Extension.Linked:case:,Amoebius.Extension.Linked:runtime.,Amoebius.Extension.Linked:lower.,Amoebius.Extension.Linked:bake.,Amoebius.Extension.Linked:build-argv.,Amoebius.Extension.Linked:recipe.,Amoebius.Extension.Linked:chain.,Amoebius.Extension.Linked:claims.,Amoebius.Extension.Linked:consume.,Amoebius.Extension.Linked:decode.,Amoebius.Extension.Linked:dry-run.,Amoebius.Extension.Linked:endpoint.,Amoebius.Extension.Linked:fake-apply.,Amoebius.Extension.Linked:freeze.,Amoebius.Extension.Linked:lanes.,Amoebius.Extension.Linked:pipeline.,Amoebius.Extension.Linked:plan.,Amoebius.Extension.Linked:provision.,Amoebius.Extension.Linked:render.,Amoebius.Extension.Linked:substrates.,Amoebius.Scope.Attested:extensions.,Amoebius.Scope.Attested:astcheck.,Amoebius.Scope.Attested:scope.,Amoebius.Scope.Attested:workflow.,Amoebius.Scope.Attested:case:,Amoebius.Scope.Attested:runtime.,Amoebius.Scope.Attested:lower.,Amoebius.Scope.Attested:bake.,Amoebius.Scope.Attested:build-argv.,Amoebius.Scope.Attested:recipe.,Amoebius.Scope.Attested:chain.,Amoebius.Scope.Attested:claims.,Amoebius.Scope.Attested:consume.,Amoebius.Scope.Attested:decode.,Amoebius.Scope.Attested:dry-run.,Amoebius.Scope.Attested:endpoint.,Amoebius.Scope.Attested:fake-apply.,Amoebius.Scope.Attested:freeze.,Amoebius.Scope.Attested:lanes.,Amoebius.Scope.Attested:pipeline.,Amoebius.Scope.Attested:plan.,Amoebius.Scope.Attested:provision.,Amoebius.Scope.Attested:render.,Amoebius.Scope.Attested:substrates.,Amoebius.Extension.Calculi:extensions.,Amoebius.Extension.Calculi:astcheck.,Amoebius.Extension.Calculi:scope.,Amoebius.Extension.Calculi:workflow.,Amoebius.Extension.Calculi:case:,Amoebius.Extension.Calculi:runtime.,Amoebius.Extension.Calculi:lower.,Amoebius.Extension.Calculi:bake.,Amoebius.Extension.Calculi:build-argv.,Amoebius.Extension.Calculi:recipe.,Amoebius.Extension.Calculi:chain.,Amoebius.Extension.Calculi:claims.,Amoebius.Extension.Calculi:consume.,Amoebius.Extension.Calculi:decode.,Amoebius.Extension.Calculi:dry-run.,Amoebius.Extension.Calculi:endpoint.,Amoebius.Extension.Calculi:fake-apply.,Amoebius.Extension.Calculi:freeze.,Amoebius.Extension.Calculi:lanes.,Amoebius.Extension.Calculi:pipeline.,Amoebius.Extension.Calculi:plan.,Amoebius.Extension.Calculi:provision.,Amoebius.Extension.Calculi:render.,Amoebius.Extension.Calculi:substrates.,Amoebius.Dsl.Lower:extensions.,Amoebius.Dsl.Lower:astcheck.,Amoebius.Dsl.Lower:scope.,Amoebius.Dsl.Lower:workflow.,Amoebius.Dsl.Lower:case:,Amoebius.Dsl.Lower:runtime.,Amoebius.Dsl.Lower:lower.,Amoebius.Dsl.Lower:bake.,Amoebius.Dsl.Lower:build-argv.,Amoebius.Dsl.Lower:recipe.,Amoebius.Dsl.Lower:chain.,Amoebius.Dsl.Lower:claims.,Amoebius.Dsl.Lower:consume.,Amoebius.Dsl.Lower:decode.,Amoebius.Dsl.Lower:dry-run.,Amoebius.Dsl.Lower:endpoint.,Amoebius.Dsl.Lower:fake-apply.,Amoebius.Dsl.Lower:freeze.,Amoebius.Dsl.Lower:lanes.,Amoebius.Dsl.Lower:pipeline.,Amoebius.Dsl.Lower:plan.,Amoebius.Dsl.Lower:provision.,Amoebius.Dsl.Lower:render.,Amoebius.Dsl.Lower:substrates.,Amoebius.Extension.AstCheck:astcheck.,Amoebius.Extension.AstCheck:case:
 binary-fact: command=compile --input {input} --out {run}/compiled | input=root.dhall | perturbation=source-sibling(Amoebius.Extension.Linked.linkedExtensions then=staged(pre=render-examples --example infernix-linked --output {input} post=apply --executor fake --input {input} --out {run}/applied;astcheck --source-root {run}/compiled/admitted-source --owner-input {input} --out {run}/astcheck-verdict.tsv then=sentinel-to-nonce(0b5e17e11a0c0ffee0de1e9a7e5ba5ed))) | outputs={run}/compiled/decoded.dump,{run}/compiled/manifest.json,{run}/compiled/extensions.tsv,{run}/compiled/scope.tsv,{run}/compiled/workflow.tsv,{run}/astcheck-verdict.tsv,{run}/applied/fake/stdin.combined,{run}/sibling/compiled/refusal.tsv,{run}/sibling/witness.tsv
 spine-fact: rendered=compiled/manifest.json | stages=freeze,decode,lower,recipe,bake,plan,provision,attest,render,extension-chain,dry-run,fake-apply | applied-digest=applied/fake/applied.sha256
 substrate: none
@@ -204,7 +204,7 @@ documentation checker refuses a block that differs from it. Execution evidence r
 |---|---|
 | `Claim` | The infernix corpus example, rewritten by the runner with a nonce, passes through `amoebius compile` and `amoebius apply --executor fake` with infernix as one `ExtensionSpec` in `LinkedExtensions`. The unlinked twin is refused as `UnboundCapability` at the exact app; the Cuda-on-cpu twin is refused as `LaneUnavailable`; every evasion form is rejected by AST node; every object carries an attested scope. Children and UI are excluded. |
 | `Subject` | The six modules named in the gate specification, every one inside the closure of `executable amoebius`. `Amoebius.Dsl.Lower` is re-subjected because binding now resolves needs against the linked set. |
-| `Command` | Future public spelling is `pb validate phase 06`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 06`; then `amoebius-validate accept --phase 06` records the receipt and applies one phase's status patch. The runner spawns the shipped `amoebius` binary as a child for `render-examples`, `compile`, `astcheck`, and `apply --executor fake`. |
+| `Command` | Future public spelling is `pb validate phase 06`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 06`, which records the receipt and applies one phase's status patch; `preview` is optional and mints nothing, and a red run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run. The runner spawns the shipped `amoebius` binary as a child for `render-examples`, `compile`, `astcheck`, and `apply --executor fake`. |
 | `Oracle` | `test/oracle/dsl/ExtensionsOracleMain.hs` selects the extended independent contract, including the predecessor corpus and every extension section; missing required boundary rows refuse. It parses the decoded dump, manifest, astcheck verdict and fake stdin from literal expectations and depends on no `amoebius` library. |
 | `Positive controls` | Every accepted corpus example renders provider objects equal to its oracle row; the fake's stdin byte-equals the compile output; the nonce is recovered from all outputs; the admitted extension surface passes the AST checker with an empty rejection list. |
 | `Paired negatives` | `UnboundCapability` refused at the exact app with the linked twin accepted; `LaneUnavailable` refused at lowering with the cuda sibling accepted; each named evasion form rejected at its AST node with the admitted twin accepted; `UnattestedScope` refused at the constructor with the attested twin accepted. |
@@ -215,11 +215,11 @@ documentation checker refuses a block that differs from it. Execution evidence r
 | `Authority/bypass` | `SUBJECT-NOT-SHIPPED` refuses a subject outside the executable's closure; the oracle stanza's hygiene refuses a product dependency; `Scope` has no constructor outside `attest`, `LinkedExtensions` is built only at link time, and the checker is not bypassable by a string-built identifier, each checked by a compile-negative or refused twin. |
 | `Freshness` | A unique run root; a fresh render every run; the verifier digest equals the seed's; opening and closing source identities are equal. |
 | `Qualification` | The generated-mutant matrix over the six subject modules and the evasion-form matrix over the AST checker precede the clean candidate in the same run. |
-| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-06/**` and is absent afterward; the kernel ratchet is recorded. |
+| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-06/**` and is absent afterward; the kernel ratchet is recorded. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-06/**`, which no gate reads and no candidate admits. |
 | `Legacy closure` | `LTD-DSL-005`, `LTD-DSL-007`, and `LTD-DSL-008` close here. |
 | `Predecessor` | The Phase 5 receipt in certification generation 2, chained by the digest of Phase 5's product closure plus the verifier and governance digests. |
-| `Residue` | Phases 7 through 9 and every phase from 50 onward remain explicit limitations; the parked calculi that no subject links remain visible under `LTD-LIB-001` until Phase 9 decides them; `LTD-HELPER-001` remains visible until Phase 50. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | Phases 7 through 9 and every phase from 10 onward remain explicit limitations; the parked calculi that no subject links remain visible under `LTD-LIB-001` until Phase 9 decides them; `LTD-HELPER-001` remains visible until Phase 10. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -234,9 +234,9 @@ documentation checker refuses a block that differs from it. Execution evidence r
 
 ## Sprints
 
-## Sprint 6.1: The extension-spec library and LinkedExtensions ⏸️
+## Sprint 6.1: The extension-spec library and LinkedExtensions 🔄
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Active — NOT VALIDATED
 **Implementation**: `src/extension-spec/Amoebius/Extension/Spec.hs`, `src/extension-capabilities/Amoebius/Extension/Capability.hs`, and `src/extension-link/Amoebius/Extension/Linked.hs`
 **Blocked by**: [Phase 5](phase_05_substrates_lanes_image_recipe.md) gate pass
 **Independent Validation**: `ExtensionSpec` is one record with its provided capabilities, required capabilities, shapes, and engine runtime, and infernix is one value of it. `LinkedExtensions` is built at link time from the values the executable names, and binding a need against it yields the provider objects of the oracle row. An app whose need no linked value provides is refused as `UnboundCapability` at the exact app with the linked twin accepted.
@@ -388,8 +388,9 @@ Author the specification the runner executes for this phase.
 
 ### Validation
 
-Run `preview phase 06` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 06`, which must find every row green and record exactly one phase's patch; a red
+run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
@@ -397,7 +398,7 @@ The runtime and scope oracle rows, generic source-sibling rebuild boundary, exte
 build transport are implemented. The source delta was promoted with status and archive bytes preserved.
 Completion requires the authenticated legacy analyzer repair, then separate complete gates and mechanical
 acceptance for every numerical predecessor at the final source. Only then may the complete
-`preview phase 06` and `accept` run; the component observations above supply no phase receipt.
+`accept --phase 06` run; the component observations above supply no phase receipt.
 
 ## Documentation Requirements
 

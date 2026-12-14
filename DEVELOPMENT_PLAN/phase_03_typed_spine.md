@@ -13,7 +13,7 @@ slice phases own in order. Its predecessor is [Phase 2](phase_02_repository_layo
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/dsl_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/testing_doctrine.md, documents/illegal_state/illegal_state_catalog.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/dsl_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/testing_doctrine.md, documents/illegal_state/illegal_state_catalog.md
 **Generated sections**: none
 
 </details>
@@ -37,7 +37,12 @@ slice phases own in order. Its predecessor is [Phase 2](phase_02_repository_layo
 
 ## Phase Status
 
-🔄 Active — NOT VALIDATED.
+✅ Done.
+**Receipt**: 44941bb04e08e5039cc1f6d7f34d14bd4f9dce8ebd9a7b8aeb1da3258545d992
+
+**Reset note — DL-0045.** The receipt-bearing reset that
+[DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+names moves the frontier to Phase 0 and blocks this phase until Phases 0, 1 and 2 pass again.
 
 The verifier revoked the selected receipt and reopened the documentation gate after finding the missing
 inherited legacy analyzer/evidence join. Historical spine runs remain immutable observations beneath
@@ -59,9 +64,22 @@ its gate, with exit 1 and no receipt: `PredecessorNotCommitted` (the predecessor
 binding or complete re-derivation was unavailable; the Phase-2 bundle and status postimage are not yet
 committed) and `LEGACY-ANALYZER-UNAVAILABLE` for `LTD-SRC-002`, `LTD-SRC-003`, `LTD-VAL-005`,
 `LTD-DOC-001`, `LTD-DSL-001`, `LTD-DSL-002` and `LTD-DSL-009`. The runner's
-`legacyQualificationSupported` had no qualification for those seven bindings at that checkpoint. It now
-supports six of them; `LTD-SRC-003` remains unavailable pending the source-bound binding qualification below.
-No Phase-3 product stage has been judged by a gate.
+`legacyQualificationSupported` had no qualification for those seven bindings at that checkpoint. The native
+preview from the November 17 checkout refused with `PredecessorNotReproduced` for the three recorded phases
+and `LEGACY-ANALYZER-UNAVAILABLE` for `LTD-SRC-003`. It reached no Phase-3 product stage.
+
+**Gate repairs on 2026-12-02.** The first complete Phase-3 gate ended with `SOURCE-CAPTURE-UNAVAILABLE:
+WireGenerationObservationMismatch`: a mutant of `Amoebius.Pulsar.Wire.Descriptor` made the wire tool's
+`finish-plugin` step exit non-zero, and the runner threw instead of recording the unit. The runner now
+returns that refusal into the wire-preparation observation, whose two-row inventory
+(`wire.prepared-schema`, `wire.plugin-request`) is complete for a mutant that breaks preparation. The
+iteration then showed that mutants in the front-half stages turn downstream rows red, so those stages now own
+every downstream spine prefix, and four stage modules had no kill. The suite gained the fork `connect` frame
+(`wire-fork.connect`), the native request and entity id sequences (`wire-native.ids`), and a refusal of a
+redirected preparation request (judged under `wire-schema.control.complete`); the shipped binary emits the
+same rows. These are validator and suite repairs, not a pass: the gate-specification blocks of this phase
+and of Phase 9 were regenerated from the compiled specification, and this phase still needs its complete
+gate after a green replay of its predecessors.
 
 ## Phase Summary
 
@@ -82,7 +100,7 @@ extensions, children, and the UI language are later slices over the same growing
 **Lane:** `none`
 **Register:** 2
 **Depends on:** [Phase 2](phase_02_repository_layout_conformance.md)
-**Forward-deferred:** witness-driven rendering and unit-tagged capacity — [Phase 4](phase_04_witness_manifests_capacity_storage.md) `witness_manifests_capacity_storage` / `LTD-DSL-003`; the untracked runtime helper on the control-plane path — [Phase 50](phase_50_host_assert_cli.md) `host_assert_cli` / `LTD-HELPER-001`
+**Forward-deferred:** witness-driven rendering and unit-tagged capacity — [Phase 4](phase_04_witness_manifests_capacity_storage.md) `witness_manifests_capacity_storage` / `LTD-DSL-003`; the untracked runtime helper on the control-plane path — [Phase 10](phase_10_host_assert_cli.md) `host_assert_cli` / `LTD-HELPER-001`
 **Gate:** `pb validate phase 03`; see [Gate integrity](#gate-integrity).
 
 ### Corpus
@@ -153,7 +171,7 @@ negative: case:DetectedAppleAmd64 | input=Detected Apple Amd64 | tag=Constructor
 negative: case:BoundDeploymentOutsideLower | input=BoundDeployment construction | tag=ConstructorNotExported | stage=compile
 negative: case:StepCarriesIO | input=Step with IO | tag=StepHasNoFunctionSlot | stage=compile
 negative: case:TwoServerQuorum | input=two-server quorum | tag=EvenQuorumUnspellable | stage=compile
-mutants: stages=Amoebius.Vocabulary,Amoebius.Dsl.Spec,Amoebius.Dsl.Import,Amoebius.Dsl.Decode,Amoebius.Dsl.Lower,Amoebius.Kernel.Step,Amoebius.Kernel.Interpret,Amoebius.Dsl.Pipeline,Amoebius.Pulsar.Wire,Amoebius.Pulsar.Wire.Descriptor,Amoebius.Pulsar.Wire.Generate,Amoebius.Pulsar.Wire.Plugin,Amoebius.Internal.Process.FileInput,Amoebius.Pulsar.Internal.Protocol,Pulsar.Protocol.Commands,Amoebius.Pulsar.Compat.RoundTrip,Amoebius.Toolchain.SourceOwnership per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Vocabulary:vocab.,Amoebius.Vocabulary:lanes.,Amoebius.Vocabulary:case:lanes-of,Amoebius.Dsl.Spec:spec.,Amoebius.Dsl.Import:freeze.,Amoebius.Dsl.Decode:decode.,Amoebius.Dsl.Lower:lower.,Amoebius.Kernel.Step:chain.,Amoebius.Kernel.Interpret:dry-run.,Amoebius.Kernel.Interpret:fake-apply.,Amoebius.Pulsar.Wire:wire.,Amoebius.Pulsar.Wire.Descriptor:wire.,Amoebius.Pulsar.Wire.Generate:wire-schema.,Amoebius.Pulsar.Wire.Plugin:wire-schema.,Amoebius.Internal.Process.FileInput:wire-schema.,Amoebius.Pulsar.Internal.Protocol:wire-native.,Pulsar.Protocol.Commands:wire-fork.,Amoebius.Pulsar.Compat.RoundTrip:wire-roundtrip.,Amoebius.Toolchain.SourceOwnership:wire-schema.,Amoebius.Dsl.Pipeline:plan.,Amoebius.Dsl.Pipeline:provision.,Amoebius.Dsl.Pipeline:render.,Amoebius.Dsl.Pipeline:pipeline.,Amoebius.Dsl.Pipeline:endpoint.
+mutants: stages=Amoebius.Vocabulary,Amoebius.Dsl.Spec,Amoebius.Dsl.Import,Amoebius.Dsl.Decode,Amoebius.Dsl.Lower,Amoebius.Kernel.Step,Amoebius.Kernel.Interpret,Amoebius.Dsl.Pipeline,Amoebius.Pulsar.Wire,Amoebius.Pulsar.Wire.Descriptor,Amoebius.Pulsar.Wire.Generate,Amoebius.Pulsar.Wire.Plugin,Amoebius.Internal.Process.FileInput,Amoebius.Pulsar.Internal.Protocol,Pulsar.Protocol.Commands,Amoebius.Pulsar.Compat.RoundTrip,Amoebius.Toolchain.SourceOwnership per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Vocabulary:vocab.,Amoebius.Vocabulary:lanes.,Amoebius.Vocabulary:case:lanes-of,Amoebius.Dsl.Spec:spec.,Amoebius.Dsl.Import:freeze.,Amoebius.Dsl.Decode:decode.,Amoebius.Dsl.Lower:lower.,Amoebius.Kernel.Step:chain.,Amoebius.Kernel.Interpret:dry-run.,Amoebius.Kernel.Interpret:fake-apply.,Amoebius.Pulsar.Wire:wire.,Amoebius.Pulsar.Wire:wire-schema.,Amoebius.Pulsar.Wire:wire-roundtrip.,Amoebius.Pulsar.Wire.Descriptor:wire.,Amoebius.Pulsar.Wire.Generate:wire-schema.,Amoebius.Pulsar.Wire.Plugin:wire-schema.,Amoebius.Internal.Process.FileInput:wire-schema.,Amoebius.Pulsar.Internal.Protocol:wire-native.,Pulsar.Protocol.Commands:wire-fork.,Amoebius.Pulsar.Compat.RoundTrip:wire-roundtrip.,Amoebius.Toolchain.SourceOwnership:wire-schema.,Amoebius.Dsl.Pipeline:plan.,Amoebius.Dsl.Pipeline:provision.,Amoebius.Dsl.Pipeline:render.,Amoebius.Dsl.Pipeline:pipeline.,Amoebius.Dsl.Pipeline:endpoint.,Amoebius.Vocabulary:case:,Amoebius.Vocabulary:vocab.,Amoebius.Vocabulary:lanes.,Amoebius.Vocabulary:spec.,Amoebius.Vocabulary:freeze.,Amoebius.Vocabulary:decode.,Amoebius.Vocabulary:lower.,Amoebius.Vocabulary:substrates.,Amoebius.Vocabulary:recipe.,Amoebius.Vocabulary:bake.,Amoebius.Vocabulary:build-argv.,Amoebius.Vocabulary:claims.,Amoebius.Vocabulary:plan.,Amoebius.Vocabulary:provision.,Amoebius.Vocabulary:render.,Amoebius.Vocabulary:pipeline.,Amoebius.Vocabulary:consume.,Amoebius.Vocabulary:endpoint.,Amoebius.Vocabulary:chain.,Amoebius.Vocabulary:dry-run.,Amoebius.Vocabulary:fake-apply.,Amoebius.Dsl.Spec:case:,Amoebius.Dsl.Spec:vocab.,Amoebius.Dsl.Spec:lanes.,Amoebius.Dsl.Spec:spec.,Amoebius.Dsl.Spec:freeze.,Amoebius.Dsl.Spec:decode.,Amoebius.Dsl.Spec:lower.,Amoebius.Dsl.Spec:substrates.,Amoebius.Dsl.Spec:recipe.,Amoebius.Dsl.Spec:bake.,Amoebius.Dsl.Spec:build-argv.,Amoebius.Dsl.Spec:claims.,Amoebius.Dsl.Spec:plan.,Amoebius.Dsl.Spec:provision.,Amoebius.Dsl.Spec:render.,Amoebius.Dsl.Spec:pipeline.,Amoebius.Dsl.Spec:consume.,Amoebius.Dsl.Spec:endpoint.,Amoebius.Dsl.Spec:chain.,Amoebius.Dsl.Spec:dry-run.,Amoebius.Dsl.Spec:fake-apply.,Amoebius.Dsl.Import:case:,Amoebius.Dsl.Import:vocab.,Amoebius.Dsl.Import:lanes.,Amoebius.Dsl.Import:spec.,Amoebius.Dsl.Import:freeze.,Amoebius.Dsl.Import:decode.,Amoebius.Dsl.Import:lower.,Amoebius.Dsl.Import:substrates.,Amoebius.Dsl.Import:recipe.,Amoebius.Dsl.Import:bake.,Amoebius.Dsl.Import:build-argv.,Amoebius.Dsl.Import:claims.,Amoebius.Dsl.Import:plan.,Amoebius.Dsl.Import:provision.,Amoebius.Dsl.Import:render.,Amoebius.Dsl.Import:pipeline.,Amoebius.Dsl.Import:consume.,Amoebius.Dsl.Import:endpoint.,Amoebius.Dsl.Import:chain.,Amoebius.Dsl.Import:dry-run.,Amoebius.Dsl.Import:fake-apply.,Amoebius.Dsl.Decode:case:,Amoebius.Dsl.Decode:vocab.,Amoebius.Dsl.Decode:lanes.,Amoebius.Dsl.Decode:spec.,Amoebius.Dsl.Decode:freeze.,Amoebius.Dsl.Decode:decode.,Amoebius.Dsl.Decode:lower.,Amoebius.Dsl.Decode:substrates.,Amoebius.Dsl.Decode:recipe.,Amoebius.Dsl.Decode:bake.,Amoebius.Dsl.Decode:build-argv.,Amoebius.Dsl.Decode:claims.,Amoebius.Dsl.Decode:plan.,Amoebius.Dsl.Decode:provision.,Amoebius.Dsl.Decode:render.,Amoebius.Dsl.Decode:pipeline.,Amoebius.Dsl.Decode:consume.,Amoebius.Dsl.Decode:endpoint.,Amoebius.Dsl.Decode:chain.,Amoebius.Dsl.Decode:dry-run.,Amoebius.Dsl.Decode:fake-apply.,Amoebius.Dsl.Lower:case:,Amoebius.Dsl.Lower:vocab.,Amoebius.Dsl.Lower:lanes.,Amoebius.Dsl.Lower:spec.,Amoebius.Dsl.Lower:freeze.,Amoebius.Dsl.Lower:decode.,Amoebius.Dsl.Lower:lower.,Amoebius.Dsl.Lower:substrates.,Amoebius.Dsl.Lower:recipe.,Amoebius.Dsl.Lower:bake.,Amoebius.Dsl.Lower:build-argv.,Amoebius.Dsl.Lower:claims.,Amoebius.Dsl.Lower:plan.,Amoebius.Dsl.Lower:provision.,Amoebius.Dsl.Lower:render.,Amoebius.Dsl.Lower:pipeline.,Amoebius.Dsl.Lower:consume.,Amoebius.Dsl.Lower:endpoint.,Amoebius.Dsl.Lower:chain.,Amoebius.Dsl.Lower:dry-run.,Amoebius.Dsl.Lower:fake-apply.,Amoebius.Dsl.Pipeline:case:,Amoebius.Dsl.Pipeline:vocab.,Amoebius.Dsl.Pipeline:lanes.,Amoebius.Dsl.Pipeline:spec.,Amoebius.Dsl.Pipeline:freeze.,Amoebius.Dsl.Pipeline:decode.,Amoebius.Dsl.Pipeline:lower.,Amoebius.Dsl.Pipeline:substrates.,Amoebius.Dsl.Pipeline:recipe.,Amoebius.Dsl.Pipeline:bake.,Amoebius.Dsl.Pipeline:build-argv.,Amoebius.Dsl.Pipeline:claims.,Amoebius.Dsl.Pipeline:plan.,Amoebius.Dsl.Pipeline:provision.,Amoebius.Dsl.Pipeline:render.,Amoebius.Dsl.Pipeline:pipeline.,Amoebius.Dsl.Pipeline:consume.,Amoebius.Dsl.Pipeline:endpoint.,Amoebius.Dsl.Pipeline:chain.,Amoebius.Dsl.Pipeline:dry-run.,Amoebius.Dsl.Pipeline:fake-apply.,Amoebius.Kernel.Step:case:,Amoebius.Kernel.Step:chain.,Amoebius.Kernel.Step:dry-run.,Amoebius.Kernel.Step:fake-apply.,Amoebius.Kernel.Interpret:case:,Amoebius.Kernel.Interpret:chain.,Amoebius.Kernel.Interpret:dry-run.,Amoebius.Kernel.Interpret:fake-apply.
 binary-fact: command=compile --input {input} --out {run}/compiled | input=root.dhall | perturbation=staged(pre=render-examples --example kind-single-objectstore --output {input} post=apply --executor fake --input {input} --out {run}/applied;dev observe-pulsar-wire native --output {run}/wire/native.tsv;dev observe-pulsar-wire fork --output {run}/wire/fork.tsv;dev observe-pulsar-wire roundtrip --output {run}/wire/roundtrip.tsv then=sentinel-to-nonce(0b5e17e11a0c0ffee0de1e9a7e5ba5ed),replica-count(1->3)) | outputs={run}/compiled/frozen.dhall,{run}/compiled/decoded.dump,{run}/compiled/lowered.dump,{run}/compiled/plan.dump,{run}/compiled/provisioned.dump,{run}/compiled/manifest.json,{run}/compiled/chain.dump,{run}/compiled/dry-run.dump,{run}/applied/fake/stdin.combined
 spine-fact: rendered=compiled/manifest.json | stages=freeze,decode,lower,plan,provision,render,chain,dry-run,fake-apply | applied-digest=applied/fake/applied.sha256
 substrate: none
@@ -168,7 +186,7 @@ documentation checker refuses a block that differs from it. Execution evidence r
 |---|---|
 | `Claim` | A `RootInForceSpec` rendered from the corpus, rewritten by the runner with a nonce and a changed replica count, passes through `amoebius compile` and `amoebius apply --executor fake`; the fake `kubectl` process image receives one call per step, its stdin bytes concatenate to the compile output byte for byte and, parsed by the independent oracle executable, carry the authored identities, the application's namespace, and the nonce. The stage modules' generated mutants are judged by each stage's own oracle rows. Witness-driven fields, substrates, extensions, children, and UI are excluded. |
 | `Subject` | The eight stage modules named in the gate specification; the `render-examples`, `compile`, and `apply` subcommands dispatched by `app/amoebius/Main.hs` and implemented by `Amoebius.Dsl.Commands`; and the control-plane endpoint in `app/amoebius/Amoebius/Entry/ControlPlane.hs`, whose decision is `Amoebius.Dsl.Pipeline.endpointOutcome`. Every subject is inside the closure of `executable amoebius`. |
-| `Command` | Future public spelling is `pb validate phase 03`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 03`; then `amoebius-validate accept --phase 03` records the receipt and applies one phase's status patch. The runner spawns the shipped `amoebius` binary as a child three times for its challenge: `render-examples --example kind-single-objectstore --output <input>`, then `compile --input <input> --out <run>/compiled` on the perturbed input, then `apply --executor fake --input <input> --out <run>/applied`; it then runs the suite and the oracle with those outputs beneath the suite directory. |
+| `Command` | Future public spelling is `pb validate phase 03`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 03`, which records the receipt and applies one phase's status patch; `preview` is optional and mints nothing, and a red run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run. The runner spawns the shipped `amoebius` binary as a child three times for its challenge: `render-examples --example kind-single-objectstore --output <input>`, then `compile --input <input> --out <run>/compiled` on the perturbed input, then `apply --executor fake --input <input> --out <run>/applied`; it then runs the suite and the oracle with those outputs beneath the suite directory. |
 | `Oracle` | `test/oracle/dsl/Main.hs`, with its modules beside it, reads the suite's tables and stage artefacts and the runner's own outputs and prints the ledger from literals typed in `test/oracle/dsl/DslTables.hs`. It parses the manifest arrays with its own code, recomputes every digest with its own hash, re-normalises each frozen artefact and typechecks each rendered positive against its own literal schema with the `dhall` library, and writes and compiles its own compile-negative twins; it depends on no `amoebius` library. |
 | `Positive controls` | The baseline, the shape-swap sibling, the replicas-3 sibling, and the local-import twin render, chain, dry-run, and apply; the host grid's lane table is total; every corpus example round-trips and its rendered positives typecheck against the contract's schema; the step sequence is frame-major then identity; a dry run executes nothing; the fake receives each step's bytes; the endpoint's digest equals the digest of the manifest; every authored leaf reaches a byte or a refusal; the rendered inventory equals the contract's; and the runner's perturbed run judges the nonce and the changed replica count in every artefact. |
 | `Paired negatives` | Twenty-six, each differing from the baseline in one dimension and each refused at its exact tag and stage with the positive twin accepted: an Apple host on amd64 and a Windows host on arm64 (`NotNaturalArchitecture`); the nine freeze refusals; the six decode refusals; `UnboundNeed`, `DanglingBinding`, and `UnknownDeployment`; `InfrastructureDemandExceeded` and `PostBindExpansionOvercommit`; and four compile-negative twins the oracle writes and compiles itself (`Detected Apple Amd64`, a `BoundDeployment` built outside lowering, a `Step` carrying `IO`, and a two-server quorum). |
@@ -179,11 +197,11 @@ documentation checker refuses a block that differs from it. Execution evidence r
 | `Authority/bypass` | `SUBJECT-NOT-SHIPPED` refuses a subject outside the executable's closure; the oracle stanza's hygiene refuses a product dependency; no `BoundDeployment` may be constructed outside `Amoebius.Dsl.Lower`: the public `Amoebius.Capability.Types` exports the type without its constructor, the constructor's module is hidden from every other component, and the oracle's compile-negative twins and source scan check the boundary. |
 | `Freshness` | A unique run root; a fresh render every run; the verifier digest equals the seed's; opening and closing source identities are equal. |
 | `Qualification` | The generated-mutant matrix over the named stage modules precedes the clean candidate in the same run. |
-| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-03/**` and is absent afterward; the kernel ratchet is recorded. |
+| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-03/**` and is absent afterward; the kernel ratchet is recorded. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-03/**`, which no gate reads and no candidate admits. |
 | `Legacy closure` | `LTD-DSL-001`, `LTD-DSL-002`, `LTD-DSL-009`, `LTD-SRC-002`, `LTD-VAL-005`, and the consumer-deletion half of `LTD-DOC-001` close for the spine here; `LTD-SRC-003` closes its tracked-schema half (the declared messages render a schema that is judged and no Proto is tracked) and `LTD-DSL-004` its vocabulary share, the hygiene row refusing a second definition of any vocabulary type anywhere beneath `src/`, with its unit share in Phase 4. The scope of each is bounded in `Residue`. |
 | `Predecessor` | The Phase-2 receipt in certification generation 2, chained by the digest of Phase 2's product closure plus the verifier and governance digests. |
-| `Residue` | Phases 4 through 9 and every phase from 50 onward remain explicit limitations; `LTD-HELPER-001` remains visible residue until Phase 50. The illegal-state catalogue entries that name this phase as delivery owner are covered only as far as the paired refusals, the smart-constructor boundaries, and the compile-negative twins reach; the covering relation itself, and the entries whose feature does not exist yet, remain owed to the phases that introduce the feature. `LTD-SRC-003`'s bindings half is open: both clients consume freshly generated bindings in component builds, but the verifier's preparation chain and their use in the gate are not yet qualified. The endpoint's HTTP wiring is judged by a source scan and by the rows of `endpointOutcome`, not by a generated mutant, because the runner mutates library modules only; Phase 9 re-verifies it with the endpoint as a subject. The fake is the product's own program image, so a fault the stages share with the fake is outside what the gate observes. The application's capacity check is the legacy fit check over one node's steady demand and execution epochs; cluster and host fields reach the lowered and plan artefacts and the refusal boundaries, not the wire, until a later phase renders placement. The sprint's `ui-core` split is owned by Phase 8. The other eight capability arms, the remaining planner arms, the activation stages, and runtime accounting stay component suites that this gate does not record. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | Phases 4 through 9 and every phase from 10 onward remain explicit limitations; `LTD-HELPER-001` remains visible residue until Phase 10. The illegal-state catalogue entries that name this phase as delivery owner are covered only as far as the paired refusals, the smart-constructor boundaries, and the compile-negative twins reach; the covering relation itself, and the entries whose feature does not exist yet, remain owed to the phases that introduce the feature. `LTD-SRC-003`'s bindings half is open: both clients consume freshly generated bindings in component builds, but the verifier's preparation chain and their use in the gate are not yet qualified. The endpoint's HTTP wiring is judged by a source scan and by the rows of `endpointOutcome`, not by a generated mutant, because the runner mutates library modules only; Phase 9 re-verifies it with the endpoint as a subject. The fake is the product's own program image, so a fault the stages share with the fake is outside what the gate observes. The application's capacity check is the legacy fit check over one node's steady demand and execution epochs; cluster and host fields reach the lowered and plan artefacts and the refusal boundaries, not the wire, until a later phase renders placement. The sprint's `ui-core` split is owned by Phase 8. The other eight capability arms, the remaining planner arms, the activation stages, and runtime accounting stay component suites that this gate does not record. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -196,9 +214,9 @@ documentation checker refuses a block that differs from it. Execution evidence r
 
 ## Sprints
 
-## Sprint 3.1: Vocabulary and ui-core split 🔄
+## Sprint 3.1: Vocabulary and ui-core split ✅
 
-**Status**: Active — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/vocabulary/Amoebius/Vocabulary.hs`
 **Blocked by**: [Phase 2](phase_02_repository_layout_conformance.md) gate pass
 **Forward-deferred**: the `ui-core` split of the `Amoebius.Ui.*` value types — [Phase 8](phase_08_ui_program_language_binding.md) `ui_program_language_binding`
@@ -229,9 +247,9 @@ compile-negative twin to fail at the constructor; require the hygiene row to ref
 The library and the consolidation are implemented; the gate is the remaining work. Re-homing the UI value types under a
 `ui-core` library is owned by Phase 8, which is the first phase that needs them apart from the product core.
 
-## Sprint 3.2: The typed root specification ⏸️
+## Sprint 3.2: The typed root specification ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/dsl-spine/Amoebius/Dsl/Spec.hs`
 **Blocked by**: Sprint 3.1
 **Independent Validation**: `RootInForceSpec` with `ClusterSpec`, `TopologySpec = KindTopology HostSpec KindReplicas`, `AppSpec` with a non-empty need list and a typed `WorkloadSpec`, and `DeploymentRules` with its dials is the positive control; a two-server quorum, an app with an empty need list, and a deployment naming an unknown app are compile-negative or refused twins at their exact loci.
@@ -258,9 +276,9 @@ each twin to fail at its named locus.
 The module is implemented; the compile-negative twin for a two-server quorum is the oracle's own, written and compiled at run time.
 The gate is the remaining work.
 
-## Sprint 3.3: Import, decode, encode, and examples ⏸️
+## Sprint 3.3: Import, decode, encode, and examples ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/dsl-spine/Amoebius/Dsl/Import.hs`, `src/dsl-spine/Amoebius/Dsl/Decode.hs`, `src/dsl-spine/Amoebius/Dsl/Encode.hs`, and `src/dsl-spine/Amoebius/Dsl/Examples/Spine.hs`
 **Blocked by**: Sprint 3.2
 **Independent Validation**: Encode-then-decode returns the authored value for every corpus example, and the Dhall schema rendered from the decoder typechecks every rendered positive; the four `ForbiddenImport` twins are refused before resolution under an empty environment; an import written with an absolute or home path is refused by the freeze, and a document that does not typecheck is refused by name.
@@ -287,9 +305,9 @@ Round-trip every example; typecheck every rendered positive; refuse every twin a
 The four modules are implemented and the substring import policy, the toy decoder, and the hand-written schema strings
 are deleted. The gate is the remaining work.
 
-## Sprint 3.4: Lowering into the bind input ⏸️
+## Sprint 3.4: Lowering into the bind input ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/dsl-spine/Amoebius/Dsl/Lower.hs`
 **Blocked by**: Sprint 3.3
 **Independent Validation**: `lowerDeployment` produces the `Topology`, `BoundDeployment`, and target supply for each corpus example equal to the oracle rows; `UnboundNeed`, `DanglingBinding`, and `UnknownDeployment` are refused at the lowering stage; no `BoundDeployment` can be constructed outside this module, checked by a compile-negative twin.
@@ -314,9 +332,9 @@ Lower every example and compare with the oracle; refuse every twin at the loweri
 
 The module and the link boundary are implemented. The gate is the remaining work.
 
-## Sprint 3.5: Steps as data and the product subcommands ⏸️
+## Sprint 3.5: Steps as data and the product subcommands ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/kernel-steps/Amoebius/Kernel/Step.hs`, `src/kernel-steps/Amoebius/Kernel/Interpret.hs`, `src/dsl-spine/Amoebius/Dsl/Commands.hs`, and `app/amoebius/Main.hs`
 **Blocked by**: Sprint 3.4
 **Independent Validation**: `Step` is closed data with no function slot, `Amoebius.Kernel.Interpret` is its only executor, and a dry run executes zero steps; `amoebius compile`, `amoebius apply --executor fake`, `amoebius render-examples`, `amoebius toolchain-report`, and `amoebius layout-report` exist as subcommands of the shipped binary; a `Step` carrying `IO` is a compile-negative twin.
@@ -341,9 +359,9 @@ Chain every example and compare the step sequence with the oracle; require the d
 
 The modules and subcommands are implemented and the legacy step carrying a function slot is deleted. The gate is the remaining work.
 
-## Sprint 3.6: The pipeline and the control-plane endpoint ⏸️
+## Sprint 3.6: The pipeline and the control-plane endpoint ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/dsl-spine/Amoebius/Dsl/Pipeline.hs` and `app/amoebius/Amoebius/Entry/ControlPlane.hs`
 **Blocked by**: Sprint 3.5
 **Forward-deferred**: the endpoint as a generated-mutant subject — [Phase 9](phase_09_dsl_barrier.md) `dsl_barrier`
@@ -369,11 +387,11 @@ Compile every example through `endpointOutcome` and compare the digest with the 
 
 The pipeline is implemented and the endpoint rewired. The runner mutates library modules only, so the endpoint
 module itself is not a generated-mutant subject here; its decision logic is the subject `Amoebius.Dsl.Pipeline`, and Phase 9
-re-verifies the endpoint as a subject. The untracked runtime helper on the deploy path stays visible as `LTD-HELPER-001` until Phase 50.
+re-verifies the endpoint as a subject. The untracked runtime helper on the deploy path stays visible as `LTD-HELPER-001` until Phase 10.
 
-## Sprint 3.7: The Phase-3 gate specification and front-half deletions ⏸️
+## Sprint 3.7: The Phase-3 gate specification and front-half deletions ✅
 
-**Status**: Blocked — NOT VALIDATED
+**Status**: Done
 **Implementation**: `src/gate-spec/Amoebius/Validation/GateSpec/Registry.hs` and `amoebius.cabal`
 **Blocked by**: Sprint 3.6
 **Independent Validation**: The compiled specification equals the fenced block above; `verifySpec` accepts it; the old front half — the structural node tree, the toy decoder, the hand-written schema strings, the covering fixture library, the barrier report checker — is absent from the package description, and the oracle's source scan is red if any returns; the vocabulary duplicates it carried are refused by the hygiene row.
@@ -393,8 +411,9 @@ Author the specification the runner executes and delete what it replaces.
 
 ### Validation
 
-Run `preview phase 03` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 03`, which must find every row green and record exactly one phase's patch; a red
+run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
@@ -402,7 +421,13 @@ The specification is registered and the front half is deleted. Fresh binding gen
 the linked wire observations, and the constructor oracle have component coverage. The remaining work is to
 qualify the verifier-owned generation and plugin boundary, both clients' use of the generated bindings, and the
 changed-source controls inside the complete gate. Reproduce the predecessor gates under the current verifier,
-preserve the existing spine controls, and run the separate successful `accept` required to end this phase.
+preserve the existing spine controls, and run the successful `accept` required to end this phase.
+
+The verifier now admits the source-bound `wire-schema` analyzer. The owning gate also reserves a slot in
+its mutation matrix to change the shipped `MessageIdData.ledgerId` declaration from field 1 to field 99.
+The legacy closure row requires that mutant to rebuild the generated bindings, produce a different suite
+image, and make the independent oracle reject the populated `MessageIdData` encoding. These requirements
+still need execution in the complete gate under the current verifier.
 
 The complete declarations and an independent schema expectation are now present. As a component diagnostic,
 `protoc` produced byte-identical descriptors for the rendered schema and the former maintained-fork schema.

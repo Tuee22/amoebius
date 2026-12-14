@@ -2,16 +2,16 @@
 
 -- | Completion protocol for the independent typed-spine oracle. Its closed
 -- inventory is declared separately from the execution of the checks.
-module DslCompletion (completionMain) where
+module DslCompletion (completionMain, completionMainWith) where
 
 import Control.Exception (IOException, evaluate, throwIO, try)
 import Control.Monad (unless)
 import Data.Text qualified as Text
 import Data.Text.Encoding qualified as Encoding
 import Data.Text.IO qualified as Text
-import DslInventory (spineInventory)
+import DslInventory (spineInventory, substratesInventory)
 import DslOracle (coreRowsWithCabal)
-import DslParse (renderRow, rowGreen, rowNamed, sha256Hex)
+import DslParse (Row, renderRow, rowGreen, rowNamed, sha256Hex)
 import DslWireDescriptor (preparationRows)
 import Data.ByteString qualified as ByteString
 import System.Directory (doesDirectoryExist, makeAbsolute)
@@ -21,7 +21,19 @@ import System.IO (hFlush, hSetEncoding, hSetNewlineMode, noNewlineTranslation, s
 import System.IO.Error (isDoesNotExistError)
 
 completionMain :: [String] -> IO ()
-completionMain arguments = do
+completionMain = completionMainWith profileValue coreRowsWithCabal "case:shipped-binary"
+ where
+  profileValue value = case value of
+    "spine.full.v1" -> pure (spineInventory, False)
+    "spine.gate.v1" -> pure (spineInventory, True)
+    "substrates.full.v1" -> pure (substratesInventory, False)
+    "substrates.gate.v1" -> pure (substratesInventory, True)
+    _ -> refuse "InventoryProfileUnknown"
+
+-- | The protocol is shared; an oracle supplies its inventories, its rows, and
+-- the row whose presence shows that the shipped-binary observation was judged.
+completionMainWith :: (String -> IO (Bool -> [Text.Text], Bool)) -> (Maybe FilePath -> Maybe FilePath -> FilePath -> FilePath -> IO [Row]) -> Text.Text -> [String] -> IO ()
+completionMainWith profileValue judgedRows binaryMarker arguments = do
   hSetEncoding stderr utf8
   hSetNewlineMode stderr noNewlineTranslation
   (challenge, rest) <- case arguments of
@@ -42,11 +54,11 @@ completionMain arguments = do
       emit challenge prefix (length rows) (if green then "all-green" else "some-red") "-"
       exitWith (if green then ExitSuccess else ExitFailure 1)
     ["--oracle-inventory", profile] -> do
-      withBinary <- profileValue profile
-      let names = spineInventory withBinary
+      (inventory, withBinary) <- profileValue profile
+      let names = inventory withBinary
       emit challenge (Text.unlines [name <> "\tgreen\tdeclared" | name <- names]) (length names) "all-green" "-"
     "--oracle-profile" : profile : options -> do
-      withBinary <- profileValue profile
+      (_, withBinary) <- profileValue profile
       (cabal, compiler, buildDirectory, supplied) <- case options of
         [directory] -> pure (Nothing, Nothing, ".build/dist-native", directory)
         ["--builddir", directory, suite] -> pure (Nothing, Nothing, directory, suite)
@@ -58,20 +70,16 @@ completionMain arguments = do
       present <- doesDirectoryExist directory
       unless present (refuse "InvocationDirectoryRequired")
       requiredRead challenge (directory </> "complete.marker")
-      rows <- coreRowsWithCabal cabal compiler buildDirectory directory
+      rows <- judgedRows cabal compiler buildDirectory directory
       let prefix = Text.unlines (map (Text.pack . renderRow) rows)
           green = not (null rows) && all rowGreen rows
-          hasBinary = any ((== "case:shipped-binary") . Text.takeWhile (/= '\t') . Text.pack . renderRow) rows
+          hasBinary = any ((== binaryMarker) . Text.takeWhile (/= '\t') . Text.pack . renderRow) rows
       unless (hasBinary == withBinary) (refuse "BinaryProfileMismatch")
       emit challenge prefix (length rows) (if green then "all-green" else "some-red") "-"
       exitWith (if green then ExitSuccess else ExitFailure 1)
     _ -> refuse "InvocationArguments"
  where
   lowerHex character = ('0' <= character && character <= '9') || ('a' <= character && character <= 'f')
-  profileValue value = case value of
-    "spine.full.v1" -> pure False
-    "spine.gate.v1" -> pure True
-    _ -> refuse "InventoryProfileUnknown"
 
 refuse :: String -> IO a
 refuse reason = Text.hPutStrLn stderr ("oracle-dsl: " <> Text.pack reason) >> exitWith (ExitFailure 2)

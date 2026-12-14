@@ -12,7 +12,7 @@ section lettering lives in [`development_plan_standards.md`](development_plan_st
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_57_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_72_ui_program_release.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_81_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_83_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_84_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_90_test_topology_live.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_92_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_94_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_95_webapp_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/decision_log.md, documents/documentation_standards.md, documents/engineering/behavioural_verification_doctrine.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/migration_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_17_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_32_ui_program_release.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_41_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_43_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_44_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_50_test_topology_live.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_52_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_54_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_55_webapp_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/decision_log.md, documents/documentation_standards.md, documents/engineering/behavioural_verification_doctrine.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/migration_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -109,7 +109,12 @@ and the independently authored revision oracle. Adding a phase or changing imple
 remove, weaken, reassign, or forward-defer an accepted obligation. A changed claim needs an explicit scope
 mapping, preserved consumer obligations, and qualification of the replacement before promotion.
 
-Within accepted scope, agents implement, qualify, and preview without confirmation at sprint boundaries.
+Within accepted scope, agents implement and qualify without confirmation at sprint boundaries, and `accept` is
+the single full run of each attempt at a phase; `preview` runs the same gate, mints nothing, and is never a
+required step. After a red run, agents rerun only failed and unreached units under the
+[failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+before the next full run
+([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
 Recording, refresh, reopening, reset, and advance are the verifier's acts, agent-run: one `accept` per phase,
 and every reset carries a typed cause. An unresolved semantic change to accepted scope must be settled as a baseline
 revision; it cannot become a passing candidate by editing its own expectations. Independent authorship remains
@@ -131,29 +136,29 @@ evidence cannot populate authored contract fields.
 |---|---|
 | `Claim` | One falsifiable capability statement and its explicit exclusions. |
 | `Subject` | The production `.hs` module and entry point exercised; a wrapper, manifest, or gate runner alone is not a subject. |
-| `Command` | Future public target: `pb validate phase NN`. Before the `BOOTSTRAP_HANDOFF` gate passes, the candidate command is the exact source-bound verifier invoked directly: `amoebius-validate preview phase NN`, which mints nothing, and `amoebius-validate accept --phase NN`, which records the reproducible receipt and applies one phase's patch, both agent-run; invoking `pb` is inadmissible evidence. The runner spawns the shipped `amoebius` binary as a child for every product command. Phase 0 assumes that version-compatible native GHCup and GHC execute correctly. Phase 1 qualifies version admission and retained probes; no toolchain byte pins, signatures, prepared archive set, fixed OS/CPU architecture, or device are required. Neither phase proves compiler semantics. Phase 50 starts the verifier directly and has it invoke `pb` as the externally observed child subject; the public spelling cannot supervise its own handoff. Phase 51 onward may use `pb` only while binding the current Phase-50 gate pass. Python always treats argv as opaque; the Haskell binary owns host-floor policy, command dispatch, and every verdict. |
+| `Command` | Future public target: `pb validate phase NN`. Before the `BOOTSTRAP_HANDOFF` gate passes, the candidate command is the exact source-bound verifier invoked directly: the agent runs `amoebius-validate accept --phase NN`, which records the reproducible receipt and applies one phase's patch, as the single full run of each attempt; invoking `pb` is inadmissible evidence. `amoebius-validate preview phase NN` runs the same gate and mints nothing; it is optional, never a required step. After a red run, the agent reruns only failed and unreached units under the [failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)). The runner spawns the shipped `amoebius` binary as a child for every product command. Phase 0 assumes that version-compatible native GHCup and GHC execute correctly. Phase 1 qualifies version admission and retained probes; no toolchain byte pins, signatures, prepared archive set, fixed OS/CPU architecture, or device are required. Neither phase proves compiler semantics. Phase 10 starts the verifier directly and has it invoke `pb` as the externally observed child subject; the public spelling cannot supervise its own handoff. Phase 11 onward may use `pb` only while binding the current Phase-10 gate pass. Python always treats argv as opaque; the Haskell binary owns host-floor policy, command dispatch, and every verdict. |
 | `Oracle` | A separately authored `.hs` oracle module, its accepted baseline identity, independence boundary, and provenance. The candidate cannot substitute its own expectations. |
 | `Positive controls` | A closed named corpus and the exact observations expected for each member. |
 | `Paired negatives` | For every foreclosed dimension, a minimally different positive/negative pair and the exact rejection locus and reason. |
-| `Mutants` | Runner-generated mutants from the fixed operator catalogue over the specification's stage modules — eight per module, at most forty per gate, kill ratio at least 0.6, stillborn excluded — each recorded with its operator, production locus, applied-change witness, and the following stage's refusal as the kill; unrelated positive controls remain green. No authored mutant seam, build flag, or selector family is admissible. The sole finite-bootstrap exception is Phase 0's exact three `BootstrapPredicate` cases in §M.4, which use acquired one-line replacements and a direct serial compiler harness. |
+| `Mutants` | Runner-generated mutants from the fixed operator catalogue over the specification's stage modules — eight per module, at most forty per gate, kill ratio at least 0.6, stillborn excluded — each recorded with its operator, production locus, applied-change witness, and the following stage's refusal as the kill; unrelated positive controls remain green. The runner builds them as a bounded cold-unit matrix: each mutant is an independent cold build in its own tree with `--jobs=1` and `-j1`, no more units than the matrix width run at once, and every outcome is recorded in selection order regardless of completion order. The verifier derives the width by resource admission from processor count, available memory, and free disk under a compiled cap; admission supplies no verdict, digest input, substrate claim, or hardware discovery, and no argument, environment variable, gate-specification field, or agent sets the width ([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)). No authored mutant seam, build flag, or selector family is admissible. The sole finite-bootstrap exception is Phase 0's exact three `BootstrapPredicate` cases in §M.4, which stay outside the matrix and use acquired one-line replacements and a direct serial compiler harness. |
 | `Discovery` | The authoritative expected surface, runtime-discovered surface, two-way equality rule, and explicit refusal of empty discovery. |
 | `Challenge` | A post-start nonce/canary for effectful claims, or a stated reason that a pure claim uses an independent predicate instead. |
 | `Observer` | The observer outside the subject, raw observation it reads, authenticity check, and fail-closed rule. |
 | `Authority/bypass` | Paired least-privilege success/foreign-scope denial and alternate-path probes, or tested non-applicability. |
 | `Freshness` | How stale state, cached output, prior evidence, and replayed responses are made unable to pass. |
 | `Qualification` | The generated-mutant matrix precedes the clean candidate in the same run and protects every acceptance mechanism when first used. Phase 0 retains its finite protocol in §M.4. The DSL barrier additionally re-runs the union corpus of Phases 3 through 8; earlier mechanisms cannot postpone their own qualification to that barrier. |
-| `Cleanroom` | Candidate products start absent and outputs are derived lazily. Accepted verifier state, version-checked native toolchain and integrity-checked dependency inputs, and applicable predecessor evidence are explicit read-only inputs. Version checks do not prove publisher identity ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope)). Undeclared caches or copied candidate products refuse. Phase 0 retains its finite GenesisTrust and cleanup boundary. |
+| `Cleanroom` | Candidate products start absent and outputs are derived lazily. Accepted verifier state, version-checked native toolchain and integrity-checked dependency inputs, and applicable predecessor evidence are explicit read-only inputs. Version checks do not prove publisher identity ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope)). Undeclared caches or copied candidate products refuse. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/**`, which no gate reads and no candidate admits as an input; the seed gate leaves none ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)). Phase 0 retains its finite GenesisTrust and cleanup boundary. |
 | `Legacy closure` | The hygiene row plus the two-way typed inventory join: reader-facing references to the typed Haskell IDs due in this phase, with the compiled owner map and the owning analyzer's independent oracle supplying the zero-finding decision. Phase 0 closes the validator rows `LTD-VAL-001` through `LTD-VAL-004`, `LTD-VAL-006`, and `LTD-KRN-001` through `LTD-KRN-003`, and proves the due-count for every other identifier is zero; its scoped `SourcePb` zero does not retire Phase-2-owned `LTD-SRC-008`. An unavailable analyzer for a due or retired ID refuses; before its owner an active unavailable analyzer is an explicit forward deferral and cannot claim closure. Cell text supplies no executable value. |
 | `Predecessor` | The immediately preceding phase's authenticated pass from the admitted certification generation, with current compatibility established under §M.6. Phase 0 instead binds the irreducible `GenesisTrust`/`BootstrapRoot`, represented structurally as `genesis`. |
-| `Residue` | Typed evidence distinguishes missing required observations, forbidden resource residue, and explicit limitations outside the accepted claim. Missing required evidence or forbidden residue refuses. Assumptions and excluded later-owned capabilities remain visible as `UNVERIFIED`; an empty list is never a universal pass requirement. |
+| `Residue` | Typed evidence distinguishes missing required observations, forbidden resource residue, and explicit limitations outside the accepted claim. Missing required evidence or forbidden residue refuses. Declared diagnostic residue beneath `.build/diagnostics/**` is not forbidden: no gate reads it, no candidate admits it, and the seed gate leaves none ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)). Assumptions and excluded later-owned capabilities remain visible as `UNVERIFIED`; an empty list is never a universal pass requirement. |
 | `Pass criterion` | Always `qualified-gate-pass`: every required row succeeds in one qualified run for the exact current source. That result is sufficient for the status-only transition. |
 
 The `**Gate:**` summary line contains only the future public command and a link to this table. A
 phase-specific command may be an argument selected by the Haskell dispatcher, but Python, shell, a data file,
 or a generated program may not decide or wrap the verdict. The public spelling is not admissible evidence for
 Phase 0 through the DSL barrier (Phase 9): those candidates invoke the exact source-built verifier directly.
-Phase 50 validates the `pb` transport itself under an external observer; only its current gate pass makes
-that transport eligible for Phase 51 onward. Presence of the target spelling in a phase document is never a
+Phase 10 validates the `pb` transport itself under an external observer; only its current gate pass makes
+that transport eligible for Phase 11 onward. Presence of the target spelling in a phase document is never a
 claim that it exists, ran, or passed.
 
 The structural documentation checker may parse governed inventory, metadata, headings, links, anchors,
@@ -192,10 +197,14 @@ when its type or function name contains `Diagnostic`.
 ### M.3 Mutants must prove that they changed the subject
 
 Counting mutant declarations is not mutation testing. Before a mutant result is accepted, the harness records
-the clean subject digest, applies a named operator to a named production locus in an isolated
-`.build/source-snapshot/**` copy, records the changed digest and a semantic or textual diff witness, builds
-that changed subject, and observes the specified red result. A missing locus, no-op transform, unchanged
-binary, unexecuted mutant, skipped mutant, or red result at another locus fails the gate.
+the clean subject digest and applies a named operator to a named production locus in the mutant's own
+isolated unit tree beneath the gate's run leaf, `.build/runs/<phase>/<run-id>/**`. It then records the
+changed digest and a semantic or textual diff witness, builds that changed subject, and observes the
+specified red result. A missing locus, no-op transform, unchanged binary, unexecuted mutant, skipped mutant,
+or red result at another locus fails the gate. Each unit tree is its own absent namespace: its products start
+absent, and no unit reads another unit's tree. An infrastructure stop or resource exhaustion inside a unit is
+a context failure that supplies no kill
+([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
 
 Before counting a generated-mutant result, run an unmodified source control through the same matrix
 materialization, build, suite, oracle, output-root placement, invocation, environment policy, and discovery
@@ -288,6 +297,9 @@ termination mode, and the parsed result derived from those same bytes. A signal,
 resource/output limit is not an ordinary refusal. The runner issues a fresh candidate-run challenge after
 acquisition — the nonce planted in the perturbed input — and hash-chains the ordered mutant, clean, and
 teardown receipts to it; replaying an older protocol for identical source bytes must fail candidate binding.
+That chain and the kill table order mutant units by selection, never by completion, so a concurrent matrix
+cannot reorder evidence
+([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
 
 ### M.5 Effectful and pure claims
 
@@ -328,10 +340,30 @@ receipt until `replay` re-derives it. An unrelated edit does not force full-pref
 
 A Done phase has one additional legal execution mode: **receipt refresh**. It reruns the complete
 qualified gate against the exact current source, changes no tracked status, emits an identity status projection,
-and installs a new immutable archive bundle while refreshing the receipt line. It re-acquires the resulting
-status before another phase's replay. Receipt refresh cannot make a phase Done, skip a failed row, or
-advance the frontier. The accepted impact calculation may require refresh of an affected closure.
-A failed accepted claim or incompatible contract follows the reopening procedure instead.
+and installs a new immutable archive bundle while refreshing the receipt line. Within one `replay`, every
+refresh runs on unchanged source and is published only after the ordered fold below
+([DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
+Receipt refresh cannot make a phase Done, skip a failed row, or advance the frontier. The accepted impact
+calculation may require refresh of an affected closure. A failed accepted claim or incompatible contract
+follows the reopening procedure instead.
+
+One `replay` runs its ordered gates on unchanged source and threads each green phase's exact-source pass into
+its successor instead of re-deriving the whole predecessor chain for every replayed phase, so
+`replay --through NN` runs one gate per replayed phase. Each threaded pass is a complete re-derivation at the
+current verifier and governance digests. After the fold, `replay` publishes the green prefix in table order,
+each receipt with its own status patch and postimage once archive stability is re-checked. When a phase is red or refused, the green prefix
+before it is published first and voiding starts at that phase. A crash during the fold publishes nothing.
+`accept` keeps its recursive predecessor re-derivation and every exact-read, publication, ancestry, and
+compatibility check
+([DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
+
+Besides a phase's first `accept` and each later `accept` that follows `ready-for-gate`, a full run starts only
+when the gate instructs it. A full run is gate-instructed in exactly three cases: a verifier refusal that names
+a replay, the predecessor re-derivation inside `accept` or `replay`, and a decision entry that requires replay.
+No other full run starts, including a repeated `accept` that only confirms a result. The
+[failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#155-gate-instructed-full-runs)
+owns this rule; the diagnostics it prescribes rerun only failed and unreached units between full runs and
+never mint ([DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
 
 For the current generation and phase, the archive reader selects only the unique latest `receiptIssuedAt`
 bundle before applying void markers. Reader/preflight refuses a tie or a replay bundle whose issuance is not
@@ -516,8 +548,8 @@ source-boundary debt**: every `LTD-SRC-*` query, including Phase-2-owned `LTD-SR
 first requires a scoped `SourcePb` zero for its captured bootstrap source without retiring that binding. The
 only remaining non-Haskell behavioral source is Python under `pb/**`, pinned by its SHA-256 and classified
 into minimal platform discrimination, contained toolchain establishment, source-bound build, and opaque exec
-handoff. Phase 50 validates the runtime behavior of that already-bounded handoff and owns no source-migration
-binding. Phase 51 and every later candidate retain the same final source boundary. Consequently no host or
+handoff. Phase 10 validates the runtime behavior of that already-bounded handoff and owns no source-migration
+binding. Phase 11 and every later candidate retain the same final source boundary. Consequently no host or
 hardware phase can open while condemned source remains tracked.
 
 Every phase inherits the following postconditions. They are part of the gate, not optional cleanup:
@@ -539,7 +571,7 @@ Every phase inherits the following postconditions. They are part of the gate, no
    potential-effect, content-role, provenance, dynamic-load, sink, and consumer graph for the Haskell source.
    Until Phase 2 closes it, that unproved semantic layer is an exact typed later-owned finding, not an implicit
    Phase-0 prerequisite. This is a static Phase-0 `pb` source-admission result, not evidence that
-   the adapter or handoff ran. Phase 50 alone validates actual effects, binary identity, unchanged argv, and
+   the adapter or handoff ran. Phase 10 alone validates actual effects, binary identity, unchanged argv, and
    exec replacement under an external observer. Renaming another program as data or omitting an extension does
    not admit it; keyword absence or public-help enumeration is never proof of role.
 4. **Lazy derivation.** Dockerfiles, bake files, Dhall, PureScript, JavaScript, shell, Proto, Pulumi programs,
@@ -575,7 +607,9 @@ Every phase inherits the following postconditions. They are part of the gate, no
     marker-proven `.test_data/runs/<run-id>/**` root; teardown removes exactly the owned test root.
 12. **External residue check.** Before/after observation reports every repository-owned path, mount, loop
     device, container, volume, cache, daemon, namespace, and external resource touched by the run. Unexpected
-    residue fails.
+    residue fails. A matrix gate's declared diagnostic residue beneath `.build/diagnostics/**` is expected: no
+    gate reads it, no candidate admits it, and the seed gate leaves none
+    ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
 13. **Secret containment.** No cleartext secret enters source, output, arguments, environments, logs, build
     contexts, or candidate evidence. Test-secret exceptions, if any, are explicit inputs outside production
     and are destroyed with the run.
@@ -610,7 +644,10 @@ Every phase inherits the following postconditions. They are part of the gate, no
     ✅ Done.
 19. **Kernel budget.** The gate-specification library, the runner, and the retained custody core together
     are at most 14,000 lines and never above the last accepted count; the hygiene row records the count and
-    the ratchet.
+    the ratchet. The single exception is the one raise that
+    [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+    admits: from its receipt-bearing reset until the first later receipt, the cap is the absolute budget, and
+    the count that receipt records becomes the ratchet again.
 20. **Kernel hygiene.** The kernel contains no conditional-compilation line, no `*Run*` module, no
     phase-number literal, and one phase table; no other stanza exposes a validator module; every vocabulary
     type has exactly one definition under `src/`.
@@ -618,7 +655,9 @@ Every phase inherits the following postconditions. They are part of the gate, no
     runner-generated beneath `.build/runs/**`.
 22. Observed implementation: The [Phase 2](phase_02_repository_layout_conformance.md) gate established that the admitted tracked non-`.hs`,
     non-`.md` set contains only its six named build, ignore, licence and packaging inputs and the bounded
-    `pb/__main__.py` source exception. Each gate must retain that boundary and check the authored bootstrap source's SHA-256; the
+    single-file bootstrap source exception under `pb/**`
+    ([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+    Each gate must retain that boundary and check the authored bootstrap source's SHA-256; the
     source pin supplies no compiler admission or runtime handoff claim. Its historical acceptance and current
     reuse requirements are recorded by [DL-0043](../documents/decision_log.md#dl-0043--reconcile-phase-2-source-boundary-requirements-with-its-acceptance) [GateSpec:repository_layout_conformance].
 
@@ -700,10 +739,11 @@ normative tree and the mechanical file classification. The development plan adds
    [GateSpec:repository_layout_conformance];
    [DL-0043](../documents/decision_log.md#dl-0043--reconcile-phase-2-source-boundary-requirements-with-its-acceptance) records its historical acceptance and current reuse requirements.
    The validator must use `src/gate-spec`, `src/plan-decisions`, `src/doc-check` and the retained
-   `src/validation-kernel`. Product roots must follow the repository-layout doctrine. Each oracle area must
-   have one exclusive directory and a named entry module, such as `test/oracle/dsl/Main.hs`. The public
-   executable roles must remain `amoebius` and `amoebius-validate`, without a product-to-validator dependency
-   edge. The bounded `extension-source-admission` build transport specified by
+   `src/validation-kernel`. Product roots must follow the repository-layout doctrine. Each oracle area, such as
+   the DSL oracle's, must have one exclusive directory and a named entry module
+   ([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+   The public executable roles must remain `amoebius` and `amoebius-validate`, without a product-to-validator
+   dependency edge. The bounded `extension-source-admission` build transport specified by
    [DL-0030](../documents/decision_log.md#dl-0030--extension-admission-binds-source-scope-and-dependency-closure)
    must not become another product runtime.
 

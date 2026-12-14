@@ -6,6 +6,9 @@
 -- shipped tree or stage; negative rows observe a planted or perturbed twin of it.
 module SpineLegacy (fakeWirePlugin, legacySection) where
 
+import SpineRecipeControls (recipeLegacyPairs)
+import SpineSubstrates (substrateLegacyPairs)
+import SpineWitness (witnessRenderingSection)
 import Amoebius.Dsl.Decode (decodeFrozen, decodeRefusalTag, decodeRoot)
 import Amoebius.Dsl.Encode (encodeRoot)
 import Amoebius.Dsl.Examples.Capacity (Example (..), corpus, renderExampleFiles)
@@ -18,7 +21,7 @@ import Amoebius.Kernel.Step (stepLabel)
 import Amoebius.Capability.Types (ServiceShape (..))
 import Amoebius.Pulsar.Wire (ProtocolField (..), ProtocolMessage (..), protocolDeclarations, renderProtocol, renderProtocolFrom)
 import Amoebius.Pulsar.Wire.Descriptor (protocolDescriptorSetFrom, protocolPluginRequestFrom)
-import Amoebius.Pulsar.Wire.Generate (WireGenerationError (..), generateWireBindingsFromPlugin)
+import Amoebius.Pulsar.Wire.Generate (WireGenerationError (..), beginWireBindings, finishWireBindings, generateWireBindingsFromPlugin)
 import Amoebius.Toolchain.SourceOwnership (ProtoSourceOwner (..), protoSourceAttribution, protoSourceExamples)
 import Control.Exception (SomeException, bracket, try)
 import Control.Monad (forM, forM_, unless)
@@ -28,7 +31,7 @@ import Data.List (intercalate, isPrefixOf, isSuffixOf, nub, sort)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Text.Encoding qualified as Encoding
-import System.Directory (createDirectoryIfMissing, doesDirectoryExist, doesFileExist, getCurrentDirectory, listDirectory, removePathForcibly)
+import System.Directory (createFileLink, renameFile, createDirectoryIfMissing, doesDirectoryExist, doesFileExist, getCurrentDirectory, listDirectory, removePathForcibly)
 import System.Environment (getExecutablePath, lookupEnv, setEnv, unsetEnv)
 import System.Exit (exitFailure)
 import System.FilePath (splitDirectories, takeDirectory, (</>))
@@ -43,6 +46,8 @@ legacySection analyzer suite = case analyzer of
   "typed-root" -> typedRoot suite
   "spine-handoffs" -> spineHandoffs suite
   "semantic-inputs" -> semanticInputs suite
+  "witness-rendering" -> witnessRenderingSection suite
+  "substrate-recipes" -> substrateRecipes suite
   _ -> pure ()
 
 tabs :: [Text] -> Text
@@ -141,6 +146,7 @@ wireSchema suite = do
   either (fail . Text.unpack) (ByteString.writeFile (suite </> "wire-positive.request")) (protocolPluginRequestFrom protocolDeclarations)
   either (fail . Text.unpack) (ByteString.writeFile (suite </> "wire-number-changed.request")) (protocolPluginRequestFrom changedDeclarations)
   fakeWireCases suite
+  redirectedFinish suite
   let sourceTwin = suite </> "ownership-source"
   removePathForcibly sourceTwin
   forM_ protoSourceExamples $ \path -> do
@@ -167,6 +173,21 @@ wireSchema suite = do
     , ["vendor-attribution-duplicated", "negative", boolean (complete duplicated)]
     , ["control", "inventory", boolean (not (null here) && not (null declared) && targets == [1] && changedProtocol /= renderProtocol)]
     ]
+
+-- | Finish a preparation whose retained request is a symbolic link: the generator must refuse it by name.
+redirectedFinish :: FilePath -> IO ()
+redirectedFinish suite = do
+  let root = suite </> "finish-redirect"
+  removePathForcibly root
+  prepared <- beginWireBindings root
+  case prepared of
+    Left problem -> fail (show problem)
+    Right (_, request) -> do
+      renameFile request (request <> ".real")
+      createFileLink (request <> ".real") request
+      ByteString.writeFile (root </> "plugin.response") ByteString.empty
+  outcome <- finishWireBindings root
+  writeRows suite "wire-finish-refusal.tsv" [["redirected-request", case outcome of Left (WireGenerationIO message) -> Text.pack message; _ -> "unexpected"]]
 
 -- | Exercise the shipped generator against controlled plugin process responses.
 fakeWireCases :: FilePath -> IO ()
@@ -265,15 +286,7 @@ typedRoot suite = do
   product <- outcomeOf "product-named-in-app"
   shape <- outcomeOf "shape-in-app"
   typed <- roundTripText suite baselineRoot id
-  let rke2 = Text.unlines [exampleText e | e <- Substrates.corpus, exampleName e == "rke2-three-agent"]
-      twoServers = Text.unlines [line | line <- Text.lines rke2, not ("server3 = " `Text.isInfixOf` line)]
-      outcomeText text = do
-        frozen <- freezeText (suite </> "examples") text
-        pure $ case frozen of
-          Left refusal -> "frozen:" <> importRefusalTag refusal
-          Right ready -> either (("decoded:" <>) . decodeRefusalTag) (const "decoded") (decodeRoot ready)
-  threeServers <- outcomeText rke2
-  twoServerOutcome <- outcomeText twoServers
+  (threeServers, twoServerOutcome) <- rke2ArityOutcomes suite
   writeRows suite "typed-root.tsv"
     [ ["two-server-quorum", "positive", threeServers]
     , ["two-server-quorum", "negative", twoServerOutcome]
@@ -285,6 +298,26 @@ typedRoot suite = do
     ]
  where
   _unused = (try :: IO () -> IO (Either SomeException ()), variant, Distributed, SingleNode)
+
+rke2ArityOutcomes :: FilePath -> IO (Text, Text)
+rke2ArityOutcomes suite = do
+  createDirectoryIfMissing True (suite </> "examples")
+  (,) <$> outcome threeServers <*> outcome twoServers
+ where
+  threeServers = Text.unlines [exampleText e | e <- Substrates.corpus, exampleName e == "rke2-three-agent"]
+  twoServers = Text.unlines [line | line <- Text.lines threeServers, not ("server3 = " `Text.isInfixOf` line)]
+  outcome text = do
+    frozen <- freezeText (suite </> "examples") text
+    pure $ case frozen of
+      Left refusal -> "frozen:" <> importRefusalTag refusal
+      Right ready -> either (("decoded:" <>) . decodeRefusalTag) (const "decoded") (decodeRoot ready)
+
+substrateRecipes :: FilePath -> IO ()
+substrateRecipes suite = do
+  (threeServers, twoServers) <- rke2ArityOutcomes suite
+  let pairs = ("two-server-rke2", threeServers, twoServers) : substrateLegacyPairs <> recipeLegacyPairs
+      rows = [[name, role, value] | (name, positive, negative) <- pairs, (role, value) <- [("positive", positive), ("negative", negative)]]
+  writeRows suite "substrate-recipes.tsv" (rows <> [["control", "inventory", boolean (not (null rows))]])
 
 -- | LTD-VAL-005: every stage consumes what the stage before it produced.
 spineHandoffs :: FilePath -> IO ()

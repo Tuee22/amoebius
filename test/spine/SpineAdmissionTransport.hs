@@ -8,16 +8,19 @@ import Amoebius.Dsl.Examples.Extensions.SourceInputs
   ( transportPureProbe, transportUnsafeProbe, transportPluginProbe
   , transportOptionPrefix, transportTrustedEffect )
 import Control.Monad (forM, forM_)
+import Data.Aeson (Value (..), decodeStrict)
+import Data.Aeson.KeyMap qualified as KeyMap
+import Data.ByteString qualified as ByteString
+import Data.Foldable (toList)
 import Data.List (sort)
 import Data.Text qualified as Text
 import Data.Text.IO qualified as Text
 import System.Directory
   ( copyFile, createDirectoryIfMissing, doesDirectoryExist, doesFileExist
-  , listDirectory, makeAbsolute, getCurrentDirectory )
+  , findExecutable, listDirectory, makeAbsolute, getCurrentDirectory )
 import System.Exit (ExitCode (..))
 import System.FilePath ((</>), takeDirectory, isAbsolute)
 import System.Process (CreateProcess (cwd), proc, readCreateProcessWithExitCode)
-import Text.Read (readMaybe)
 
 -- The guarded build supplies explicit native executable paths. Its cache is
 -- tool input only: neither the control registry nor a verdict comes from it.
@@ -26,10 +29,14 @@ import Text.Read (readMaybe)
 admissionTransportFromBuild :: FilePath -> IO ()
 admissionTransportFromBuild output = do
   root <- getCurrentDirectory
-  contents <- readFile (root </> ".build/source-admission/admitted-source.snapshot")
-  case readMaybe contents :: Maybe (FilePath, FilePath, [(FilePath, Text.Text)]) of
-    Just (compiler, driver, _) | isAbsolute compiler && isAbsolute driver ->
-      admissionTransportSection root compiler driver output
+  plan <- ByteString.readFile (root </> ".build/source-admission-bootstrap/cache/plan.json")
+  found <- findExecutable "ghc"
+  let drivers = case decodeStrict plan of
+        Just (Object top) | Just (Array steps) <- KeyMap.lookup "install-plan" top ->
+          [path | Object step <- toList steps, Just (String "exe:extension-source-admission") <- [KeyMap.lookup "component-name" step], Just (String path) <- [KeyMap.lookup "bin-file" step]]
+        _ -> []
+  case (found, drivers) of
+    (Just compiler, [driver]) | isAbsolute compiler && isAbsolute (Text.unpack driver) -> admissionTransportSection root compiler (Text.unpack driver) output
     _ -> fail "guarded native build transport inputs are absent or malformed"
 
 admissionTransportSection :: FilePath -> FilePath -> FilePath -> FilePath -> IO ()

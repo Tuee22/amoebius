@@ -53,6 +53,7 @@ import OracleTranscripts (oracleTranscriptRows)
 import SourceCapture (sourceCaptureRows, sourceRewriteRows, sourceTreeRows)
 import LegacyAudit (legacyAuditRows, legacyKernelRows, legacyMutationRows, legacySolverRows, legacyBootstrapRows, legacyCorrespondenceRows, legacyCustodyRows, legacyStatusRows, legacyAuthorityRows, legacyFreshRows, legacyAdmissionRows, legacyProbeSourceRows, legacyVendorSourceRows, legacyTestSourceRows, legacyToolSourceRows, legacyPulumiSourceRows, legacyRuntimeIdentityRows, legacyIgnoreContextRows, legacySourceGraphRows, legacyBootstrapSourceRows, mutationRows, solverReintroductionRows, solverSourceRows)
 import Portability (portabilityRows, verifierChild, observerRows, nativePreparationRows, nativePreparationChild)
+import MatrixIteration (matrixIterationRows, iterationCustodyRows)
 
 main :: IO ()
 main = do
@@ -84,7 +85,7 @@ main = do
       createDirectoryIfMissing True output
       _ <- verifyRows output
       _ <- hygieneRows output
-      rows <- legacyRows output
+      rows <- (<>) <$> legacyRows output <*> freshnessRows output
       TextIO.writeFile (output </> "runner.tsv") (Text.unlines (map (Text.intercalate "\t") rows))
     ["--attribution", output] -> do
       createDirectoryIfMissing True output
@@ -103,6 +104,9 @@ main = do
     ["--contract-correspondence", output] -> do
       rows <- correspondenceRows output
       TextIO.writeFile (output </> "correspondence.tsv") (Text.unlines (map (Text.intercalate "\t") rows))
+    ["--matrix-iteration", output] -> do
+      rows <- matrixIterationRows output
+      TextIO.writeFile (output </> "matrix-iteration.tsv") (Text.unlines (map (Text.intercalate "\t") rows))
     ["--receipt-custody", output] -> do
       rows <- receiptCustodyRows output
       TextIO.writeFile (output </> "custody.tsv") (Text.unlines (map (Text.intercalate "\t") rows))
@@ -307,7 +311,6 @@ contractStructureRows = do
      , ["missing-seed",projected (altered "documentation_suite" (\input -> input {inputSeed = Nothing}))]
      , ["unregistered",either (Text.intercalate ";") (const "accepted") (resolveSpec [] first)]
      , ["out-of-domain",resolved (Identity.phaseDomainUpperOrdinal + 1)]
-     , ["reserved-gap",resolved 10]
      , ["document-unregistered",findings [] [(path,fence "proposal")]]
      , ["document-duplicate-fence",findings [] [(path,fence "proposal" <> fence "proposal")]]
      , ["document-mismatch",findings [(first,"compiled")] [(path,fence "proposal")]]
@@ -626,7 +629,7 @@ receiptCustodyRows output = do
     ,["control","governance-binding",result (matching (Just (original,renderGateSpec spec)) receipt {receiptGovernanceDigest = "foreign"})]
     ,["control","specification-binding",result (matching (Just (original,renderGateSpec spec <> "claim: changed\n")) receipt)]
     ,["control","phase-binding",result (receiptCompatibility Identity.phaseDomainLowerOrdinal repro verifier governanceDigest (Just (original,renderGateSpec spec)) receipt)]]
-    >>= \rows -> pure (rows <> dependencies <> recursive)
+    >>= \rows -> (\iteration -> rows <> dependencies <> recursive <> iteration) <$> iterationCustodyRows root
 
 -- These are untrusted metadata protocol observations, not gate evidence. Explicit
 -- fixture writes exercise typed status projection and archive IO; the private
@@ -857,7 +860,7 @@ correspondenceRows output = do
     ,["subject-not-shipped","positive",either (Text.intercalate ";" . map renderSpecProblem) (const "accepted") positive]
     ,["subject-not-shipped","negative",either (Text.intercalate ";" . map renderSpecProblem) (const "accepted") negative]
     ,["retired-domain-literal","positive",binding ordinal canonical]
-    ,["retired-domain-literal","negative",binding (fst Identity.reservedGap) canonical]
+    ,["retired-domain-literal","negative",binding (1 + Identity.phaseDomainUpperOrdinal) canonical]
     ,["control","render-collision",Text.pack (show (renderGateSpec canonical == renderGateSpec collision && canonical /= collision))]
     ,["entry","phase-role-swap",fst roleEntry],["entry","byte-copy-equivalence",fst collisionEntry]
     ,["entry-root","phase-role-swap",snd roleEntry],["entry-root","byte-copy-equivalence",snd collisionEntry]]
@@ -1465,8 +1468,8 @@ hygieneRows output = do
         <> maybe [] (\r -> [["hygiene", "real.kernel-lines", Text.pack (show (hygieneKernelLines r))], ["hygiene", "real.green", Text.pack (show (hygieneGreen r))], ["hygiene", "real.doc-check-lines", Text.pack (show (hygieneDocCheckLines r))]]) real
     )
 
--- A missing legacy analyzer must stop the real entry point before any subject
--- transport runs. The deliberately absent Cabal path cannot supply evidence.
+-- An unsupported legacy analyzer and an absent predecessor both refuse before
+-- any subject transport. The deliberately absent Cabal path supplies no evidence.
 legacyRows :: FilePath -> IO [[Text]]
 legacyRows output = do
   root <- makeAbsolute (output </> "fixture-package")
@@ -1475,14 +1478,12 @@ legacyRows output = do
   let ready = ["legacy", "clean-hygiene", Text.pack (show (hygieneGreen hygiene))]
   case canonicalSpine of
     Just (phase, spec) -> do
-      sourceRoot <- makeAbsolute (output </> "unsupported-wire-source")
-      unsupported <- makeAbsolute (output </> "unsupported-wire-qualification")
-      createDirectoryIfMissing True sourceRoot
-      initialized <- observe sourceRoot "git" ["init", "--quiet"]
-      unless (runExit initialized == ExitSuccess) (fail "unsupported qualification source fixture initialization failed")
-      TextIO.writeFile (sourceRoot </> "Fixture.hs") "module Fixture where\n"
-      source <- captureSource sourceRoot >>= either (fail . Text.unpack) pure
-      refused <- Analyzers.qualifyLegacy Legacy.LtdSrc003 "." unsupported phase Nothing Nothing source
+      unsupported <- makeAbsolute (output </> "unsupported-qualification")
+      initialized <- observe root "git" ["init", "--quiet"]
+      unless (runExit initialized == ExitSuccess) (fail "qualification source fixture initialization failed")
+      source <- captureSource root >>= either (fail . Text.unpack) pure
+      owner <- maybe (fail "unsupported analyzer has no owner") pure (Legacy.legacyOwnerOrdinal Legacy.LtdDsl005)
+      refused <- Analyzers.qualifyLegacy Legacy.LtdDsl005 "." unsupported owner Nothing Nothing source
       unsupportedCreated <- doesPathExist unsupported
       rows <- mapM (\(name, enabled, candidateOrdinal) -> do
         let runRoot = root </> ".build" </> "runs" </> Text.unpack name
@@ -1500,8 +1501,7 @@ legacyRows output = do
     _ -> pure [ready, ["legacy", "contract", "unavailable"]]
 
 -- Native entry points must preserve stale work and refuse an occupied candidate
--- before any subject transport. Missing analyzers remain explicit on the fresh
--- counterpart; these observations cannot supply a numbered gate result.
+-- before any subject transport. The fresh counterpart still requires a predecessor.
 freshnessRows :: FilePath -> IO [[Text]]
 freshnessRows output = do
   root <- makeAbsolute (output </> "fixture-package")

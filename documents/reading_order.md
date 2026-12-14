@@ -137,7 +137,12 @@ Work proceeds in numerical phase order. A later hardware-dependent gate does not
 unaccepted predecessor, and no hardware provisioning should begin merely to validate a language surface that
 has not crossed the hardware-free barrier above.
 Hardware-free implementation may continue through ready seams under the plan's separate implementation rules.
-Qualification and preview continue through those seams; each phase transition is one human `accept`.
+Qualification continues through those seams. Each phase transition is one agent-run `accept`
+([DL-0013](./decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible));
+a red gate is reworked through
+[failure-driven iteration](./engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+before the next full run
+([DL-0047](./decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
 
 ## Stop 7. Where to go next, by role
 

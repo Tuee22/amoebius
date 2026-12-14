@@ -19,7 +19,7 @@ not own the capacity types that cost passes through, owned by
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md
+**Referenced by**: DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md
 **Generated sections**: none
 
 </details>
@@ -568,7 +568,7 @@ not a flat "type-foreclosed":
 
 ---
 
-### Permanently invalidated Phase-63 observability history
+### Permanently invalidated Phase-23 observability history
 
 A pre-reset report described an observability provision for this phase in detail. It is permanently
 invalidated and establishes no current result
@@ -582,15 +582,15 @@ Phase order, status, and validation gates live only in
 [`DEVELOPMENT_PLAN/README.md`](../../DEVELOPMENT_PLAN/README.md). The monitoring obligation types — including
 the `UnitMonitor` of [§2.4](#24-per-execution-unit-obligation--boundexecutionunitmonitor) — are assigned to **Phase 3**,
 their decoder and non-vacuity refinements in **Phase 3**, and the
-`validateTopology` fold in **Phase 67**; the execution-set monitoring fold rides the whole-deployment seal in
+`validateTopology` fold in **Phase 27**; the execution-set monitoring fold rides the whole-deployment seal in
 **Phase 3**; rendered monitoring shapes and baked binaries (including the alert receiver) are assigned to
 **Phases 33 and 56**;
-the bounded Prometheus/Grafana projection and derived rules/panels are assigned to **Phase 63**, while the receiver,
+the bounded Prometheus/Grafana projection and derived rules/panels are assigned to **Phase 23**, while the receiver,
 the `AccessScope`-behind-Keycloak obligation, and any optional local Thanos companion remain owned by their
 respective later delivery surfaces; the `workflow-health` TableView
-projection in **Phase 65** and the orchestrator/worker SLO-status event in **Phase 69**; the extension surfaces in **Phase 91**
-(infernix) and **Phase 93** (jitML → TensorBoard); the peer-cluster posture and the forest foreclosure in
-**Phase 74**; and the decode-rejection tests in **Phase 7**. This doc never maintains a competing status
+projection in **Phase 25** and the orchestrator/worker SLO-status event in **Phase 29**; the extension surfaces in **Phase 51**
+(infernix) and **Phase 53** (jitML → TensorBoard); the peer-cluster posture and the forest foreclosure in
+**Phase 34**; and the decode-rejection tests in **Phase 7**. This doc never maintains a competing status
 ledger; it states the target shape and links back for status, per
 [documentation_standards.md §6](../documentation_standards.md#6-honesty-the-proventestedassumed-discipline).
 

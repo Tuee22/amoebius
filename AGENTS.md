@@ -14,7 +14,7 @@ not duplicate, summarize, qualify, or override this file; the documentation chec
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: CLAUDE.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, README.md, documents/decision_log.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md
+**Referenced by**: CLAUDE.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, README.md, documents/decision_log.md, documents/engineering/testing_failure_iteration.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md
 **Generated sections**: none
 
 </details>
@@ -25,26 +25,46 @@ LLMs must not run `git add`, `git commit`, or `git push`.
 
 Staging, committing, and pushing changes are reserved solely for the human user.
 
-## Development Compiler Serialization
+## No Commit Barrier
 
-LLMs must serialize all development work that can invoke a compiler or linker. This includes Cabal builds,
-tests, and runs; direct GHC invocations; compile-negative checks; component and mutation matrices; and every
-generated harness row that performs any of those operations.
+Agents never wait for the human to commit, between sprints, phases, or gate runs. Uncommitted changes —
+source, plan status projections, and `validation-records/**` bundles alike — may accumulate in the local
+worktree for as long as the work takes. A missing commit is never a reason to pause, ask the user to act,
+or stop short of the task.
+
+An agent continues to the next phase as soon as the verifier admits it. The verifier admits a successor from
+the just-published, still-uncommitted predecessor bundle under the exact-read and complete re-derivation
+conditions in [Reproducibility](#reproducibility). If the verifier refuses solely because the predecessor is
+uncommitted, that is a validator defect to repair in Haskell under the
+[Kernel Budget](#kernel-budget), not a handoff to the human. The human commits when they choose, for
+durability and review; no agent step depends on it
+([DL-0044](documents/decision_log.md#dl-0044--agents-do-not-wait-for-commits-between-phases)).
+
+## Development Compiler Concurrency
+
+Every build is serial, and an LLM starts compiler- or linker-bearing work one command at a time. This covers
+Cabal builds, tests, and runs; direct GHC invocations; compile-negative checks; component diagnostics; and
+verifier commands.
 
 - Start at most one compiler- or linker-bearing command at a time and wait for it to finish before starting
   another. Do not overlap compile-only work with full-link work.
 - Pass `--jobs=1` or `-j1` to every Cabal command that can build. Do not pass GHC an unbounded `-j` or a
   parallelism value greater than one.
-- Execute compiler-bearing matrix and harness rows one at a time. Do not use `xargs -P` above one, GNU
-  `parallel`, background jobs, concurrent subprocess pools, parallel tool calls, or subagents to run compiler-
-  or linker-bearing work.
-- A generated development harness must encode serial execution as a fixed invariant and must not expose an
-  environment variable, argument, detected CPU count, or other override that can raise compiler or linker
-  concurrency.
+- Do not use `xargs -P` above one, GNU `parallel`, background jobs, concurrent subprocess pools, parallel
+  tool calls, or subagents to run compiler- or linker-bearing work.
+- A generated development harness must keep per-build serial execution as a fixed invariant and must not
+  expose an environment variable, argument, detected CPU count, or other override that can raise compiler or
+  linker concurrency.
 
-Only the human user may run compiler- or linker-bearing development work with concurrency above one. An LLM
-must not infer permission to raise concurrency from available memory, CPU count, elapsed time, prior success,
-or the absence of other observed compiler processes.
+The only sanctioned concurrency is the verifier's bounded cold-unit matrix: one verifier command builds
+independent matrix units side by side, each in its own cold tree and each build serial. The verifier derives
+the width in Haskell from host capacity under a compiled cap; no argument, environment variable,
+gate-specification field, or agent may set or raise it, and an LLM must not infer permission for any other
+concurrency from available memory, CPU count, elapsed time, prior success, or the absence of other observed
+compiler processes. Only the human user may run compiler- or linker-bearing work concurrently outside that
+matrix. The mechanics are owned by the
+[gate-runner doctrine](documents/engineering/gate_runner_doctrine.md#3-the-runner)
+([DL-0045](documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
 
 ## Tracked Source Boundary
 
@@ -86,14 +106,16 @@ status procedure.
 
 Within one phase, a sprint's `Blocked by` edge declares implementation order, not a request for intermediate
 user confirmation. Agents continue through implementation-ready sprint seams and run
-`amoebius-validate preview phase NN`, which runs the complete gate and mints nothing, then
-`amoebius-validate accept --phase NN`, which runs the same gate and, when every row is green, records the
-receipt and applies exactly one phase's status patch. An agent never edits a status line by hand; only the
+`amoebius-validate accept --phase NN`, which runs the complete gate and, when every row is green, records the
+receipt and applies exactly one phase's status patch. When the gate is red, agents follow
+[Failure-Driven Iteration](#failure-driven-iteration) before the next full run. `preview` runs the same gate
+and mints nothing; it is never a required step. An agent never edits a status line by hand; only the
 verifier's `accept` and `reset` write status, and one phase advances per accept. A reset is receipt-bearing
 and names both a validator gap and a product-gap legacy identifier. A component diagnostic or partial
 candidate must never be presented as a pass
 ([DL-0009](documents/decision_log.md#dl-0009--status-authority-is-one-human-act-per-transition),
-([DL-0013](documents/decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible))).
+([DL-0013](documents/decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible)),
+[DL-0046](documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
 
 Four ordering barriers are named by role, never by ordinal. `DSL_BARRIER` is the hardware-free end-to-end DSL
 gate; `BOOTSTRAP_HANDOFF` validates the bounded `pb`-to-Haskell handoff; `HOST_ENSURE` is the hardware-free
@@ -113,7 +135,11 @@ using version-compatible native GHCup and GHC. Version checks are sufficient too
 archive, executable digest pin, signature, prepared bootstrap file set, operating-system, CPU-architecture,
 GPU, device, container/VM engine, privileged account, or specific host is required before `DSL_BARRIER`.
 All substrate and hardware observations in those gates are supplied Haskell values or fake boundaries;
-generic preflight must not discover hardware. Installed native tool paths are explicit read-only inputs;
+generic preflight must not discover hardware. The one host read in those gates is the matrix's resource
+admission — processor count, available memory, and free disk — which bounds unit concurrency and supplies no
+verdict, digest input, or substrate claim
+([DL-0045](documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+Installed native tool paths are explicit read-only inputs;
 Cabal is an available build tool rather than a digest-pinned prerequisite. Compiler correctness remains an
 assumption. Source and receipt hashes retain their separate custody role
 ([DL-0025](documents/decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier)).
@@ -135,6 +161,27 @@ later phase may be prepared ahead of the validated frontier only after that phas
 independent oracle exist; such work yields component diagnostics only, must not use `pb`, and cannot begin live
 or hardware-bearing effects or mint phase evidence before its predecessor gate passes.
 
+## Failure-Driven Iteration
+
+A phase starts from a gate result. When a full run is red, its persisted unit outcomes name the failed units
+and the units the run never reached. The method is owned by the
+[failure-driven iteration slice](documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration);
+agents follow it in this order:
+
+1. After a candidate fix, rerun only the failed unit with
+   `amoebius-validate diagnose phase NN --units <key>`, using an incremental build wherever a warm tree
+   exists, until that unit is green. When several units failed, fix them all, then rerun each failed unit
+   individually.
+2. Then rerun only the unreached units with `--units unreached`. A unit that turns red returns to step 1.
+3. Run the next full gate, `accept --phase NN` with every mutant, only when `diagnose` reports
+   `ready-for-gate`.
+
+No other full run is started: not `preview` as a step (it runs only at the user's request), not a repeated
+`accept` to check a result, and not `replay` unless the verifier refuses with `PredecessorNotReproduced` or
+another refusal that names it.
+`--units all` runs only at the user's request. A diagnostic outcome is never evidence and is never presented
+as a pass ([DL-0046](documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
+
 ## Reproducibility
 
 A receipt is not a signature; it is a content-addressed record of one runner execution whose reproducible
@@ -143,7 +190,10 @@ verifier and governance digests: a green re-run creates a new immutable record, 
 receipt and appends an immutable `validation-records/**/voids/**` marker, and the next gate refuses
 `PredecessorNotReproduced` until replay is green. The Done line remains until a successful replay or explicit
 verifier reset; neither an older same-digest bundle nor an ignored cache can bypass the marker
-([DL-0019](documents/decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record)). The verifier never
+([DL-0019](documents/decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record)). One replay runs
+its ordered gates on unchanged source, threads each green phase's exact-source pass into its successor, and
+publishes the green prefix only after the fold
+([DL-0048](documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)). The verifier never
 requires or uses `sudo` and holds no issuer key. The canonical accepted bundle is committed under
 `validation-records/**` with the receipt digest beside Done status in the phase document; the human commits
 that reviewable worktree change for durability. A subsequent numerical phase may use the just-published
@@ -165,7 +215,11 @@ not change a frozen body without landing that entry in the same change, and no i
 ## Kernel Budget
 
 The validator — the gate-specification library, the runner, and the retained custody core — is at most
-14,000 lines and never above the last accepted count. It contains no conditional compilation, no per-phase
+14,000 lines and never above the last accepted count. The one exception is the single raise that
+[DL-0045](documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+admits: from its receipt-bearing reset until the next receipt, the cap is the absolute budget, and the count
+that receipt records becomes the ratchet again. The runner's reusable matrix and iteration helpers are
+validator code inside this budget. The validator contains no conditional compilation, no per-phase
 run module (a path segment ending in `Run`; the generic runner is not one), no phase-number literal, and one
 phase table. An LLM must not add a per-phase validator module or a
 validator-only test corpus; a gate's subject is shipped product code, and its examples are Haskell values the

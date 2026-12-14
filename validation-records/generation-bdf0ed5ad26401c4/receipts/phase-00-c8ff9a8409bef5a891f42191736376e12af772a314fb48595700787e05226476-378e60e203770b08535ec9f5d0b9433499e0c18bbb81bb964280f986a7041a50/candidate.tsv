@@ -1,0 +1,9 @@
+candidate	phase=0	capability=documentation_suite
+spec-digest	ed3adebf777f1160f1d7f3ae354894003bc2969734bb494af78775c4becb7c6a
+record	amoebius-status-reset.v1
+decision	"DL-0045"
+validator-gap	"replay re-derivation, gate subset selectors and an unanchored kernel ratchet; serial cold mutation matrix"
+product-gap	LTD-VAL-003
+status-preimage	0f2f877d6ae655d314542df164e9c23f88c309ceb495ca80a0deea9b64a1509e
+target	0
+

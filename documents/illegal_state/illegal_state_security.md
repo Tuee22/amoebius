@@ -18,7 +18,7 @@ owned by [platform_services_doctrine.md](../engineering/platform_services_doctri
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_security.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/inforcespec_migration_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_storage.md, documents/illegal_state/illegal_state_techniques.md, documents/illegal_state/illegal_state_tenancy.md
+**Referenced by**: DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_security.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/inforcespec_migration_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_storage.md, documents/illegal_state/illegal_state_techniques.md, documents/illegal_state/illegal_state_tenancy.md
 **Generated sections**: none
 
 </details>
@@ -138,7 +138,7 @@ equality against the separately authored Haskell
 `expectedNetworkPolicyEdges :: InForceSpec -> Set ServiceEdge`, which does not call the production policy
 renderer; no encoded edge oracle is tracked) + `gadt-decode` (the consumer handle exists
 only once the dependency edge does; the ownership fold over the dependency graph) + `live-effect` residue
-(that the CNI actually admits the derived flow). Phase 64 owns the `linux-cpu` residue challenge with an
+(that the CNI actually admits the derived flow). Phase 24 owns the `linux-cpu` residue challenge with an
 independent scratch Pod: absent edge must deny, adding `scratch→minio` must admit, and removing it must deny
 again; the Haskell policy-swap mutant must fail `expectedNetworkPolicyEdges`. Any rendered policy or encoded
 comparison corpus is materialized only beneath `.build/test-corpora/**`.
@@ -167,7 +167,7 @@ NodePort arm) + `rendered-artifact-oracle` (the no-backdoor-ingress semantic pre
 NodePort or Keycloak-skipping Ingress in the rendered manifest, whose target Register-1 validation is owned by Phase 3) + `gadt-decode` (only the edge holds
 the expose-to-wild capability, and endpoint kinds are distinct non-interconverting indices — a self-published
 wild endpoint has no constructor) + `live-effect` residue (that the running cluster in fact exposes no
-unauthenticated path). Phase 64 owns the `linux-cpu` residue challenge: the sole LoadBalancer must be the
+unauthenticated path). Phase 24 owns the `linux-cpu` residue challenge: the sole LoadBalancer must be the
 Keycloak/Envoy edge, a tracked Haskell NodePort mutant must lazily render its raw object beneath
 `.build/test-corpora/**`, turn the scanner red, and leave the clean projection green; no raw NodePort seed is
 version controlled. The only allowed `HostLocalPeer` NodePort must succeed on node loopback while an actual
@@ -198,7 +198,7 @@ the child's Vault at runtime).
 
 ### 3.9 A plaintext spec at rest
 
-**Delivery-owner:** `Phase-61`
+**Delivery-owner:** `Phase-21`
 
 **Case-family:** `security`
 
@@ -308,7 +308,7 @@ runtime).
 
 ### 3.42 An admin mutation without a root-token capability + an unsealed-Vault witness
 
-**Delivery-owner:** `Phase-61`
+**Delivery-owner:** `Phase-21`
 
 **Case-family:** `security`
 
@@ -393,12 +393,12 @@ graph, with no grant crossing a tenant tag) + `live-effect` residue (provider-st
 normalized content digests, one coalesced target/base witness, store-global MinIO components, and the sealed
 transition high-water; the policies refuse a live cross-tenant read).
 
-**Permanently invalidated Phase-66 run report.** The Register-3 gate derives 18 qualified actions for two equal-shaped tenants and reads
+**Permanently invalidated Phase-26 run report.** The Register-3 gate derives 18 qualified actions for two equal-shaped tenants and reads
 the resulting Keycloak, Vault, Pulsar, MinIO, Kubernetes, and Postgres administrative objects through six
 separated observers. The hand-authored-grant and outer/inner-tenant-mismatch twins have zero provider effects;
 `drop_provider_arm` and `collapse_tenant_key` both turn the unchanged gate red, and complete target inventories
-return to preflight. The actual cross-subject/cross-tenant request refusal remains the Phase-68 live-effect
-residue, not a Phase-66 claim. Ledger `external-run-reference`.
+return to preflight. The actual cross-subject/cross-tenant request refusal remains the Phase-28 live-effect
+residue, not a Phase-26 claim. Ledger `external-run-reference`.
 
 ### 3.79 A UI action whose server authorization does not match its declaration
 
@@ -462,14 +462,14 @@ the Python gate, and materialized mutant descriptors are retired authorities. Li
 identity-provider, and provider-policy enforcement remains UNVERIFIED. See
 [Phase 8](../../DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md).
 
-**Current Phase 70 validation contract.** The Register-2 `serve-ui` Haskell boundary derives tenant, subject,
+**Current Phase 30 validation contract.** The Register-2 `serve-ui` Haskell boundary derives tenant, subject,
 permission, and epoch from a signed credential. Own-scope read/mutation reaches the modeled guarded handler,
 while foreign, forged-header, wrong-origin, and stale twins produce no handler invocation; startup,
 private-plan, idempotency, and WebSocket pairs are independently pinned, and nine production mutations must
 turn red. The startup battery includes an extra unreferenced linked handler, and the real five-calculus
 projection accounts for 80 units. The complete integrated gate remains **NOT VALIDATED**.
 Live Keycloak, edge exclusivity, provider policy, cluster deployment, and HA remain UNVERIFIED. See
-[Phase 70](../../DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md).
+[Phase 30](../../DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md).
 
 ### 3.80 A subject resolving or mutating another subject's resource without a grant
 
@@ -524,7 +524,7 @@ construction, scope retagging, request-index escape, and request-scope forgery f
 the registry-backed owner-equality mutant makes both swaps red. Provider enforcement remains the live residue.
 See [Phase 6](../../DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md).
 
-**Permanently invalidated Phase-68 run report.** The Register-3 gate authenticates and introspects three real Keycloak credentials across
+**Permanently invalidated Phase-28 run report.** The Register-3 gate authenticates and introspects three real Keycloak credentials across
 two tenants, then drives a constructor-private Haskell request context through paired own/foreign Postgres RLS,
 derived MinIO-key, and derived Pulsar-namespace operations. Independent provider and CNI observations find no
 foreign state, message, cursor, or network effect; exact teardown passes. `drop_user_predicate` and

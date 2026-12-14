@@ -127,7 +127,7 @@ correspondenceJoinChecks = behaviorJoinChecks "correspondence" "LTD-VAL-002"
     ,("subject-not-shipped",spec,"| maybe False (Set.member stanza) closure -> []","| True -> []")
     ,("retired-domain-literal","src/plan-decisions/Amoebius/Plan/PhaseIdentity.hs",
       "lookupPhaseIdentity ordinal = Map.lookup ordinal phaseIdentityByOrdinal",
-      "lookupPhaseIdentity ordinal = case [row | row <- allPhaseIdentities, phaseIdentityOrdinal row == ordinal || (ordinal == fst reservedGap && phaseIdentityCapability row == \"typed_spine\")] of row : _ -> Just row; [] -> Nothing")]
+      "lookupPhaseIdentity ordinal = case [row | row <- allPhaseIdentities, phaseIdentityOrdinal row == ordinal || (ordinal == 56 && phaseIdentityCapability row == \"typed_spine\")] of row : _ -> Just row; [] -> Nothing")]
 
 custodyJoinChecks :: FilePath -> IO [(Text, Bool, Text)]
 custodyJoinChecks = behaviorJoinChecks "custody" "LTD-VAL-003"
@@ -203,7 +203,7 @@ bootstrapSourceJoinChecks directory = do
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000","LTD-SRC-001","LTD-SRC-005","LTD-SRC-006","LTD-SRC-008","LTD-META-001","LTD-NAME-001",
-    "LTD-SRC-007","LTD-SRC-009","LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-BOOT-001"]
+    "LTD-SRC-007","LTD-SRC-009","LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-VAL-009","LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001","LTD-KRN-002","LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002","LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -223,7 +223,7 @@ sourceGraphJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (fil
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000","LTD-SRC-001","LTD-SRC-005","LTD-SRC-006","LTD-SRC-008","LTD-META-001","LTD-NAME-001",
-    "LTD-SRC-007","LTD-SRC-009","LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-BOOT-001"]
+    "LTD-SRC-007","LTD-SRC-009","LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-VAL-009","LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001","LTD-KRN-002","LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002","LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -240,7 +240,7 @@ ignoreContextJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (f
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001",
-    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -259,7 +259,7 @@ runtimeIdentityJoinChecks = behaviorJoinChecksAgainst otherSource currentSource 
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001",
-    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -274,7 +274,7 @@ pulumiSourceJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (fi
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001",
-    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -289,7 +289,7 @@ toolSourceJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (filt
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001",
-    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -307,7 +307,7 @@ testSourceJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (filt
   missing identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
   due = ["LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001",
-    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+    "LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missing due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missing (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -324,7 +324,7 @@ vendorSourceJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (fi
   subject = "src/Amoebius/Toolchain/Provenance.hs"
   missingReport identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
-  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missingReport due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missingReport (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -339,7 +339,7 @@ probeSourceJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (fil
   probe = "src/Amoebius/Toolchain/Probe.hs"
   missingReport identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
-  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missingReport due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missingReport (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -356,7 +356,7 @@ admissionJoinChecks = behaviorJoinChecksAgainst otherSource currentSource (filte
   versions = "src/Amoebius/Toolchain/Versions.hs"
   missingReport identifier = "LegacyAnalyzerUnavailable:" <> identifier <> ":snapshot"
   after identifier = "LegacyQualificationUnavailable:" <> identifier <> ":snapshot"
-  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001"]
+  due = ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001"]
   currentSource = map missingReport due <> map after ["LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003"]
   otherSource = map missingReport (due <> ["LTD-KRN-002", "LTD-KRN-003"]) <> [after "LTD-KRN-001"]
 
@@ -809,7 +809,7 @@ scenarios =
   , ("unexpected-row", "LegacyUnexpectedRow" : baseline)
   , ("wrong-scope", "LegacyUnexpectedRow" : replaceKernel "LegacyRowMissing")
   , ("finding-due", replaceKernel "LegacyFindingDue")
-  , ("after-owner", map unavailable ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-BOOT-001", "LTD-KRN-002", "LTD-KRN-003"] <> [kernel "LegacyQualificationUnavailable"])
+  , ("after-owner", map unavailable ["LTD-SRC-007", "LTD-SRC-009", "LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-BOOT-001", "LTD-KRN-002", "LTD-KRN-003"] <> [kernel "LegacyQualificationUnavailable"])
   , ("unknown-phase", ["LegacyPhaseUnknown"])
   ]
 

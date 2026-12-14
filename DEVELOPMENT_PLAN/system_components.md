@@ -16,7 +16,7 @@ the bounded governance observation below supplies no result for the target compo
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, documents/engineering/lift_and_compose_doctrine.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, documents/engineering/lift_and_compose_doctrine.md
 **Generated sections**: none
 
 </details>
@@ -86,10 +86,10 @@ closed Haskell sum; they are not separate products or foreign-language entry poi
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Executable and total role dispatch | `app/**/Main.hs`; `src/**/Command.hs`; `src/**/Role.hs` | [Daemon Topology §1](../documents/engineering/daemon_topology_doctrine.md#1-one-runtime-binary-three-contexts) | [3](phase_03_typed_spine.md), [70](phase_70_ui_projection_runtime.md), [55](phase_55_bootstrap_coordinator_kind.md) |
-| Haskell command-mode administration | `src/**/AdminClient.hs` | [Bootstrap Sequence §5](../documents/engineering/bootstrap_sequence_doctrine.md#5-the-admin-control-plane-the-cli--the-control-plane-daemon-rest-api) | [65](phase_65_live_dsl_deploy.md) |
-| Sudo host daemon and host-worker supervision | `src/**/Host/*.hs`; `src/**/HostWorker/*.hs` | [Daemon Topology §1](../documents/engineering/daemon_topology_doctrine.md#1-one-runtime-binary-three-contexts) | [55](phase_55_bootstrap_coordinator_kind.md), [89](phase_89_apple_metal_host_daemon.md) |
-| Control-plane daemon, capacity scheduler, and unelected workers | `src/**/ControlPlane/*.hs`; `src/**/Scheduler/*.hs`; `src/**/Workflow/*.hs` | [Daemon Topology §§3–4](../documents/engineering/daemon_topology_doctrine.md#3-the-control-plane-daemon) | [59](phase_59_capacity_scheduler.md), [65](phase_65_live_dsl_deploy.md), [69](phase_69_content_store_workflow.md) |
+| Executable and total role dispatch | `app/**/Main.hs`; `src/**/Command.hs`; `src/**/Role.hs` | [Daemon Topology §1](../documents/engineering/daemon_topology_doctrine.md#1-one-runtime-binary-three-contexts) | [3](phase_03_typed_spine.md), [30](phase_30_ui_projection_runtime.md), [15](phase_15_bootstrap_coordinator_kind.md) |
+| Haskell command-mode administration | `src/**/AdminClient.hs` | [Bootstrap Sequence §5](../documents/engineering/bootstrap_sequence_doctrine.md#5-the-admin-control-plane-the-cli--the-control-plane-daemon-rest-api) | [25](phase_25_live_dsl_deploy.md) |
+| Sudo host daemon and host-worker supervision | `src/**/Host/*.hs`; `src/**/HostWorker/*.hs` | [Daemon Topology §1](../documents/engineering/daemon_topology_doctrine.md#1-one-runtime-binary-three-contexts) | [15](phase_15_bootstrap_coordinator_kind.md), [49](phase_49_apple_metal_host_daemon.md) |
+| Control-plane daemon, capacity scheduler, and unelected workers | `src/**/ControlPlane/*.hs`; `src/**/Scheduler/*.hs`; `src/**/Workflow/*.hs` | [Daemon Topology §§3–4](../documents/engineering/daemon_topology_doctrine.md#3-the-control-plane-daemon) | [19](phase_19_capacity_scheduler.md), [25](phase_25_live_dsl_deploy.md), [29](phase_29_content_store_workflow.md) |
 
 ## 1.5. The core algebra — five calculi, two indices, one contract
 
@@ -101,7 +101,7 @@ Their tests, independent semantic expectations, and mutants are also `.hs`.
 | Five calculi and their indexed base composition | `src/Amoebius/Calculus/{Artifact,Budget,Evidence,Lift,Workflow}/**/*.hs`; `src/calculus-composition/Amoebius/Calculus/Composition.hs`; `test/spec/calculus/*.hs` | [Lift and Compose Doctrine](../documents/engineering/lift_and_compose_doctrine.md) | [3–7](legacy_tracking_for_deletion.md#5-dsl-divergence), [10](legacy_tracking_for_deletion.md#5-dsl-divergence) |
 | Scope and resource indices | `src/scope-index/Amoebius/Scope/{Attested,Index,Flow}.hs`; `src/capacity-topology/Amoebius/Capacity/{Types,Vector,Fits}.hs`; `src/capacity-topology/Amoebius/Placement/{Witness,Ledger,Elastic}.hs`; `src/capacity-topology/Amoebius/Dsl/Topology.hs` | [Extension Security](../documents/engineering/extension_conformance_security.md), [Resource Capacity Doctrine](../documents/engineering/resource_capacity_doctrine.md) | [6](phase_06_extension_admission_attested_scope.md), [4](phase_04_witness_manifests_capacity_storage.md), [28–32](phase_04_witness_manifests_capacity_storage.md) |
 | Formal/checker models | `src/Amoebius/Formal/{Model,Interpret,Explore,EmitTLA,ToyModel}.hs`; `src/formal-composition-model/**`; checkers `src/{explicit-state-checker,symbolic-checker,refinement-checker,compile-fail-harness}/**`; Haskell semantic oracles and the run-local fake SMT boundary under `test/spec/formal/**` plus `test/spec/compile_fail_harness/**`; package-hidden the proof-assistant track–16 supervisors under `src/validation-kernel/**`; later checker/model modules under their phase roots | [Formal Model Doctrine](../documents/engineering/formal_model_doctrine.md), [Testing Doctrine §9](../documents/engineering/testing_doctrine.md#9-derivation-generated-enumeration-authored-expectation) | [11–19](later_phases.md) |
-| Deterministic simulation substrate | `src/Amoebius/Sim/**/*.hs`; `test/spec/sim/{SimSpec,FaultContracts}.hs`; `test/harness/deterministic_simulation/CalculusProjection.hs`; package-hidden Phase 75 supervisor | [Deterministic Simulation Doctrine](../documents/engineering/deterministic_simulation_doctrine.md) | [75](phase_75_gateway_migration_drills.md), later adopters [58–59](phase_58_object_reconciler.md) |
+| Deterministic simulation substrate | `src/Amoebius/Sim/**/*.hs`; `test/spec/sim/{SimSpec,FaultContracts}.hs`; `test/harness/deterministic_simulation/CalculusProjection.hs`; package-hidden Phase 35 supervisor | [Deterministic Simulation Doctrine](../documents/engineering/deterministic_simulation_doctrine.md) | [35](phase_35_gateway_migration_drills.md), later adopters [18–19](phase_18_object_reconciler.md) |
 | Extension declaration, laws, conformance gate, and transactions | Phase 6 declaration `src/extension-declaration/Amoebius/Extension/Declaration.hs`; Phase 6 per-extension evaluator; Phase 6 normalized composite/C1–C7 evaluator; Phase 6 typed identity/scope/namespace/policy kernel and S1–S6 evaluator; Phase 6 declaration-derived plan, generated-suite/verdict/admission kernel `src/extension-conformance-gate/Amoebius/Extension/Conformance/Gate.hs`; Phase 8 closed GADT and schema/policy/statement projection `src/transaction-vocabulary/Amoebius/Transaction/Vocabulary.hs`; independent `.hs` oracles, compiler fixtures, production mutants, and package-hidden supervisors; later `src/**/Extension/*.hs` and `test/**/Extension/*.hs` | [Extension Conformance Doctrine](../documents/engineering/extension_conformance_doctrine.md), [Extension Conformance Laws](../documents/engineering/extension_conformance_laws.md), [Extension Security](../documents/engineering/extension_conformance_security.md), [Transaction Laws](../documents/engineering/extension_conformance_transactions.md) | [20–24](phase_06_extension_admission_attested_scope.md), [8](phase_08_ui_program_language_binding.md) |
 
 ## 2. The DSL — Dhall decoder + chain/Step kernel
@@ -136,7 +136,7 @@ manifests and observation records are lazy `.build/**` materializations.
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
 | Total typed renderer | `src/**/Manifest/*.hs`; `test/**/Manifest/*.hs` | [Manifest Generation Doctrine §2](../documents/engineering/manifest_generation_doctrine.md#2-the-typed-manifest-model-renderall-is-the-sole-public-pure-function-to-objects) | [3](phase_03_typed_spine.md) |
-| Snapshot-bound SSA reconciler | `src/**/Reconcile/*.hs` | [Manifest Generation Doctrine §5](../documents/engineering/manifest_generation_doctrine.md#5-the-applyreconcile-engine-snapshot-bound-typed-actions) | [58](phase_58_object_reconciler.md) |
+| Snapshot-bound SSA reconciler | `src/**/Reconcile/*.hs` | [Manifest Generation Doctrine §5](../documents/engineering/manifest_generation_doctrine.md#5-the-applyreconcile-engine-snapshot-bound-typed-actions) | [18](phase_18_object_reconciler.md) |
 
 ## 4. Capabilities — the capability→provider→shape binder
 
@@ -162,10 +162,10 @@ live target.
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Base image recipe and Distribution registry | `src/Amoebius/Image/{Recipe,Bake,BakeInventory,CanonicalBakeCatalog,BaseChannel,BuildArgv,RenderDockerfile}.hs`; `src/**/Platform/Registry*.hs` | [Image Build Doctrine](../documents/engineering/image_build_doctrine.md), [Service Capability Doctrine §3](../documents/engineering/service_capability_doctrine.md#3-canonical-providers-extension-is-capability-specific) | [5](phase_05_substrates_lanes_image_recipe.md), [56](phase_56_base_image_registry.md) |
-| Object store, message bus, retained storage | `src/**/Platform/{ObjectStore,MessageBus,Storage}*.hs` | [Platform Services Doctrine](../documents/engineering/platform_services_doctrine.md) | [60–62](phase_60_retained_storage.md) |
-| SQL, Redis, observability, readiness | `src/**/Platform/{Sql,Redis,Observability,Readiness}*.hs` | [Platform Services Doctrine](../documents/engineering/platform_services_doctrine.md) | [63](phase_63_platform_services_2.md) |
-| Identity and single ingress | `src/**/Platform/{Identity,Edge}*.hs` | [Platform Services Doctrine §9](../documents/engineering/platform_services_doctrine.md#9-the-loadbalancer-and-the-single-wild-ingress-path) | [64](phase_64_keycloak_ingress.md) |
+| Base image recipe and Distribution registry | `src/Amoebius/Image/{Recipe,Bake,BakeInventory,CanonicalBakeCatalog,BaseChannel,BuildArgv,RenderDockerfile}.hs`; `src/**/Platform/Registry*.hs` | [Image Build Doctrine](../documents/engineering/image_build_doctrine.md), [Service Capability Doctrine §3](../documents/engineering/service_capability_doctrine.md#3-canonical-providers-extension-is-capability-specific) | [5](phase_05_substrates_lanes_image_recipe.md), [16](phase_16_base_image_registry.md) |
+| Object store, message bus, retained storage | `src/**/Platform/{ObjectStore,MessageBus,Storage}*.hs` | [Platform Services Doctrine](../documents/engineering/platform_services_doctrine.md) | [20–22](phase_20_retained_storage.md) |
+| SQL, Redis, observability, readiness | `src/**/Platform/{Sql,Redis,Observability,Readiness}*.hs` | [Platform Services Doctrine](../documents/engineering/platform_services_doctrine.md) | [23](phase_23_platform_services_2.md) |
+| Identity and single ingress | `src/**/Platform/{Identity,Edge}*.hs` | [Platform Services Doctrine §9](../documents/engineering/platform_services_doctrine.md#9-the-loadbalancer-and-the-single-wild-ingress-path) | [24](phase_24_keycloak_ingress.md) |
 
 ## 6. The native Pulsar client — `lib:pulsar-client`
 
@@ -175,7 +175,7 @@ view and any bindings/checksums are generated lazily beneath `.build/proto/**`.
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
 | Protocol declaration and generated projection | `Amoebius.Pulsar.Wire.protocolDeclarations`; generated `PulsarApi.proto` is run-local only | [Pulsar Client Doctrine](../documents/engineering/pulsar_client_doctrine.md) | [3](phase_03_typed_spine.md) |
-| Native client and bounded live correspondence | `src/**/Pulsar/*.hs`; `test/**/Pulsar/*.hs` | [Pulsar Client Doctrine](../documents/engineering/pulsar_client_doctrine.md) | [67](phase_67_pulsar_client.md) |
+| Native client and bounded live correspondence | `src/**/Pulsar/*.hs`; `test/**/Pulsar/*.hs` | [Pulsar Client Doctrine](../documents/engineering/pulsar_client_doctrine.md) | [27](phase_27_pulsar_client.md) |
 
 ## 7. The content-addressed store + determinism kernel
 
@@ -184,8 +184,8 @@ Haskell. Blobs, manifests, cache contents, and run evidence are runtime or `.bui
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Store and workflow runtime | `src/**/{Store,Workflow}/*.hs` | [Content Addressing Doctrine](../documents/engineering/content_addressing_doctrine.md) | [69](phase_69_content_store_workflow.md) |
-| Determinism and bounded JIT cache | `src/**/{Determinism,Cache}/*.hs` | [Content Addressing Determinism](../documents/engineering/content_addressing_determinism.md) | [80](phase_80_determinism_jitcache.md) |
+| Store and workflow runtime | `src/**/{Store,Workflow}/*.hs` | [Content Addressing Doctrine](../documents/engineering/content_addressing_doctrine.md) | [29](phase_29_content_store_workflow.md) |
+| Determinism and bounded JIT cache | `src/**/{Determinism,Cache}/*.hs` | [Content Addressing Determinism](../documents/engineering/content_addressing_determinism.md) | [40](phase_40_determinism_jitcache.md) |
 
 ## 8. Vault, secrets & PKI
 
@@ -194,8 +194,8 @@ are runtime-only and never tracked or retained as gate evidence.
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Vault client, root unseal, and PKI | `src/**/Vault/*.hs`; `test/**/Vault/*.hs` | [Vault / PKI Doctrine](../documents/engineering/vault_pki_doctrine.md) | [61](phase_61_vault_pki.md) |
-| Haskell administrative path | `src/**/ControlPlane/Admin*.hs` | [Bootstrap Sequence §5](../documents/engineering/bootstrap_sequence_doctrine.md#5-the-admin-control-plane-the-cli--the-control-plane-daemon-rest-api) | [65](phase_65_live_dsl_deploy.md) |
+| Vault client, root unseal, and PKI | `src/**/Vault/*.hs`; `test/**/Vault/*.hs` | [Vault / PKI Doctrine](../documents/engineering/vault_pki_doctrine.md) | [21](phase_21_vault_pki.md) |
+| Haskell administrative path | `src/**/ControlPlane/Admin*.hs` | [Bootstrap Sequence §5](../documents/engineering/bootstrap_sequence_doctrine.md#5-the-admin-control-plane-the-cli--the-control-plane-daemon-rest-api) | [25](phase_25_live_dsl_deploy.md) |
 
 ## 9. Substrate tool-ensure + base-image build
 
@@ -205,12 +205,12 @@ lazy `.build/**` products.
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Bounded pre-binary handoff | `pb/**` exception only | [Repository Layout Doctrine](../documents/engineering/repository_layout_doctrine.md) | [50](phase_50_host_assert_cli.md) |
-| Haskell tool-ensure kernel | `src/Amoebius/Host/{Substrate,Frame,HostTool,Ensure,Reconciler,Lift,Context}.hs`; independent Haskell oracle/spec and package-hidden Phase-51 supervisor | [Substrate Doctrine](../documents/engineering/substrate_doctrine.md) | [51](phase_51_host_ensure_kernel.md) |
-| Native engine and frame adapters | Linux ownership in `src/Amoebius/Host/LinuxEngine.hs`; Apple/Windows target ownership in `src/**/Substrate/*.hs` and `src/**/Engine/*.hs` | [Substrate Doctrine](../documents/engineering/substrate_doctrine.md) | [52–54](phase_52_linux_engine_bringup.md) |
-| Haskell cluster bootstrap coordinator | `src/**/Cluster/*.hs` | [Bootstrap Sequence Doctrine](../documents/engineering/bootstrap_sequence_doctrine.md) | [55](phase_55_bootstrap_coordinator_kind.md) |
-| Native/complementary image materialization | `src/**/Image/*.hs` | [Image Build Doctrine](../documents/engineering/image_build_doctrine.md) | [56–57](phase_56_base_image_registry.md) |
-| Physical host compute | `src/**/HostWorker/*.hs` | [Substrate Doctrine §5](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized) | [89](phase_89_apple_metal_host_daemon.md) |
+| Bounded pre-binary handoff | `pb/**` exception only | [Repository Layout Doctrine](../documents/engineering/repository_layout_doctrine.md) | [10](phase_10_host_assert_cli.md) |
+| Haskell tool-ensure kernel | `src/Amoebius/Host/{Substrate,Frame,HostTool,Ensure,Reconciler,Lift,Context}.hs`; independent Haskell oracle/spec and package-hidden Phase-11 supervisor | [Substrate Doctrine](../documents/engineering/substrate_doctrine.md) | [11](phase_11_host_ensure_kernel.md) |
+| Native engine and frame adapters | Linux ownership in `src/Amoebius/Host/LinuxEngine.hs`; Apple/Windows target ownership in `src/**/Substrate/*.hs` and `src/**/Engine/*.hs` | [Substrate Doctrine](../documents/engineering/substrate_doctrine.md) | [12–14](phase_12_linux_engine_bringup.md) |
+| Haskell cluster bootstrap coordinator | `src/**/Cluster/*.hs` | [Bootstrap Sequence Doctrine](../documents/engineering/bootstrap_sequence_doctrine.md) | [15](phase_15_bootstrap_coordinator_kind.md) |
+| Native/complementary image materialization | `src/**/Image/*.hs` | [Image Build Doctrine](../documents/engineering/image_build_doctrine.md) | [16–17](phase_16_base_image_registry.md) |
+| Physical host compute | `src/**/HostWorker/*.hs` | [Substrate Doctrine §5](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized) | [49](phase_49_apple_metal_host_daemon.md) |
 
 ## 10. Pulumi backend (IaC)
 
@@ -219,8 +219,8 @@ plan, log, or receipt is generated or materialized beneath `.build/**` and never
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Provider plan/program derivation | `src/**/Pulumi/*.hs` | [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) | [76](phase_76_provider_deploy_checkpoint.md) |
-| Child convergence, durable volume, dynamic nodes | `src/**/Provider/*.hs` | [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) | [77–79](phase_77_provider_child_bringup.md) |
+| Provider plan/program derivation | `src/**/Pulumi/*.hs` | [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) | [36](phase_36_provider_deploy_checkpoint.md) |
+| Child convergence, durable volume, dynamic nodes | `src/**/Provider/*.hs` | [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) | [37–39](phase_37_provider_child_bringup.md) |
 
 ## 11. Release lifecycle — `lib:release-lifecycle`
 
@@ -229,9 +229,9 @@ Haskell state machines. Browser bundles and migration artifacts are lazy `.build
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Release and rollout lifecycle | `src/**/Release/*.hs` | [Release Lifecycle Doctrine](../documents/engineering/release_lifecycle_doctrine.md) | [71](phase_71_release_lifecycle.md) |
-| Atomic UI-program release | `src/**/Ui/Release*.hs` | [Low-Code UI Runtime Doctrine §15](../documents/engineering/low_code_ui_runtime_doctrine.md#15-versioning-rollout-and-generated-artifacts) | [72](phase_72_ui_program_release.md) |
-| Reconnect and offline evolution | `src/**/Ui/{Reconnect,OfflineMigration}*.hs` | [Browser Offline Runtime Doctrine](../documents/engineering/browser_offline_runtime_doctrine.md) | [83](phase_83_ui_rollout_reconnect.md), [87](phase_87_offline_release_evolution.md) |
+| Release and rollout lifecycle | `src/**/Release/*.hs` | [Release Lifecycle Doctrine](../documents/engineering/release_lifecycle_doctrine.md) | [31](phase_31_release_lifecycle.md) |
+| Atomic UI-program release | `src/**/Ui/Release*.hs` | [Low-Code UI Runtime Doctrine §15](../documents/engineering/low_code_ui_runtime_doctrine.md#15-versioning-rollout-and-generated-artifacts) | [32](phase_32_ui_program_release.md) |
+| Reconnect and offline evolution | `src/**/Ui/{Reconnect,OfflineMigration}*.hs` | [Browser Offline Runtime Doctrine](../documents/engineering/browser_offline_runtime_doctrine.md) | [43](phase_43_ui_rollout_reconnect.md), [47](phase_47_offline_release_evolution.md) |
 
 ## 12. Network fabric — raw-kernel WireGuard
 
@@ -240,7 +240,7 @@ are Haskell. Rendered configuration and observations are `.build/**`/runtime pro
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| WireGuard fabric | `src/**/Network/WireGuard*.hs` | [Network Fabric Doctrine](../documents/engineering/network_fabric_doctrine.md) | [73](phase_73_network_fabric_wireguard.md) |
+| WireGuard fabric | `src/**/Network/WireGuard*.hs` | [Network Fabric Doctrine](../documents/engineering/network_fabric_doctrine.md) | [33](phase_33_network_fabric_wireguard.md) |
 
 ## 13. The multi-cluster forest — spawn, geo-replication, gateway migration
 
@@ -249,8 +249,8 @@ Provider/cluster state and drill records are live or `.build/**` products.
 
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
-| Child spawn and geo-replication | `src/**/Multicluster/{Spawn,Replication}*.hs` | [Cluster Lifecycle Doctrine](../documents/engineering/cluster_lifecycle_doctrine.md) | [74](phase_74_multicluster_spawn_georepl.md) |
-| Gateway migration model and drills | `src/Amoebius/Formal/GatewayMigration.hs`, `src/Amoebius/Multicluster/{StructuralFit,GatewayMigration}.hs` | [Gateway Migration Doctrine](../documents/engineering/gateway_migration_doctrine.md), [Gateway Migration Model Doctrine](../documents/engineering/gateway_migration_model_doctrine.md) | [75](phase_75_gateway_migration_drills.md), [75](phase_75_gateway_migration_drills.md) |
+| Child spawn and geo-replication | `src/**/Multicluster/{Spawn,Replication}*.hs` | [Cluster Lifecycle Doctrine](../documents/engineering/cluster_lifecycle_doctrine.md) | [34](phase_34_multicluster_spawn_georepl.md) |
+| Gateway migration model and drills | `src/Amoebius/Formal/GatewayMigration.hs`, `src/Amoebius/Multicluster/{StructuralFit,GatewayMigration}.hs` | [Gateway Migration Doctrine](../documents/engineering/gateway_migration_doctrine.md), [Gateway Migration Model Doctrine](../documents/engineering/gateway_migration_model_doctrine.md) | [35](phase_35_gateway_migration_drills.md), [35](phase_35_gateway_migration_drills.md) |
 
 ## 14. The pre-cluster (Register 1–2) design-first validation surface
 
@@ -260,7 +260,7 @@ witness-driven manifests, substrates and lanes, extension admission, child clust
 the DSL barrier (Phase 9) re-runs the union corpus and carries the `SpineFact`. The gate runner and the
 custody core that judge every gate are Phase 0's subject
 ([Gate-Runner Doctrine](../documents/engineering/gate_runner_doctrine.md)). The shared future public spelling is
-`pb validate phase NN`, but `pb` is inadmissible evidence until Phase 50 is gate-passed; each candidate through
+`pb validate phase NN`, but `pb` is inadmissible evidence until Phase 10 is gate-passed; each candidate through
 Phase 9 is run by the verifier `amoebius-validate`, which spawns the product binary as a child. Each phase's
 18-key table must be resolved, independently run, and accepted in table order. Current applicability of
 historical evidence follows
@@ -270,16 +270,17 @@ predecessor binding; a status field cannot establish it.
 | Target surface | Haskell ownership shape | Doctrine | Phase owner |
 |---|---|---|---|
 | The runner, the gate-specification library, the plan-decisions library, the standalone documentation checker | `Amoebius.Validation.Runner`, `Amoebius.Validation.GateSpec`, `Amoebius.Plan.*`, `Amoebius.Doc.Check` | [Gate-Runner Doctrine](../documents/engineering/gate_runner_doctrine.md), [Documentation Standards §17](../documents/documentation_standards.md#17-the-doctrine-freeze) | [Phase 0](phase_00_documentation_suite.md) |
+| Bounded cold-unit matrix, iteration ledger and diagnostic reruns | reusable runner helpers under `src/validation-kernel/Amoebius/Validation/Runner/**`, inside the kernel budget, and their matrix integration in the custody core under `src/validation-kernel/**`; the non-minting verifier command `amoebius-validate diagnose phase NN` under `app/amoebius-validate/**` | [Gate-Runner Doctrine §3](../documents/engineering/gate_runner_doctrine.md#3-the-runner), [Gate-Runner Doctrine §6](../documents/engineering/gate_runner_doctrine.md#6-commands-generations-and-receipts), [Testing Failure Iteration](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) | [Phase 0](phase_00_documentation_suite.md), [Phase 1](phase_01_toolchain_spike.md) |
 | The capacity differential as a component row | the unit-tagged `fits` fold and its independent expectation | [Resource Capacity Doctrine](../documents/engineering/resource_capacity_doctrine.md) | [Phase 4](phase_04_witness_manifests_capacity_storage.md) |
-| Pure reconcile core and modeled schedules | the reconcile core and the parked model libraries | [Cluster Lifecycle Doctrine](../documents/engineering/cluster_lifecycle_doctrine.md), [Gateway Migration Model Doctrine](../documents/engineering/gateway_migration_model_doctrine.md) | [Phase 75](phase_75_gateway_migration_drills.md) |
+| Pure reconcile core and modeled schedules | the reconcile core and the parked model libraries | [Cluster Lifecycle Doctrine](../documents/engineering/cluster_lifecycle_doctrine.md), [Gateway Migration Model Doctrine](../documents/engineering/gateway_migration_model_doctrine.md) | [Phase 35](phase_35_gateway_migration_drills.md) |
 
 The DSL barrier (Phase 9) is the final pre-hardware gate and must exercise, through `compileDeployment`:
 
 `decode → lower → plan → provision → renderAll → chain → dry-run → fake apply`
 
 with no browser, container, cluster, provider, network service, or hardware-specific observer. Until that
-barrier passes, Phase 50 and every later phase remain blocked. Phase 50 then validates only the bounded
-`pb` handoff, Phase 51 remains hardware-free, and Phase 52 is the first hardware-bearing gate.
+barrier passes, Phase 10 and every later phase remain blocked. Phase 10 then validates only the bounded
+`pb` handoff, Phase 11 remains hardware-free, and Phase 12 is the first hardware-bearing gate.
 
 ## Related Documents
 

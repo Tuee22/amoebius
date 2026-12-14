@@ -28,11 +28,11 @@ import Amoebius.Pulsar.Wire (ProtocolField (..), ProtocolMessage (..), protocolD
 import Amoebius.Pulsar.Wire.Descriptor (protocolDescriptorSet)
 import Amoebius.Pulsar.Compat.Diagnostics (forkWireObservation)
 import Amoebius.Pulsar.Compat.RoundTrip (wireRoundTripObservations)
-import Amoebius.Pulsar.Diagnostics (connectWireObservation)
+import Amoebius.Pulsar.Diagnostics (connectWireObservation, idObservation)
 import Amoebius.Substrate.Classify (hostEnvironment)
 import Amoebius.Vocabulary (linuxCpuDetected)
 import Amoebius.Vocabulary
-  ( Architecture (..)
+  ( Architecture (..), engineRuntimeName, inferenceFamilyName
   , CapabilityArm (..)
   , Gpu (..)
   , OsName (..)
@@ -81,7 +81,8 @@ corpusSection suite = do
   writeText (suite </> "proto" </> "PulsarApi.proto") renderProtocol
   either (fail . Text.unpack) (ByteString.writeFile (suite </> "proto" </> "PulsarApi.desc")) protocolDescriptorSet
   native <- either (fail . show) pure connectWireObservation
-  writeText (suite </> "proto" </> "native-wire.tsv") native
+  ids <- idObservation
+  writeText (suite </> "proto" </> "native-wire.tsv") (native <> ids)
   writeText (suite </> "proto" </> "fork-wire.tsv") forkWireObservation
   writeText (suite </> "proto" </> "roundtrip.tsv") wireRoundTripObservations
   writeLines (suite </> "wire.tsv") [tabs (protocolMessageName message : [protocolFieldName field <> ":" <> Text.pack (show (protocolFieldNumber field)) | field <- protocolMessageFields message]) | message <- protocolDeclarations]
@@ -146,7 +147,7 @@ vocabularySection suite = writeLines (suite </> "vocabulary.tsv") (hostRows <> d
     | substrate <- [LinuxCpu, LinuxCuda, Apple, Windows]
     , architecture <- [Amd64, Arm64]
     ]
-  labelRows = [tabs ["label", name, Text.pack (show (isLabel text))] | (name, text) <- labels]
+  labelRows = [tabs ["label", name, Text.pack (show (isLabel text))] | (name, text) <- labels] <> [tabs ["label", "engine-runtime", engineRuntimeName runtime] | runtime <- [minBound .. maxBound]] <> [tabs ["label", "inference-family", inferenceFamilyName family] | family <- [minBound .. maxBound]]
   labels =
     [ ("empty", "")
     , ("one", "a")

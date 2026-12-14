@@ -18,7 +18,7 @@ never names a product. It does not own how those providers are deployed, owned b
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/diagram_conventions.md, documents/engineering/dsl_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/substrate_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_capability_messaging.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
+**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/diagram_conventions.md, documents/engineering/dsl_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/substrate_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_capability_messaging.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -186,10 +186,9 @@ would be reporting a designed extension point as a built one.
 
 ## 4. Capability → provider → shape: the binding
 
-**Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
-Qualification is owed by [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) for the binding seam in
+Observed implementation: The [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) gate qualifies the binding seam in
 `src/capability-bind/Amoebius/Capability/Binding.hs` and the post-bind planner and seal in
-`src/provision-seal/Amoebius/Capacity/Provision.hs` as typed-spine stages. The object-store capability under
+`src/provision-seal/Amoebius/Capacity/Provision.hs` as typed-spine stages [GateSpec:typed_spine] ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)). The object-store capability under
 both shapes must reach fake-applied bytes with identical application objects across the shape swap.
 An independent literal oracle must judge the rendered object multiset and exact tag/stage refusals for an
 unbound need, dangling binding, unknown deployment, overcommitted demand and post-bind expansion overcommit.
@@ -666,12 +665,12 @@ surface, never asserted here.
 
 This document is normative capability-model doctrine only. Delivery sequencing, completion status, validation
 gates, and remaining work are owned by [../../DEVELOPMENT_PLAN/README.md](../../DEVELOPMENT_PLAN/README.md),
-never restated here. For orientation only (the plan is authoritative): the **manifest generation + typed reconciler that render and apply a chosen shape** land with platform services in **Phase 58**, and the
+never restated here. For orientation only (the plan is authoritative): the **manifest generation + typed reconciler that render and apply a chosen shape** land with platform services in **Phase 18**, and the
 **capability abstraction itself — capability needs, the alternate-admitting provider binding, and per-cluster
 shapes** — is assigned to **Phase 3**, which is NOT VALIDATED. This doc states the normative shape; the plan owns the validation
 status and ledger.
 
-Phase 80 is planned to validate the CPU arm of the closed engine-runtime binding, including content-digest
+Phase 40 is planned to validate the CPU arm of the closed engine-runtime binding, including content-digest
 convergence and two-client reuse of one owner-managed cache entry. It is NOT VALIDATED; production inference,
 cross-substrate equality, the Tier-2 model cache, and Tier-3 CUDA kernels are likewise unverified.
 `linux-cpu` remains the target always-available option on every hardware substrate.
@@ -695,7 +694,7 @@ cross-substrate equality, the Tier-2 model cache, and Tier-3 CUDA kernels are li
 - [Documentation Standards](../documentation_standards.md)
 
 > **Honesty.** Existing capability, binder, planner, and provision-seal source is an observed footprint only;
-> Phases 30 and 31 are NOT VALIDATED, and manifest generation plus the typed reconciler remain Phase 58 work.
+> Phases 30 and 31 are NOT VALIDATED, and manifest generation plus the typed reconciler remain Phase 18 work.
 > The design is generalized from evidence in the
 > sibling **prodbox** project (typed-Haskell→Aeson→`kubectl apply` rendering, a chart-platform planner), and
 > prodbox itself names products and

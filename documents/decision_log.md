@@ -12,7 +12,7 @@ and it is not the status tracker, which reports the validation frontier. A reade
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_57_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_72_ui_program_release.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_81_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_83_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_84_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_90_test_topology_live.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_92_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_94_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_95_webapp_rederivation.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/documentation_standards.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/service_capability_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/reading_order.md
+**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_17_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_32_ui_program_release.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_41_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_43_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_44_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_50_test_topology_live.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_52_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_54_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_55_webapp_rederivation.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/documentation_standards.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/service_capability_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_failure_iteration.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -243,7 +243,7 @@ specification, not an observed property.
 **Date**: 2026-09-23
 **Decision**: Cleanroom contracts name the pre-barrier compiler and package tool as pin-verified inputs, and dependency/package inputs as integrity-checked where the gate actually checks them. The Phase-1 fixed size-and-SHA-256 pins establish byte identity relative to the recorded pins, not publisher authentication. Later phases may bind the same exact bytes and acquired executable identities without calling them publisher-authenticated. Vendor-input identity and transformation claims are limited to the evidence actually checked; an immutable identity alone is not upstream authentication. These input names do not weaken the separate requirement that an effectful gate obtain an external observation and an independent oracle.
 **Rejected alternatives**: Continuing to call a pinned toolchain "authenticated" would silently add a publisher-identity claim that the keyless Phase-1 gate cannot establish. Removing input-integrity checks would discard the observable boundary the gate does enforce.
-**Affected documents**: `documents/engineering/validation_frame_doctrine.md`, `documents/engineering/testing_spoof_resistance.md`, `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md`, `DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md`
+**Affected documents**: `documents/engineering/validation_frame_doctrine.md`, `documents/engineering/testing_spoof_resistance.md`, `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md`, `DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md`
 **Replaces**: N/A
 **Replaced by**: DL-0025
 
@@ -467,6 +467,257 @@ successor gate. This amendment changes no status or receipt and supplies no Phas
 the recorded status. Removing a requirement, treating this amendment or a component diagnostic as a gate pass,
 or claiming runtime bootstrap validation would exceed the accepted evidence.
 **Affected documents**: `documents/engineering/substrate_doctrine.md`, `DEVELOPMENT_PLAN/development_plan_gate_integrity.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0044 — Agents do not wait for commits between phases
+
+**Date**: 2026-11-19
+**Decision**: Agents never wait for the human to commit between sprints, phases, or gate runs. Uncommitted
+source, status projections, and accepted `validation-records/**` bundles may accumulate locally. A successor
+gate admits the just-published uncommitted predecessor bundle under the existing exact-read and complete
+re-derivation conditions, and a refusal caused only by an uncommitted predecessor is a validator defect, not a
+human handoff. `git add`, `git commit`, and `git push` remain reserved to the human; the human commits for
+durability and review, and no agent step depends on it. This amends `AGENTS.md` only; `CLAUDE.md` stays the
+exact one-line `@AGENTS.md` import and inherits the rule.
+**Rejected alternatives**: Requiring a human commit after each accept serializes unattended multi-phase work on
+a human act that adds no validation evidence. Letting agents commit would breach the git restriction and the
+reservation of publication to the human.
+**Affected documents**: `AGENTS.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0045 — Phase 0 reopens for iteration custody and Phase 1 owns the bounded cold matrix
+
+**Date**: 2026-11-27
+**Decision**: At the user's direction, a generated-mutant matrix builds its units concurrently. Each unit remains an independent cold build in its own materialized tree, built with `--jobs=1` and `-j1`; the verifier dispatches at most a bounded width of units at once, gives every unit its own observation scope, and records every outcome in selection order regardless of completion order. The verifier derives the width from the host's processor count, available memory and free disk under a compiled cap. That resource admission supplies no verdict, digest input, substrate claim or hardware discovery, and no argument, environment variable, gate-specification field or agent may set or raise it. This narrows the "serial builds" clause of [DL-0026](#dl-0026--plan-gates-use-native-version-admission-without-hardware-prerequisites) and the "compiler execution is serial" clause of [DL-0030](#dl-0030--extension-admission-binds-source-scope-and-dependency-closure) to per-build serialization, and DL-0026's supplied-capacity clause to everything except this admission. The custody and hygiene changes that failure-driven iteration requires reopen their earliest owner under phase-model §N: reactivate exactly LTD-VAL-003 with its owner, analyzer and four existing cases, add the cases `gate-subset-selector` and `unanchored-ratchet-raise`, and restore its active reader explanation; threaded replay keeps the unchanged exact-source predecessor check. Record the product-matrix divergence as the new Phase-1-owned identity LTD-VAL-009 with the behavioral analyzer `matrix-iteration`, a forward deferral before its owner. After this decision is compiled, the verifier issues a receipt-bearing reset naming this entry and product gap LTD-VAL-003, which moves the frontier to Phase 0; no status is edited by hand. The kernel budget admits exactly one ratchet raise: from that reset until the first later receipt the hygiene cap is the absolute budget, and the count that receipt records becomes the ratchet again. The finite Phase-0 seed and its legacy qualifications stay serial. Paragraphs whose observed citations the reset un-backs stop naming source paths, so the corpus stays consistent through the reopening. This decision records neither an implemented change, an executed reset nor a new gate pass.
+**Rejected alternatives**: A fixed compiled width leaves cores idle and cannot back off under memory pressure, and an operator-only flag keeps every agent-run gate serial. Concurrency driven from agent shells, background jobs or subagents would place the bound outside Haskell. Moving the scheduler or its classification outside the kernel would evade the retained-core constraint that DL-0035 keeps. Resetting only to Phase 1 would misstate the earliest owner of the custody and hygiene changes, and compressing unrelated kernel code to fit the old ratchet would trade legibility for a count.
+**Affected documents**: `AGENTS.md`, `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `DEVELOPMENT_PLAN/development_plan_gate_integrity.md`, `documents/engineering/gate_runner_doctrine.md`, `documents/engineering/substrate_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0046 — Failure-driven iteration precedes one full cold gate
+
+**Date**: 2026-11-27
+**Decision**: At the user's direction, [`testing_failure_iteration.md`](./engineering/testing_failure_iteration.md) joins the testing family under [`testing_doctrine.md`](./engineering/testing_doctrine.md) as the owner of failure-driven iteration. A gate decomposes into units, each with a stable key. A phase starts from a gate result. After a red full run, the agent fixes and reruns only the failed units through the non-minting `diagnose` command, using an incremental build in a retained warm tree whenever one exists; then it reruns only the units the failed run never reached, including units newly selected after a fix. It runs one full cold `accept`, with every mutant, only when every unit's latest individual outcome satisfies the gate's own aggregate. A full run is otherwise permitted only when the verifier instructs it: a preflight refusal that names a replay, the predecessor re-derivation inside `accept` or `replay`, or a decision entry that requires replay. `preview` remains a command that mints nothing but is no longer a required step. Diagnostics never mint, never enter a generation and never supply evidence; an individual green can go stale after a later fix, and the full run arbitrates. This amends the conduct sections of `AGENTS.md` only; `CLAUDE.md` stays the exact one-line `@AGENTS.md` import and inherits them.
+**Rejected alternatives**: Re-running the full gate after each fix repeats every predecessor re-derivation and every passing unit. Treating individual greens as evidence would replace the one qualified run. Requiring a full warm pass over every unit before the first gate would add a full run that no gate instructed.
+**Affected documents**: `documents/engineering/testing_failure_iteration.md`, `documents/engineering/testing_doctrine.md`, `documents/engineering/README.md`, `documents/glossary.md`, `AGENTS.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0047 — The plan rulebooks adopt failure-driven iteration
+
+**Date**: 2026-11-27
+**Decision**: The plan rulebooks adopt [DL-0046](#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate) by link rather than restatement. The §M.1 Command template, the agent-work sentences of §M.0 and phase-model §N, the readiness and consolidation paragraphs of standards §F and the readiness paragraph of phase-model §O name `accept` as the single full run, make `preview` optional, and link the testing slice; one phase-model §R row names the slice as the owner of iteration. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/**`, which no gate reads and no candidate admits; the seed gate leaves none, and every other Cleanroom and Residue rule is unchanged. The reading order and the documentation standards stop prescribing `preview` as a step and correct the stale human-`accept` wording.
+**Rejected alternatives**: Restating the loop in every rulebook would create several owners of one method. Leaving the template unchanged would keep instructing a second full run per phase.
+**Affected documents**: `DEVELOPMENT_PLAN/development_plan_standards.md`, `DEVELOPMENT_PLAN/development_plan_phase_model.md`, `DEVELOPMENT_PLAN/development_plan_gate_integrity.md`, `documents/reading_order.md`, `documents/documentation_standards.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0048 — Replay threads its passes and publishes after the fold
+
+**Date**: 2026-11-27
+**Decision**: At the user's direction, `replay` runs its ordered gates on unchanged source and threads each green phase's exact-source pass into its successor instead of re-deriving the whole predecessor chain for every replayed phase. It publishes the green prefix in table order after the fold, each receipt with its own status patch and postimage after archive stability is re-checked; when a phase is red or refused, it publishes the green prefix before it and then voids from that phase. Each threaded pass is a complete re-derivation at the current verifier and governance digests, so the full re-derivation of [DL-0016](#dl-0016--acceptance-and-replay-publish-the-archive-with-the-status-projection) holds. `accept` keeps its recursive predecessor re-derivation together with every exact-read, publication, ancestry and compatibility check. `replay --through NN` therefore runs one gate per replayed phase. A crash during the fold publishes nothing.
+**Rejected alternatives**: Publishing after each phase changes the source the next phase captures, so a threaded pass could never match it. Re-deriving every predecessor for every replayed phase multiplies gate executions without adding evidence. Reusing a pass across invocations or after a source change would trust stale evidence.
+**Affected documents**: `documents/engineering/gate_runner_doctrine.md`, `AGENTS.md`, `DEVELOPMENT_PLAN/development_plan_gate_integrity.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0049 — Unit trees and the diagnostic root join the canonical layout
+
+**Date**: 2026-11-27
+**Decision**: Matrix unit trees live beneath their gate's run leaf at `.build/runs/<phase>/<run-id>/**`, each its own absent namespace, and a unit tree is removed once its outcome is recorded. Diagnostic warm trees, the iteration ledger and persisted unit outcomes live beneath `.build/diagnostics/<phase>/**`, which no gate reads and no candidate admits. Memory admission in the matrix is soft scheduling, never containment; enforced process-tree ceilings remain owed by the bounded supervisor that LTD-VAL-007 records. Generated negative corpora keep their existing root.
+**Rejected alternatives**: Keeping every unit tree until the end of the gate exhausts disk under concurrency. Placing warm trees inside a run leaf would make an admitted cache of candidate work. Describing admission as containment would claim a later owner's property early.
+**Affected documents**: `documents/engineering/repository_layout_doctrine.md`, `documents/engineering/generated_artifacts_doctrine.md`, `documents/engineering/validation_frame_doctrine.md`, `documents/engineering/testing_spoof_resistance.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0050 — A qualified Phase-0 pass retires the reactivated receipt custody
+
+**Date**: 2026-11-28
+**Decision**: The complete Phase-0 acceptance after the reset that names [DL-0045](#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix), recorded by [receipt `929cdb5e44e7f9e652691101cacbfe321d6e5c21195bfbee0ed959103977ffeb`](../validation-records/generation-bdf0ed5ad26401c4/receipts/phase-00-929cdb5e44e7f9e652691101cacbfe321d6e5c21195bfbee0ed959103977ffeb-2e2512dd412ea28f9eacaf27ec0d099ad7630519af0b7f6528eb10780c6072ce/receipt.tsv), qualified the reactivated LTD-VAL-003 with its six cases and the runner-helper controls. LTD-VAL-003 therefore returns to Retired and its single reader row is removed; all forty-five identities, owners, analyzers, cases and inherited guards remain. The acceptance recorded a kernel count of 3,921, which closes the raise window of DL-0045 and becomes the ratchet again. The changed lifecycle and governance require the verifier to replay Phase 0 before the Phase-1 gate, and no status or receipt line is edited by hand.
+**Rejected alternatives**: Keeping the binding Active after its owner passed would refuse the successor gate as an unrecorded post-pass transition. Retiring it before a qualified pass would claim closure without evidence.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0051 — A qualified Phase-1 pass retires the bounded-matrix binding
+
+**Date**: 2026-11-28
+**Decision**: The complete Phase-1 acceptance recorded by [receipt `0c6ff7a78475696cb4914764e687bb39f5d05a41a1bc2e60fad8219c95e29326`](../validation-records/generation-0dac22cfe199ed03/receipts/phase-01-0c6ff7a78475696cb4914764e687bb39f5d05a41a1bc2e60fad8219c95e29326-8de58415a5b0aee300c4f790459a4d7622a0daff53d8732a4906721b186dec86/receipt.tsv) ran this phase's generated-mutant matrix as the bounded cold-unit matrix of [DL-0045](#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix), at width 8 under the cap of 8, and qualified LTD-VAL-009 with its eight cases. LTD-VAL-009 therefore becomes Retired and its single reader row is removed; all forty-five identities, owners, analyzers, cases and inherited guards remain. The changed lifecycle and governance require the verifier to replay through Phase 1 before the Phase-2 gate, and no status or receipt line is edited by hand.
+**Rejected alternatives**: Keeping the binding Active after its owner passed would refuse the successor gate as an unrecorded post-pass transition. Retiring it before a qualified pass would claim closure without evidence.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0052 — The plan ordinals become sequential
+
+**Date**: 2026-11-30
+**Decision**: The forty-six hardware-bearing phases that held ordinals 50 through 95 are renumbered 10 through 55 by subtracting forty, so the plan's domain is the contiguous 0 through 55 and the ordinals 10 through 49, which [DL-0008](#dl-0008--plan-re-sequence-into-a-vertical-slice) reserved, stop being a rule. The phase files are renamed to their new ordinals; the compiled phase-identity table, the tracker, every sprint identifier and anchor, every cross-reference in the governed corpus and the Haskell test literals follow the table, and the reserved-gap rules in the plan rulebooks, the overview, the later-phases index and the status frontier are removed. Earlier decision-log entries, archived validation records and the old-number columns of the legacy audit map keep the numbers in force when they were written, and this entry is their map: an old ordinal from 50 through 95 is the new ordinal minus forty. Phases 0, 1 and 2 keep their ordinals and receipts, but the changed compiled table changes the verifier, so the verifier instructs a replay before the next gate, and no status or receipt line is edited by hand. Passages that state a rule about the former gap are rewritten and link this entry; the remaining amendments are substitutions of one number for another, named in this entry and the continuation entries that follow it, 13 in all.
+**Rejected alternatives**: Keeping the reserved gap, as DL-0008 chose in order to avoid renumbering churn, leaves a permanent exception in every ordinal rule and a hole that nothing is planned to fill. Adding aliases from the old numbers to the new ones creates a second ordinal authority beside the compiled table.
+**Affected documents**: `DEVELOPMENT_PLAN/development_plan_gate_integrity.md`, `DEVELOPMENT_PLAN/development_plan_phase_model.md`, `DEVELOPMENT_PLAN/development_plan_standards.md`, `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `documents/engineering/README.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0053 — The ordinal renumbering amends further frozen documents (2 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/app_vs_deployment_doctrine.md`, `documents/engineering/apple_metal_headless_builds.md`, `documents/engineering/backup_recovery_doctrine.md`, `documents/engineering/bootstrap_sequence_doctrine.md`, `documents/engineering/capability_extension_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0054 — The ordinal renumbering amends further frozen documents (3 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/chaos_failover_doctrine.md`, `documents/engineering/chaos_failover_second_axis.md`, `documents/engineering/chaos_failover_worked_examples.md`, `documents/engineering/cluster_lifecycle_doctrine.md`, `documents/engineering/cluster_topology_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0055 — The ordinal renumbering amends further frozen documents (4 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/content_addressing_determinism.md`, `documents/engineering/content_addressing_doctrine.md`, `documents/engineering/daemon_topology_doctrine.md`, `documents/engineering/deterministic_simulation_doctrine.md`, `documents/engineering/dsl_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0056 — The ordinal renumbering amends further frozen documents (5 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/formal_model_doctrine.md`, `documents/engineering/gate_runner_doctrine.md`, `documents/engineering/gateway_migration_doctrine.md`, `documents/engineering/gateway_migration_model_doctrine.md`, `documents/engineering/generated_artifacts_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0057 — The ordinal renumbering amends further frozen documents (6 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/host_cluster_comms_doctrine.md`, `documents/engineering/image_build_doctrine.md`, `documents/engineering/inforcespec_migration_doctrine.md`, `documents/engineering/lift_and_compose_doctrine.md`, `documents/engineering/low_code_ui_runtime_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0058 — The ordinal renumbering amends further frozen documents (7 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/low_code_ui_workflow_lifting.md`, `documents/engineering/migration_doctrine.md`, `documents/engineering/monitoring_doctrine.md`, `documents/engineering/namespace_layout_doctrine.md`, `documents/engineering/network_fabric_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0059 — The ordinal renumbering amends further frozen documents (8 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/platform_services_doctrine.md`, `documents/engineering/pulsar_client_doctrine.md`, `documents/engineering/pulumi_iac_doctrine.md`, `documents/engineering/readiness_ordering_doctrine.md`, `documents/engineering/release_lifecycle_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0060 — The ordinal renumbering amends further frozen documents (9 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/repository_layout_doctrine.md`, `documents/engineering/resource_capacity_construction.md`, `documents/engineering/resource_capacity_doctrine.md`, `documents/engineering/resource_capacity_folds.md`, `documents/engineering/resource_capacity_sources.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0061 — The ordinal renumbering amends further frozen documents (10 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/resource_capacity_storage.md`, `documents/engineering/resource_capacity_types.md`, `documents/engineering/service_capability_doctrine.md`, `documents/engineering/single_logical_data_plane_doctrine.md`, `documents/engineering/storage_lifecycle_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0062 — The ordinal renumbering amends further frozen documents (11 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/substrate_doctrine.md`, `documents/engineering/tenancy_doctrine.md`, `documents/engineering/testing_spoof_resistance.md`, `documents/engineering/ui_realtime_coordination_doctrine.md`, `documents/engineering/validation_frame_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0063 — The ordinal renumbering amends further frozen documents (12 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/engineering/vault_pki_doctrine.md`, `documents/illegal_state/illegal_state_capability_messaging.md`, `documents/illegal_state/illegal_state_catalog.md`, `documents/illegal_state/illegal_state_lifecycle.md`, `documents/illegal_state/illegal_state_ml_asset.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0064 — The ordinal renumbering amends further frozen documents (13 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/illegal_state/illegal_state_multicluster.md`, `documents/illegal_state/illegal_state_security.md`, `documents/illegal_state/illegal_state_storage.md`, `documents/illegal_state/illegal_state_techniques.md`, `documents/illegal_state/illegal_state_tenancy.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0065 — The ordinal renumbering amends further frozen documents (14 of 14)
+
+**Date**: 2026-11-30
+**Decision**: Continues [DL-0052](#dl-0052--the-plan-ordinals-become-sequential): this entry names the frozen documents, at most five to an entry, whose ordinal references changed when the hardware-bearing phases were renumbered 10 through 55. Each change substitutes the new number for the former one and changes no rule.
+**Rejected alternatives**: Naming every amended path in one entry, which the entry format forbids beyond five paths.
+**Affected documents**: `documents/illegal_state/illegal_state_topology.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0066 — A qualified Phase-2 pass retires the layout and naming bindings
+
+**Date**: 2026-12-03
+**Decision**: The complete Phase-2 acceptance recorded by [receipt `af7b09a704610f98f2df930d274b34300bdafe9857b392fae2b64248497c7d52`](../validation-records/generation-eb36fddf1560cf45/receipts/phase-02-af7b09a704610f98f2df930d274b34300bdafe9857b392fae2b64248497c7d52-6408d2be1f2c829874cabec32212f463a92ef73302e1e438404edddeaf27ed0f/receipt.tsv) closed `LTD-SRC-000`, `LTD-SRC-001`, `LTD-SRC-005`, `LTD-SRC-006`, `LTD-SRC-008`, `LTD-META-001`, and `LTD-NAME-001` through the compiled inventory. Each becomes Retired and its single reader row is removed; all forty-five identities, owners, analyzers, cases and inherited guards remain. The changed lifecycle and governance require the verifier to replay through Phase 2 before the Phase-3 gate, and no status or receipt line is edited by hand.
+**Rejected alternatives**: Keeping the bindings Active after their owner passed refuses the Phase-3 gate as an unrecorded post-pass transition, which its first complete run showed. Retiring them before a qualified pass would claim closure without evidence.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0067 — A qualified Phase-3 pass retires the typed-spine bindings
+
+**Date**: 2026-12-04
+**Decision**: The complete Phase-3 acceptance recorded by [receipt `e8e80ba69b9b290197b23606d908c133c7fdd49d53bb354b9fa5dee652ab6b2b`](../validation-records/generation-0c7cfaad4f7bd382/receipts/phase-03-e8e80ba69b9b290197b23606d908c133c7fdd49d53bb354b9fa5dee652ab6b2b-18159c77509295393a8bb5c69a98bda8f146ec2cdac365546868ebbd053dad8b/receipt.tsv) closed `LTD-SRC-002`, `LTD-SRC-003`, `LTD-VAL-005`, `LTD-DOC-001`, `LTD-DSL-001`, `LTD-DSL-002`, and `LTD-DSL-009` through the compiled inventory. Each becomes Retired and its single reader row is removed; all forty-five identities, owners, analyzers, cases and inherited guards remain. The changed lifecycle and governance require the verifier to replay through Phase 3 before the Phase-4 gate, and no status or receipt line is edited by hand. The same pass leaves three doctrine paragraphs that still described Phase 3 as owing its qualification; each is restated as an observed implementation citing the Phase-3 gate, since the doc-check honesty rule refuses an owed paragraph once its owning phase is Done.
+**Rejected alternatives**: Keeping the bindings Active after their owner passed refuses the Phase-4 gate as an unrecorded post-pass transition, as the Phase-2 retirement showed. Retiring them before a qualified pass would claim closure without evidence.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `documents/engineering/cluster_topology_doctrine.md`, `documents/engineering/service_capability_doctrine.md`, `documents/engineering/testing_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0068 — A qualified Phase-4 pass retires the witness-rendering binding
+
+**Date**: 2026-12-08
+**Decision**: The complete Phase-4 acceptance recorded by [receipt `df14b60d0892201f27d82e67583ec60db69814f5b3fe0c97d56afb8b9145e8f3`](../validation-records/generation-767a175bb59178d8/receipts/phase-04-df14b60d0892201f27d82e67583ec60db69814f5b3fe0c97d56afb8b9145e8f3-5e300cc6ed9560909a86f61c4599c511f3e8c1c915cdc58926d2faa7a2d38e89/receipt.tsv) retires `LTD-DSL-003`. Remove its reader row and retain its typed identity, owner, analyzer, case set, and inherited guard. Restate the achieved fixed-placement, fit, and witness-rendering checks in the owning doctrine. Replay through Phase 4 after the lifecycle and governance change.
+**Rejected alternatives**: A premature retirement would claim closure before its gate. Keeping the binding Active after acceptance would make the successor refuse the unrecorded transition.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `documents/engineering/cluster_topology_doctrine.md`, `documents/engineering/dsl_doctrine.md`, `documents/engineering/resource_capacity_doctrine.md`, `documents/engineering/resource_capacity_folds.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0069 — The Pulumi doctrine records the bounded Phase-4 witness result
+
+**Date**: 2026-12-08
+**Decision**: Cite the Phase-4 witness result recorded by DL-0068 in the Pulumi doctrine. Keep the shared runtime-storage fold and provider readback under their existing implementation and qualification boundaries.
+**Rejected alternatives**: Treating all storage and provider observations as complete would exceed Phase 4's evidence. Keeping the joint specification in one paragraph would make the completed witness obligation appear open.
+**Affected documents**: `documents/engineering/pulumi_iac_doctrine.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
+### DL-0070 — A qualified Phase-5 pass records the bake-catalog result
+
+**Date**: 2026-12-13
+**Decision**: The complete Phase-5 acceptance recorded by [receipt `1c1d3bee8d10bf9099401a0b51f06ad3c74225906553efeb639f72a7be1f16ac`](../validation-records/generation-e6c0f3aaed42aa8d/receipts/phase-05-1c1d3bee8d10bf9099401a0b51f06ad3c74225906553efeb639f72a7be1f16ac-95619916818fdd7e4441d479d100d5b922314cc8837c67a1727448b31786b841/receipt.tsv) lets the image-build doctrine state the `Amoebius.Image.Bake` catalog projection as an observed implementation. The complete service-binary inventory stays owed by Phase 16.
+**Rejected alternatives**: Leaving the paragraph in specification voice after acceptance would keep a completed obligation appearing open. Claiming the service-binary inventory would exceed Phase 5's evidence.
+**Affected documents**: `documents/engineering/image_build_doctrine.md`
 **Replaces**: N/A
 **Replaced by**: N/A
 

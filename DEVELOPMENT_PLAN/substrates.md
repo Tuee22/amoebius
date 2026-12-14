@@ -1,7 +1,7 @@
 # Substrate Registry and Per-Phase Substrate Map
 
 > **Purpose**: The plan-side hardware-substrate registry and per-phase execution-lane map — which baseline or
-> specialized lane each acceptance gate keys to (phases 0–9 and 50–95), backed by the closed detected-hardware catalog
+> specialized lane each acceptance gate keys to (phases 0–55), backed by the closed detected-hardware catalog
 > owned by the substrate doctrine.
 > **Read this if**: a phase's substrate has to be established, or a new substrate is being considered.
 
@@ -16,7 +16,7 @@ phase order by [README.md](README.md).
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_57_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_17_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md
 **Generated sections**: none
 
 </details>
@@ -129,8 +129,8 @@ gates.
 | Operator floor | Homebrew and the Xcode Command Line Tools, and nothing else ([`substrate_doctrine.md` §3.1](../documents/engineering/substrate_doctrine.md#31-the-per-substrate-floor-what-only-the-operator-can-supply)) |
 | Specialized lane | Apple Metal on-host; additive to, never a replacement for, `linux-cpu` |
 | LoadBalancer | MetalLB (bare-metal / kind / rke2 lane) |
-| What it validates | Phase 53 supplies the Apple-host engine and native arm64 image; Phase 57 supplies the complementary-architecture base-image child; Phase 89 runs an Apple-Silicon **host compute daemon** as an in-cluster Pulsar/MinIO peer over host-only NodePorts ([`substrate_doctrine.md` §5 — host worker nodes](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized)) |
-| Gate phase(s) | Phases 53, 57, and 89 — the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
+| What it validates | Phase 13 supplies the Apple-host engine and native arm64 image; Phase 17 supplies the complementary-architecture base-image child; Phase 49 runs an Apple-Silicon **host compute daemon** as an in-cluster Pulsar/MinIO peer over host-only NodePorts ([`substrate_doctrine.md` §5 — host worker nodes](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized)) |
+| Gate phase(s) | Phases 13, 17, and 49 — the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
 | Delivery note | Target specified; owning phase status lives only in [README.md](README.md) |
 
 ### linux-cpu
@@ -144,7 +144,7 @@ gates.
 | Operator floor | a package-manager root, passwordless sudo, and `/dev/kvm` for the guest ([`substrate_doctrine.md` §3.1](../documents/engineering/substrate_doctrine.md#31-the-per-substrate-floor-what-only-the-operator-can-supply)) |
 | LoadBalancer | MetalLB |
 | What it validates | The **default validation substrate** — bootstrap, platform services and retained storage, the DSL/control-plane daemon, Pulsar/store/workflow, CPU inference, the generic low-code UI server/projector, authenticated single/multi-tenant isolation, rollout/reconnect, encrypted offline replay/blobs/release evolution, and multi-cluster migration |
-| Gate phase(s) | Phases 52, 55–56, 58–75, 80–83, 85–87, 90–92, 95, plus the `linux-cpu` parent side of Phases 76–79, 84, 88 — the live path's default substrate; the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
+| Gate phase(s) | Phases 12, 15–16, 18–35, 40–43, 45–47, 50–52, 55, plus the `linux-cpu` parent side of Phases 36–39, 44, 48 — the live path's default substrate; the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
 | Delivery note | Target specified; owning phase status lives only in [README.md](README.md) |
 
 ### linux-cuda
@@ -157,8 +157,8 @@ gates.
 | Baseline `linux-cpu` route | native CPU-only lane, or a pristine Incus guest with no GPU passthrough |
 | Operator floor | the `linux-cpu` floor plus the NVIDIA kernel driver — whose absence is not a refusal but a different classification ([`substrate_doctrine.md` §3.1](../documents/engineering/substrate_doctrine.md#31-the-per-substrate-floor-what-only-the-operator-can-supply)) |
 | LoadBalancer | MetalLB |
-| What it validates | The scoped Phase 93 numerical-core slice and Phase 94 training/checkpoint-contract slice on the NVIDIA accelerator lane; all current claims remain NOT VALIDATED. |
-| Gate phase(s) | Phases 93 and 94 — the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
+| What it validates | The scoped Phase 53 numerical-core slice and Phase 54 training/checkpoint-contract slice on the NVIDIA accelerator lane; all current claims remain NOT VALIDATED. |
+| Gate phase(s) | Phases 53 and 54 — the per-phase assignment is owned by [§4](#4-per-phase-substrate-map) |
 | Delivery note | Historical scoped observation from 2026-08-11, invalidated by the artifact-policy amendment; owning phase status lives only in [README.md](README.md) |
 
 ### windows
@@ -171,8 +171,8 @@ gates.
 | Baseline `linux-cpu` route | WSL2 (Ubuntu-24.04 Linux distro) — see [§3](#3-virtualized-substrates-incus--lima--wsl2) |
 | Operator floor | winget, PowerShell, firmware virtualization enabled in BIOS/UEFI, elevation, and the reboot a WSL2 change may need ([`substrate_doctrine.md` §3.1](../documents/engineering/substrate_doctrine.md#31-the-per-substrate-floor-what-only-the-operator-can-supply)) |
 | LoadBalancer | MetalLB (when acting as a Linux cluster host) |
-| What it validates | [Phase 54](phase_54_windows_engine_bringup.md) keys its single substrate to `windows` at lane `linux-cpu/amd64`, supplied by WSL2; the retired claim that no gate needed to was withdrawn with the host band. Beyond that gate Windows participates either as a Linux host (via WSL2) or as the Windows-CUDA host-worker case, which shares the Phase 89 host-compute doctrine whose gate substrate is `apple`. This round elevates the Windows-CUDA host worker to a **first-class** case alongside Apple-Metal — role parity, not evidence parity ([`substrate_doctrine.md` §5](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized), [`daemon_topology_doctrine.md` §4](../documents/engineering/daemon_topology_doctrine.md#4-worker-daemons--n-unelected)). The standalone `windows` gate is a later-phase concern (README later phases) |
-| Gate phase(s) | Phase 54 for the WSL2 `linux-cpu/amd64` engine; Phase 89 owns only the later host-worker doctrine shared with Apple Metal |
+| What it validates | [Phase 14](phase_14_windows_engine_bringup.md) keys its single substrate to `windows` at lane `linux-cpu/amd64`, supplied by WSL2; the retired claim that no gate needed to was withdrawn with the host band. Beyond that gate Windows participates either as a Linux host (via WSL2) or as the Windows-CUDA host-worker case, which shares the Phase 49 host-compute doctrine whose gate substrate is `apple`. This round elevates the Windows-CUDA host worker to a **first-class** case alongside Apple-Metal — role parity, not evidence parity ([`substrate_doctrine.md` §5](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized), [`daemon_topology_doctrine.md` §4](../documents/engineering/daemon_topology_doctrine.md#4-worker-daemons--n-unelected)). The standalone `windows` gate is a later-phase concern (README later phases) |
+| Gate phase(s) | Phase 14 for the WSL2 `linux-cpu/amd64` engine; Phase 49 owns only the later host-worker doctrine shared with Apple Metal |
 | Delivery note | Target specified; owning phase status lives only in [README.md](README.md) |
 
 > The classification is specified as a pure function of three reads over the four-member catalog with the
@@ -185,7 +185,7 @@ gates.
 > **Why `windows` is not split into `windows-cuda`.**
 > The amoebius four-name catalog keys each member on the **OS / VM-provider + wire strategy**, not on accelerator
 > presence: a Windows host's CUDA reaches the cluster as a **host worker** regardless (CUDA does not run
-> performantly under WSL2), so the deployment-shape-changing axis is captured by the Phase-89 host-worker
+> performantly under WSL2), so the deployment-shape-changing axis is captured by the Phase-49 host-worker
 > elevation, not by a new substrate name. The seed's finer `windows-gpu` member therefore collapses to
 > `windows`, while the seed-attributed `linux-gpu` keeps its `linux-gpu` ⇔ amoebius `linux-cuda` mapping — the
 > seed strings above are quotations and are kept verbatim. `cuda` names the **NVIDIA accelerator family**; a
@@ -207,7 +207,7 @@ it has no host to detect and no `LinuxHost` witness. It is the `Managed Eks` arm
 | Node capacity | From exact declared `ProviderNodeClass { name, sku, allocatable, quotaVcpu, zones, price, baseCount, maxCount }` values, not the managed control plane. `allocatable` is the complete `ProviderNodeCapacityTemplate { allocatableCpu, allocatableMemory, podSlots, cniSlots, attachableVolumes, localDisks, cpuOvercommit, localStorage, accelerator }`; each `localDisks` entry is a `PerInstanceDiskTemplate` with raw `InstanceStore.provisionedRawBytes` or an `EphemeralRootEbs` policy and usable `ProviderUsableDiskCarveTemplate.requiredUsableBytes` system/layout carves. Each selected instance becomes a distinct privately provisioned capacity before folding ([`resource_capacity_doctrine.md` §3](../documents/engineering/resource_capacity_doctrine.md#3-the-types-quantity-capacity-demand-budget)) |
 | Storage ceiling | Three non-interchangeable cases: SKU-pinned `InstanceStore.provisionedRawBytes` is per-instance raw supply and spends no EBS quota; an `EphemeralRootEbs` root derives and spends a provider-rounded raw request under `ProviderQuota.nodeRootStorage`; retained durable EBS uses the `Ebs` `StorageBacking` arm and spends `ProviderQuota.durable`. For either node-disk arm, private `ProvisionedPerInstanceDiskTemplate` derives presentation-pinned `mountedUsableBytes` before proving the usable system reserve plus unique usable carves fit. The `CloudQuota` arm is only provider-object byte/count quota. The never-sum-raw-and-usable ceiling and the quota-bounded `ScalingPolicy` escape valve are owned by [`resource_capacity_doctrine.md` §5](../documents/engineering/resource_capacity_doctrine.md#5-storagebudget-bounded-by-construction-single-owner-ceiling-per-arm) / [§6](../documents/engineering/resource_capacity_doctrine.md#6-growable--scalingpolicy-the-quota-bounded-dynamic-provisioning-arm) |
 | LoadBalancer | Cloud LoadBalancer (derived from the `Managed Eks` provider materialization; [`substrate_doctrine.md` §7](../documents/engineering/substrate_doctrine.md#7-the-loadbalancer-is-the-one-substrate-driven-platform-difference)) |
-| Gate phase(s) | Phases 76–79, 84, 88 (the provider phases; the `linux-cpu` parent drives the deploy, and the provider target is not a hardware substrate) — owned by [§4](#4-per-phase-substrate-map) |
+| Gate phase(s) | Phases 36–39, 44, 48 (the provider phases; the `linux-cpu` parent drives the deploy, and the provider target is not a hardware substrate) — owned by [§4](#4-per-phase-substrate-map) |
 | Delivery note | Target specified; owning phase status lives only in [README.md](README.md) |
 
 > **Environment preconditions.** A substrate is a fact about the *host*; the same kind of fact can hold about
@@ -233,7 +233,7 @@ The VM is plumbing; the substrate the cluster sees is Linux. These are **provide
 | Provider / tool | Incus |
 | Synthesizes | A newly created Ubuntu-24.04 VM presenting as `linux-cpu` at the parent's natural architecture; no GPU passthrough for the baseline lane |
 | Seed module | `HostBootstrap.Incus` (sibling `hostbootstrap`) |
-| Used by | Every Linux-host gate that requires a pristine Linux machine, including the Phase-55 clean-host gate |
+| Used by | Every Linux-host gate that requires a pristine Linux machine, including the Phase-15 clean-host gate |
 | Delivery note | Sibling seed observed; amoebius materialization remains a target and owning phase status lives only in [README.md](README.md) |
 
 ### lima
@@ -244,7 +244,7 @@ The VM is plumbing; the substrate the cluster sees is Linux. These are **provide
 | Provider / tool | Lima (`limactl`), ensured via `brew install lima` (verified no-op if present) |
 | Synthesizes | A named, project-budget-sized Ubuntu-24.04 Linux VM presenting as `linux-cpu/arm64` |
 | Seed module | `HostBootstrap.Ensure.Lima` / `HostBootstrap.Lima` (sibling `hostbootstrap`) |
-| Used by | Phases 53 and 57 for natural-arm64 Linux engine/image work, and Phase 89 for baseline cluster-side commands only; Phase 89's Metal bridge and workload remain headless on the Apple host, outside Lima |
+| Used by | Phases 13 and 17 for natural-arm64 Linux engine/image work, and Phase 49 for baseline cluster-side commands only; Phase 49's Metal bridge and workload remain headless on the Apple host, outside Lima |
 | Delivery note | Target specified; owning phase status lives only in [README.md](README.md) |
 
 ### wsl2
@@ -281,7 +281,7 @@ The VM is plumbing; the substrate the cluster sees is Linux. These are **provide
 ## 4. Per-phase substrate map
 
 The substrate each phase's acceptance gate keys to, under the
-[§L](development_plan_standards.md#l-one-substrate-discipline) rule: phases 0–51 use no host. Every hardware
+[§L](development_plan_standards.md#l-one-substrate-discipline) rule: phases 0–11 use no host. Every hardware
 substrate can supply the always-available `linux-cpu` baseline, but a hardware-bearing gate names exactly one
 accepted row and never inherits an extra run implicitly. It may name **at most one specialized substrate**
 from the closed set `apple | linux-cuda | windows`. A row naming a specialized member does not turn its
@@ -289,23 +289,23 @@ baseline into evidence for the specialized claim; a row naming `linux-cpu` may r
 through its native/Incus/Lima/WSL2 route **whose natural architecture is the Lane column's**. The canonical
 `provider` lane means a managed-provider target driven from one `linux-cpu` parent;
 it is not a composite substrate or architecture. `none` means no host at all. **No row may name two specialized substrates** — only
-phases 93 and 94 (`linux-cuda`), 53, 57 and 89 (`apple`), and 54 (`windows`) name one.
+phases 53 and 54 (`linux-cuda`), 13, 17 and 49 (`apple`), and 14 (`windows`) name one.
 Each row matches the substrate named in that
 phase's `Phase Summary`; the README Phase overview carries the same values
 ([README.md Phase overview](README.md#phase-overview)).
 
-The sequence divides at one boundary, and it is the same boundary for both axes: **phases 0–51 declare
-substrate `none`** and reach Register 1 or 2, and **phases 52–95 declare a real substrate** and reach Register
+The sequence divides at one boundary, and it is the same boundary for both axes: **phases 0–11 declare
+substrate `none`** and reach Register 1 or 2, and **phases 12–55 declare a real substrate** and reach Register
 3 ([§K](development_plan_phase_model.md#k-honesty-proven--tested--assumed)). The specialized members are not a
-tail band — 53, 54, 57, 89, 93 and 94 are interleaved through the live band, each placed where its capability
+tail band — 13, 14, 17, 49, 53 and 54 are interleaved through the live band, each placed where its capability
 belongs rather than grouped by machine. The offline work is bisected by register like every other capability:
-its Register-1/2 halves are Phases **41** and **45**, and its Register-3 halves are Phases **85–88**. Each
+its Register-1/2 half is Phase **8**, the UI program language, and its Register-3 halves are Phases **45–48**. Each
 row's full objective, gate, and sprint breakdown lives in its phase document
-(`phase_00_documentation_suite.md` … `phase_95_webapp_rederivation.md`).
+(`phase_00_documentation_suite.md` … `phase_55_webapp_rederivation.md`).
 
 The fourth column records planned lane assignment only. It contains no result, date, checkmark, or validation
 status. The tracker in [README.md](README.md) is the sole status owner. Phase 0 is
-active but not validated; Phases 1–95 are blocked and not validated. Hardware execution for a gate pass is
+active but not validated; Phases 1–55 are blocked and not validated. Hardware execution for a gate pass is
 prohibited until the hardware-free DSL barrier and every preceding redesigned contract are independently
 satisfied and gate-passed.
 
@@ -321,56 +321,56 @@ satisfied and gate-passed.
 | 7 | Child clusters and obligation-indexed teardown | `none` | `none` | Register-2 Haskell gate against a runner-materialized fake boundary; no host, cluster, provider, or hardware authority |
 | 8 | UI program language, binding, and plans | `none` | `none` | Register-2 Haskell gate against a runner-materialized fake boundary; no host, cluster, provider, or hardware authority |
 | 9 | The DSL barrier through the shipped binary | `none` | `none` | Register-2 Haskell gate against a runner-materialized fake boundary; no host, cluster, provider, or hardware authority |
-| 50 | Validate the bounded `pb` → Haskell handoff | `none` | `none` | Required Register-2 direct-Haskell-supervised bootstrap handoff gate |
-| 51 | The host-ensure kernel | `none` | `none` | Required Register-2 Haskell fake-boundary gate; live host/provider behavior remains owned by later substrate phases |
-| 52 | Linux: sudoless Docker and the native image | `linux-cpu` | `linux-cpu/amd64` | Register-3 gate on one pristine Ubuntu Incus VM: exact bootstrap handoff, sudoless current/future Docker access, a native run-local smoke image, container version output, zero-mutation second pass, and exact teardown inventory |
-| 53 | Apple: Homebrew, Colima, and the native image | `apple` | `linux-cpu/arm64` | Required Register-3 lane on physical Apple Silicon macOS; component diagnostics do not establish live qualification |
-| 54 | Windows: WSL2 and the lifted Linux engine | `windows` | `linux-cpu/amd64` | Required Register-3 lane on Windows; the lifted Linux engine runs through WSL2 |
-| 55 | Haskell substrate coordinator + single kind cluster | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 56 | The base image, the jit-build resolver, and the in-cluster registry | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 57 | The complementary-architecture base image | `apple` | `linux-cpu/arm64` | Required Register-3 lane on physical Apple Silicon macOS; no other substrate can carry the claim |
-| 58 | Typed renderer + object reconciler | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 59 | amoebius-capacity scheduler + bootstrap cutover | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 60 | No-provisioner retained storage + lossless rebind | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 61 | Root Vault + PKI + built-in Haskell Vault client | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 62 | Platform backbone (MetalLB + MinIO + Pulsar HA) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 63 | Platform services-2 (Redis/Sentinel + Percona/Patroni + pgAdmin + observability + readiness-DAG) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 64 | Keycloak-owned ingress | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 65 | Live DSL deploy via the replicas=1 control-plane daemon | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 66 | Tenant/provider provisioning | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 67 | Native Pulsar client (CBOR) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 68 | Live subject/tenant isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 69 | Content store + workflow runtime (Pulsar-Failover single-writer) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 70 | Owner-scoped UI projection runtime | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 71 | Release lifecycle | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 72 | Atomic immutable UI-program release | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 73 | WireGuard network fabric | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 74 | Multi-cluster spawn + geo-replication | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 75 | Gateway-migration drills + model-correspondence | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 76 | Haskell-derived provider Pulumi program and enveloped checkpoint | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 77 | Hostless provider child + convergence + Lease handoff | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 78 | Per-PV EBS decoupling + create-vs-delete credential | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 79 | Dynamic node provisioning by signal + leak-free provider gate | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 80 | Determinism kernel + jit-build CacheBudget cache | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 81 | Single-tenant low-code UI live path | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 82 | Multi-tenant low-code UI isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 83 | UI rollout, projection catch-up, and reconnect | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 84 | Initial online UI multi-zone high availability | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 85 | Offline replay and durable receipts | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 86 | Offline blobs and partition isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 87 | Offline release and schema evolution | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 88 | Offline multi-zone continuity | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 89 | Apple-Metal host compute daemon | `apple` | `metal` | Required Register-3 lane on physical Apple Silicon macOS; no other substrate can carry the claim |
-| 90 | The live test topology and elevated harness | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 91 | The infernix inference core, re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 92 | The infernix workflow and artifact contracts, re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
-| 93 | The jitML numerical core, re-derived | `linux-cuda` | `cuda` | Required Register-3 lane on an NVIDIA accelerator host; the baseline cannot supply the specialized claim |
-| 94 | The jitML training and checkpoint contracts, re-derived | `linux-cuda` | `cuda` | Required Register-3 lane on an NVIDIA accelerator host; the baseline cannot supply the specialized claim |
-| 95 | The multi-tenant web application re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 10 | Validate the bounded `pb` → Haskell handoff | `none` | `none` | Required Register-2 direct-Haskell-supervised bootstrap handoff gate |
+| 11 | The host-ensure kernel | `none` | `none` | Required Register-2 Haskell fake-boundary gate; live host/provider behavior remains owned by later substrate phases |
+| 12 | Linux: sudoless Docker and the native image | `linux-cpu` | `linux-cpu/amd64` | Register-3 gate on one pristine Ubuntu Incus VM: exact bootstrap handoff, sudoless current/future Docker access, a native run-local smoke image, container version output, zero-mutation second pass, and exact teardown inventory |
+| 13 | Apple: Homebrew, Colima, and the native image | `apple` | `linux-cpu/arm64` | Required Register-3 lane on physical Apple Silicon macOS; component diagnostics do not establish live qualification |
+| 14 | Windows: WSL2 and the lifted Linux engine | `windows` | `linux-cpu/amd64` | Required Register-3 lane on Windows; the lifted Linux engine runs through WSL2 |
+| 15 | Haskell substrate coordinator + single kind cluster | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 16 | The base image, the jit-build resolver, and the in-cluster registry | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 17 | The complementary-architecture base image | `apple` | `linux-cpu/arm64` | Required Register-3 lane on physical Apple Silicon macOS; no other substrate can carry the claim |
+| 18 | Typed renderer + object reconciler | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 19 | amoebius-capacity scheduler + bootstrap cutover | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 20 | No-provisioner retained storage + lossless rebind | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 21 | Root Vault + PKI + built-in Haskell Vault client | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 22 | Platform backbone (MetalLB + MinIO + Pulsar HA) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 23 | Platform services-2 (Redis/Sentinel + Percona/Patroni + pgAdmin + observability + readiness-DAG) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 24 | Keycloak-owned ingress | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 25 | Live DSL deploy via the replicas=1 control-plane daemon | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 26 | Tenant/provider provisioning | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 27 | Native Pulsar client (CBOR) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 28 | Live subject/tenant isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 29 | Content store + workflow runtime (Pulsar-Failover single-writer) | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 30 | Owner-scoped UI projection runtime | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 31 | Release lifecycle | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 32 | Atomic immutable UI-program release | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 33 | WireGuard network fabric | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 34 | Multi-cluster spawn + geo-replication | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 35 | Gateway-migration drills + model-correspondence | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 36 | Haskell-derived provider Pulumi program and enveloped checkpoint | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 37 | Hostless provider child + convergence + Lease handoff | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 38 | Per-PV EBS decoupling + create-vs-delete credential | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 39 | Dynamic node provisioning by signal + leak-free provider gate | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 40 | Determinism kernel + jit-build CacheBudget cache | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 41 | Single-tenant low-code UI live path | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 42 | Multi-tenant low-code UI isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 43 | UI rollout, projection catch-up, and reconnect | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 44 | Initial online UI multi-zone high availability | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 45 | Offline replay and durable receipts | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 46 | Offline blobs and partition isolation | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 47 | Offline release and schema evolution | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 48 | Offline multi-zone continuity | `linux-cpu` | `provider` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 49 | Apple-Metal host compute daemon | `apple` | `metal` | Required Register-3 lane on physical Apple Silicon macOS; no other substrate can carry the claim |
+| 50 | The live test topology and elevated harness | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 51 | The infernix inference core, re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 52 | The infernix workflow and artifact contracts, re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
+| 53 | The jitML numerical core, re-derived | `linux-cuda` | `cuda` | Required Register-3 lane on an NVIDIA accelerator host; the baseline cannot supply the specialized claim |
+| 54 | The jitML training and checkpoint contracts, re-derived | `linux-cuda` | `cuda` | Required Register-3 lane on an NVIDIA accelerator host; the baseline cannot supply the specialized claim |
+| 55 | The multi-tenant web application re-derived | `linux-cpu` | `linux-cpu/amd64` | Register-3 lane on the always-available `linux-cpu` baseline, native or through Incus/Lima/WSL2 at the Lane architecture |
 
 The provider/host-side details under three of these rows are owned elsewhere: the cloud-LB and provider-cluster
-provisioning behind Phases 76–79, 84, 88 by the Pulumi IaC doctrine; the host-worker wire behind Phase 89 by the
-host↔cluster comms doctrine; the in-cluster vs on-host GPU split behind Phases 93/89 by
+provisioning behind Phases 36–39, 44, 48 by the Pulumi IaC doctrine; the host-worker wire behind Phase 49 by the
+host↔cluster comms doctrine; the in-cluster vs on-host GPU split behind Phases 53/49 by
 [`substrate_doctrine.md` §5](../documents/engineering/substrate_doctrine.md#5-host-worker-nodes-substrate-specific-hardware-that-cannot-be-containerized).
 This map owns only the **one substrate per gate** assignment.
 
@@ -400,7 +400,7 @@ keeps in
 - [Cluster Topology Doctrine](../documents/engineering/cluster_topology_doctrine.md) — the declared compute-engine axis (kind/rke2/EKS) this registry keeps distinct from the detected substrate
 - [Resource Capacity Doctrine](../documents/engineering/resource_capacity_doctrine.md) — the fold over the per-host `Capacity` this registry declares
 - [Platform Services Doctrine](../documents/engineering/platform_services_doctrine.md) — [§9](../documents/engineering/platform_services_doctrine.md#9-the-loadbalancer-and-the-single-wild-ingress-path) the LoadBalancer + single wild-ingress path, [§12](../documents/engineering/platform_services_doctrine.md#12-substrate-equivalence-as-a-structural-invariant) substrate equivalence as a structural invariant
-- [Host ↔ Cluster Comms Doctrine](../documents/engineering/host_cluster_comms_doctrine.md) — the host-worker wire (host-only NodePorts, no mTLS) behind Phase 89
+- [Host ↔ Cluster Comms Doctrine](../documents/engineering/host_cluster_comms_doctrine.md) — the host-worker wire (host-only NodePorts, no mTLS) behind Phase 49
 - [Daemon Topology Doctrine](../documents/engineering/daemon_topology_doctrine.md) — the composition lift and worker-role taxonomy
-- [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) — provider-cluster provisioning behind Phases 76–79, 84, 88
+- [Pulumi IaC Doctrine](../documents/engineering/pulumi_iac_doctrine.md) — provider-cluster provisioning behind Phases 36–39, 44, 48
 - [Engineering Doctrine Index](../documents/engineering/README.md) — the doctrine the phases adopt

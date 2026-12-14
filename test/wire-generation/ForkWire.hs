@@ -12,6 +12,7 @@ main = mapM_ write
   [ ("ping", encodeBaseCommand Nothing Nothing Commands.ping)
   , ("flow", encodeBaseCommand Nothing Nothing (Commands.flow 7 11))
   , ("send", encodeBaseCommand Nothing Nothing (Commands.send 7 11))
+  , ("connect", encodeBaseCommand Nothing Nothing Commands.connect)
   ]
  where
   write (name, bytes) = putStrLn (name <> "\t" <> concatMap hex (ByteString.unpack bytes))

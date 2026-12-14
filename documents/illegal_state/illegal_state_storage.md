@@ -72,7 +72,7 @@ foreclosure layer, from [`illegal_state_techniques.md`](./illegal_state_techniqu
 
 ### 3.1 Bad / illegal durable storage
 
-**Delivery-owner:** `Phase-60`
+**Delivery-owner:** `Phase-20`
 
 **Case-family:** `storage`
 
@@ -517,7 +517,7 @@ orthogonal to the foreclosure layer above.
 
 ### 3.86 A new generation that orphans a retained coordinate
 
-**Delivery-owner:** `Phase-71`
+**Delivery-owner:** `Phase-31`
 
 **Case-family:** `storage`
 

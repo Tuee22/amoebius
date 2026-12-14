@@ -1,0 +1,185 @@
+# Phase 41: Single-tenant low-code UI live path
+
+> **Purpose**: Prove one generic low-code application through the real authenticated edge, data capabilities,
+> workflow runtime, projection path, and infernix interaction without any application-specific browser code.
+> **Read this if**: phase 41 is next in the queue, or a later phase depends on what its gate establishes.
+
+This document specifies a target capability only. Any pre-reset implementation result, pass, seal, receipt,
+command transcript, or evidence reference retained below is historical inventory only: it is permanently
+non-operative, cannot satisfy any current contract, and cannot satisfy a gate through a status edit. Current
+status is owned by [the tracker](README.md) and the Phase Status block below.
+
+<details>
+<summary>Link-graph metadata</summary>
+
+**Status**: Authoritative source
+**Supersedes**: DEVELOPMENT_PLAN/phase_29_spa_live_deploy.md (single-tenant portion)
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md
+**Generated sections**: none
+
+</details>
+
+## Contents
+
+- [Phase Status](#phase-status)
+- [Phase Summary](#phase-summary)
+- [Gate integrity](#gate-integrity)
+- [Resource provision — UNRESOLVED](#resource-provision--unresolved)
+- [Doctrine adopted](#doctrine-adopted)
+- [Sprints](#sprints)
+- [Sprint 41.1: Complete single-tenant UI slice](#sprint-411-complete-single-tenant-ui-slice-)
+- [Documentation Requirements](#documentation-requirements)
+- [Related Documents](#related-documents)
+
+## Phase Status
+
+⏸️ Blocked — NOT VALIDATED.
+
+Gate execution is held shut by the predecessor's receipt in certification generation 2; the generation-2 reset is
+recorded in [DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice).
+
+Gate execution remains blocked by the qualified Phase-40 predecessor and its compatible evidence chain.
+Live effects also require the preceding named barriers in [the phase model](development_plan_phase_model.md#l-one-substrate-discipline).
+
+## Phase Summary
+
+**Target capability — NOT VALIDATED.** This phase must become the first complete live application slice. One
+checked UI program must run in the generic browser interpreter and UI-server responsibility behind Keycloak
+and Envoy. Its typed ports must exercise SQL, object storage, Pulsar-backed workflow state, owner-scoped
+projections, and a ready infernix artifact. The future gate tests the
+single-tenant path only; multiple tenants, rollout continuity, and failure-domain redundancy remain separate
+phases.
+The target topology must use at least two ready UI-server replicas without sticky routing. The future gate pins a browser socket
+to replica A, originates a projection event and command receipt through replica B, and requires scoped Redis
+fanout plus durable cursor/receipt repair to deliver them to A. That candidate may establish bounded cross-pod
+routing only, not HA, and cannot make its gate pass.
+
+Supporting observation: a phase-number-neutral Haskell single-tenant live suite may exercise the seam; the
+sole acceptance command is `pb validate phase 41`. Split if completion requires a second tenant, a release
+transition, or a replica/failure-domain fault claim.
+
+**Phase scope:** one cohesive target claim — *one generic application must run end to end with no
+application-specific browser code*. Everything the application needs must be a plan supported by the future
+gate-passed predecessor interpreter.
+
+**Substrate:** `linux-cpu` ([§L](development_plan_standards.md#l-one-substrate-discipline)).
+
+**Lane:** linux-cpu/amd64 ([§L](development_plan_standards.md#l-one-substrate-discipline))
+
+**Register:** 3 — live infrastructure ([§K](development_plan_standards.md#k-honesty-proven--tested--assumed)).
+
+**Depends on:** [Phase 40](phase_40_determinism_jitcache.md)
+**Gate:** `pb validate phase 41`; see [Gate integrity](#gate-integrity).
+
+## Gate integrity
+
+**Contract check**: BOUND — the replacement certification generation, protected accepted baseline,
+authenticated phase receipt, and current compatibility closure are Haskell-owned inputs. Execution evidence
+remains phase-local and cannot be supplied by this prose.
+
+| Key | Contract |
+|---|---|
+| `Claim` | UNRESOLVED — blocks validation: typed semantic payload and gate evidence missing; prior prose: one cohesive claim — *one generic application runs end to end with no application-specific browser code*. Everything the application needs must be a plan supported by the gate-passed predecessor interpreter. Explicit exclusions: every layer named in `Residue` remains UNVERIFIED. |
+| `Subject` | UNRESOLVED — blocks validation: no production `.hs` module and entry point have been independently established for this reset contract. |
+| `Command` | UNRESOLVED — blocks validation: typed semantic payload and gate evidence missing; prior prose: `pb validate phase 41` is the target command only; `pb` may only make the minimal platform distinction, establish the contained toolchain, build the source-bound binary, and exec it with argv unchanged, while the Haskell verdict entry point remains UNRESOLVED and blocks validation. |
+| `Oracle` | UNRESOLVED — blocks validation: no separately authored `.hs` oracle, independence boundary, provenance have been established. |
+| `Positive controls` | UNRESOLVED — blocks validation: no closed named Haskell corpus and exact per-member observations have been accepted. |
+| `Paired negatives` | UNRESOLVED — blocks validation: minimally different pairs, exact rejection loci, and exact reasons have not yet been demonstrated by a passing gate for every foreclosed dimension. |
+| `Mutants` | UNRESOLVED — blocks validation: operators, production loci, applied-change witnesses, expected red observations, and unaffected controls have not yet been demonstrated by a passing gate. |
+| `Discovery` | UNRESOLVED — blocks validation: expected and runtime-discovered surfaces, two-way equality, and empty-discovery refusal have not yet been demonstrated by a passing gate. |
+| `Challenge` | UNRESOLVED — blocks validation: neither a post-start challenge nor a checked pure-claim independent predicate has been accepted. |
+| `Observer` | UNRESOLVED — blocks validation: no outside observer, raw observation, authenticity check, and fail-closed rule have been accepted. |
+| `Authority/bypass` | UNRESOLVED — blocks validation: least-privilege/foreign-scope pairs, bypass probes, or checked non-applicability have not yet been demonstrated by a passing gate. |
+| `Freshness` | UNRESOLVED — blocks validation: stale state, cached output, prior evidence, and replayed responses have not been made unable to pass. |
+| `Qualification` | UNRESOLVED — blocks validation: the fixed sabotage corpus has not qualified a Haskell harness independently of a clean candidate run. |
+| `Cleanroom` | UNRESOLVED — blocks validation: no run has derived all products lazily with generated and condemned legacy copies absent. |
+| `Legacy closure` | UNRESOLVED — blocks validation: stable owned legacy IDs and their exact zero-finding check have not been reconciled. |
+| `Predecessor` | UNRESOLVED — blocks validation: the typed generation/compatibility binding still requires implementation. Require authenticated `ImmediatePredecessorPass` for Phase 40 in the admitted certification generation, plus the accepted verifier's current compatibility decision under [§M.6](development_plan_gate_integrity.md#m6-candidate-evidence-and-gate-pass). Missing, forged, revoked, incompatible, or wrong-phase evidence refuses before any phase effect. Historical source identity remains recorded; reuse requires unchanged relevant dependency and acceptance closures. |
+| `Residue` | UNRESOLVED — blocks validation: typed semantic payload and gate evidence missing; prior prose: UNVERIFIED — the entire phase claim and all semantic, effect, runtime, hardware, and cleanup layers remain unvalidated; no empty residue is asserted. |
+| `Pass criterion` | UNRESOLVED — blocks validation: typed semantic payload and complete gate execution missing; prior prose: `qualified-gate-pass` — every required gate row must succeed in one qualified run for the exact current source; that complete pass is sufficient for the status-only transition. |
+
+## Resource provision — UNRESOLVED
+
+> **UNRESOLVED — blocks validation.** No live mutation may begin. Before check this phase must name its exact owner marker, preflight, allowed and forbidden mutations, external observer, scoped cleanup, and zero-owned-residue criterion. The reset inventory below cannot supply that contract.
+
+## Doctrine adopted
+
+- [`extension_conformance_security.md` §4 — S1–S6](../documents/engineering/extension_conformance_security.md#4-s1s6) — single-tenant low-code UI live path carries an identity boundary, and S1-S6 are what make crossing it unrepresentable.
+- Adopt [`low_code_ui_runtime_doctrine.md` §13 — Generic PureScript client and amoebius UI server](../documents/engineering/low_code_ui_runtime_doctrine.md#13-generic-purescript-client-and-amoebius-ui-server)
+  and [`low_code_ui_runtime_doctrine.md` §14 — Runtime role, deployment, and high availability](../documents/engineering/low_code_ui_runtime_doctrine.md#14-runtime-role-deployment-and-high-availability): run one checked program without a bespoke frontend or server. The PureScript bundle is generated lazily from checked Haskell beneath ignored `.build/**`; it is not repository source.
+- Adopt [`platform_services_doctrine.md` §9 — The LoadBalancer and the single wild-ingress path](../documents/engineering/platform_services_doctrine.md#9-the-loadbalancer-and-the-single-wild-ingress-path): every browser request crosses Keycloak and Envoy.
+- Adopt [`content_addressing_determinism.md` §4.5 — The ML-asset lifecycle: one bounded content-addressed cache, resolved on first miss](../documents/engineering/content_addressing_determinism.md#45-the-ml-asset-lifecycle-one-bounded-content-addressed-cache-resolved-on-first-miss): expose only an authorized ready infernix handle.
+- Adopt [`testing_spoof_resistance.md` §12 — Spoof-resistant evidence](../documents/engineering/testing_spoof_resistance.md#12-spoof-resistant-evidence): bind success to fresh provider-observed effects.
+- Adopt [`ui_realtime_coordination_doctrine.md` §4 — Typed routing and resume envelope](../documents/engineering/ui_realtime_coordination_doctrine.md#4-typed-routing-and-resume-envelope),
+  [`ui_realtime_coordination_doctrine.md` §5 — Redis is ephemeral platform-internal coordination](../documents/engineering/ui_realtime_coordination_doctrine.md#5-redis-is-ephemeral-platform-internal-coordination),
+  and [`ui_realtime_coordination_doctrine.md` §6 — Durable commands, receipts, and replay](../documents/engineering/ui_realtime_coordination_doctrine.md#6-durable-commands-receipts-and-replay): force cross-pod WebSocket delivery while durable cursors and receipts remain outside Redis.
+
+## Sprints
+
+The sprint requirements below remain part of the target acceptance scope. Each owner must bind them in
+Haskell and qualify the mechanism that first admits their result; component observations cannot close a sprint.
+
+>
+> **Source/artifact boundary.** Every retained fixture, oracle, expected value, corpus, schema, config, manifest, transcript, receipt, script, and mutation name below denotes semantics authored in checked Haskell `.hs`. Any reproducible serialized or materialized form is generated lazily beneath ignored `.build/**` and remains untracked. No retained artifact path is an implementation instruction; `pb/**` remains the bootstrap-only exception and owns none of this behavior.
+
+## Sprint 41.1: Complete single-tenant UI slice ⏸️
+
+**Status**: Blocked — NOT VALIDATED
+**Implementation**: UNRESOLVED — blocks validation: the authored Haskell implementation path has not been established.
+**Blocked by**: [Phase 40](phase_40_determinism_jitcache.md) gate pass
+**Independent Validation**: UNRESOLVED — blocks validation: no falsifiable positive control, paired specific-reason negative, changed-subject mutant, and residue seam has been established.
+**Oracle**: UNRESOLVED — blocks validation: no separate Haskell oracle, independence boundary have been established.
+**Legacy IDs**: UNRESOLVED — blocks validation: typed Haskell legacy bindings have not been reconciled for this sprint.
+**Docs to update**: UNRESOLVED — blocks validation: governed doctrine owners have not been established for this sprint.
+
+### Objective
+
+Deliver the one-tenant generic UI runtime path and its externally observed security/effect evidence.
+
+### Deliverables
+
+- The resource-complete Haskell-declared live topology and exact bound `ClientPlan`/`UiServerPlan` release;
+  all browser/runtime bundles and serialized plans are lazy, untracked `.build/**` products.
+- At least two UI-server replicas, authenticated WebSocket connection ownership, cross-pod scoped Redis
+  fanout, cursor-gap repair, and durable provider/Pulsar receipt lookup without sticky sessions.
+- A Haskell-authored real-OIDC browser-flow harness that lazily generates any Playwright transport beneath
+  `.build/**`, plus the Haskell owner/other-subject matrix, valid-session origin/CSRF negatives, and
+  direct-provider denial probes.
+- Fresh-nonce SQL/S3/Pulsar/Envoy plus artifact-request/infernix-dispatch evidence capture and a generated,
+  externally observed run ledger under `.build/runs/`.
+- Five Haskell-authored changed-subject mutants that demonstrate the oracle cannot be passed by a canned UI, forged denial, or open
+  edge.
+
+### Validation
+
+1. Rejected historical observation: the `phase55-ui-single-tenant-live` Cabal suite expected all canonical
+   observations green on `linux-cpu` and
+   each named Haskell changed subject red for its pinned reason.
+2. Force the browser WebSocket onto replica A and event/receipt production through replica B, then flush Redis
+   between publish and response. Reconnect/cursor/receipt lookup must recover the authoritative outcome once,
+   and neither local-only routing nor Redis-as-receipt may pass.
+
+### Remaining Work
+
+The portable and local cross-replica slice is implemented; the full provider/browser Register-3 topology remains UNVERIFIED.
+
+## Documentation Requirements
+
+**Engineering docs to update (after the complete gate passes):**
+
+- `documents/engineering/low_code_ui_runtime_doctrine.md` — record the single-tenant runtime evidence.
+- `documents/engineering/platform_services_doctrine.md` — record the observed authenticated and forbidden edges.
+- `documents/engineering/testing_doctrine.md` — link the challenge-bound evidence ledger.
+
+**Cross-references to add:**
+
+- The phase tracker, substrate map, and component inventory must link this gate and its evidence.
+
+## Related Documents
+
+- [Development Plan](README.md)
+- [Phase 52 — infernix UI lift](phase_52_infernix_ui_rederivation.md)
+- [Low-Code UI Runtime Doctrine](../documents/engineering/low_code_ui_runtime_doctrine.md)
+- [Tenancy Doctrine](../documents/engineering/tenancy_doctrine.md)
+- [Testing Doctrine](../documents/engineering/testing_doctrine.md)
+- [UI Realtime Coordination](../documents/engineering/ui_realtime_coordination_doctrine.md)

@@ -1,0 +1,16 @@
+record	amoebius-phase-receipt.v2
+phase	0
+capability	documentation_suite
+generation	e6c0f3aaed42aa8d1cb7961884e201dcbf53a60156bac895f8d8132e7f7b6846
+spec-digest	fddcf0e7070fcad3d2c802838bd2fde4d3cc2cda0a54b9788238c6caa2c293c8
+spec	capability: documentation_suite\nrole: seed\nclaim: For one snapshot, the standalone documentation checker reports zero findings on the governed corpus and the named finding on each rendered negative; the three bootstrap predicate mutants are judged by the independent driver; the custody probes pass; the hygiene row is green at the recorded cap; the generation-2 seed is content-addressed and agent-recorded with an immutable accepted bundle.\nsubjects: Amoebius.Validation.BootstrapPredicate, Amoebius.Doc.Check, Amoebius.Validation.Runner, Amoebius.Validation.Custody\nsuite: plan-decisions-suite\noracle: oracle-doc\npositive: clean-predicate | input=Amoebius.Validation.BootstrapPredicate | expected=silent ExitSuccess\nnegative: digest-equality-bypass | input=bootstrapDigestMatches | tag=digest-equality-bypass | stage=predicate\nnegative: snapshot-freshness-bypass | input=bootstrapSnapshotMatches | tag=snapshot-freshness-bypass | stage=predicate\nnegative: bootstrap-path-bypass | input=bootstrapInputPathAllowed | tag=bootstrap-path-bypass | stage=predicate\npositive: store-seed-roundtrip | input=SeedRecord | expected=equal\npositive: store-receipt-roundtrip | input=Receipt | expected=equal\nnegative: store-tampered-receipt | input=receipt payload | tag=record digest does not match its sidecar | stage=custody\npositive: receipt-reproducible-digest-stable | input=candidate rows | expected=same digest\nnegative: preflight-status-surface-dirty | input=surface digest | tag=StatusSurfaceDirty | stage=preflight\nnegative: preflight-predecessor-not-reproduced | input=receipt digest | tag=PredecessorNotReproduced | stage=preflight\nmutants: stages= per-module=8 cap=40 kill-ratio=3/5\nsubstrate: none\nseed: predicates=clean-predicate,digest-equality-bypass,snapshot-freshness-bypass,bootstrap-path-bypass | custody=store-seed-roundtrip,store-receipt-roundtrip,store-tampered-receipt,receipt-reproducible-digest-stable,preflight-status-surface-dirty,preflight-predecessor-not-reproduced\n
+candidate-digest	2948b277145cd225f7d33e5bf99eac8df9754f5adacda9976a8563cd18e59c59
+kill-table-digest	251d3999c0e9546c030d29f311b0fb153055bfb0078cf0cac32b4a6f32d24be2
+closure-digest	47b04221339e84ef0f040f8db139842bbcdf7b0978c23a5fd481ec8cdc9543f5
+reproducible-digest	11659c5d4e318c98f21dd806317cc2f3e236efbe9bca002d72c28a339afc5600
+verifier-digest	e6c0f3aaed42aa8d1cb7961884e201dcbf53a60156bac895f8d8132e7f7b6846
+governance-digest	283e249a960b9167fa77a3615c0201963fc8d156edf079e1eaa3c5d4e96d2be2
+status-postimage	fa1755445bd92717008812dbdb41e554541b9072f6163d6bd8274a7e844e5dea
+tree-commit	de03fab1f8835cdf723a4f2f0899a8d4f3755abd
+issued-at	2026-12-12 06:22:12.568412762 UTC
+accepted-prefix-digest	629dc582d2de20b3e25562731baa116ba1a164238a4b95e28ec0c748c7a70c03

@@ -41,7 +41,7 @@ main = do
       planned = planAppleEngine supply demand ContainerImageBuild (either (const []) id liftedPlan)
       problems = [label | (label, ok) <-
         [ ("floor-positive", admitAppleFloor greenFloor == Right ())
-        , ("floor-platform-negative", admitAppleFloor greenFloor {appleOs = "linux"} == Left (AppleFloorMissing AppleSiliconMac "run phase 53 on physical Apple Silicon macOS"))
+        , ("floor-platform-negative", admitAppleFloor greenFloor {appleOs = "linux"} == Left (AppleFloorMissing AppleSiliconMac "run phase 13 on physical Apple Silicon macOS"))
         , ("floor-homebrew-negative", admitAppleFloor greenFloor {appleBrewPath = Nothing} == Left (AppleFloorMissing HomebrewRoot "install Homebrew from https://brew.sh and expose /opt/homebrew/bin/brew"))
         , ("floor-xcode-negative", admitAppleFloor greenFloor {appleXcodePath = Nothing} == Left (AppleFloorMissing XcodeCommandLineTools "run xcode-select --install"))
         , ("prerequisite-domain", applePrerequisites == [AppleSiliconMac, HomebrewRoot, XcodeCommandLineTools])

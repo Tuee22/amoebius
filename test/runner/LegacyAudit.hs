@@ -405,7 +405,7 @@ correspondenceVariants =
   ,("subject-not-shipped",spec,"| maybe False (Set.member stanza) closure -> []","| True -> []")
   ,("retired-domain-literal","src/plan-decisions/Amoebius/Plan/PhaseIdentity.hs",
     "lookupPhaseIdentity ordinal = Map.lookup ordinal phaseIdentityByOrdinal",
-    "lookupPhaseIdentity ordinal = case [row | row <- allPhaseIdentities, phaseIdentityOrdinal row == ordinal || (ordinal == fst reservedGap && phaseIdentityCapability row == \"typed_spine\")] of row : _ -> Just row; [] -> Nothing")]
+    "lookupPhaseIdentity ordinal = case [row | row <- allPhaseIdentities, phaseIdentityOrdinal row == ordinal || (ordinal == 56 && phaseIdentityCapability row == \"typed_spine\")] of row : _ -> Just row; [] -> Nothing")]
  where spec = "src/validation-kernel/Amoebius/Validation/Authority/Core.hs"
 
 legacyAuditRows :: FilePath -> IO [[Text]]

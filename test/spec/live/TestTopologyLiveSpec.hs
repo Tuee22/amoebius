@@ -15,7 +15,7 @@ import System.FilePath ((</>), takeDirectory)
 main :: IO ()
 main = do
   root <- projectRoot
-  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_54/test-topology-live.json")
+  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_14/test-topology-live.json")
   value <- either die pure (eitherDecodeStrict' bytes)
   validate value
   putStrLn "test-topology-dsl-test-topology-live-gate: PASS-SCOPED (host inventory/forced-failure/SIGINT/idempotent teardown/process takeover; Kubernetes/Pulsar/retained-PV/Vault/AWS UNVERIFIED)"

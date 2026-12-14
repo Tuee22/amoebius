@@ -43,7 +43,8 @@ extensionRows compiler buildDirectory suite = do
   failed <- try (listDirectory (suite </> "sections")) :: IO (Either IOException [FilePath])
   let details = core <> ast <> codec <> registry <> lower <> models <> native <> closed <> transport <> runtime <> mixed <>
         [check "extensions.complete-sections" (marker == Just "extensions\n" && either (const False) null failed) (Text.pack (show failed))]
-  pure (details <> requiredCases details)
+  binaryPresent <- doesDirectoryExist (suite </> "binary")
+  pure (details <> requiredCases binaryPresent details)
  where
   triples prefix = map (\(name, passed, detail) -> Row (prefix <> name) passed detail)
   registryRow (name, passed, detail) = Row
@@ -53,8 +54,10 @@ extensionRows compiler buildDirectory suite = do
   binaryRows directory = doesDirectoryExist (directory </> "binary") >>= \present -> if present
     then (<>) <$> sourceSiblingRows directory <*> binaryRuntimeRows directory else pure []
 
-requiredCases :: [Row] -> [Row]
-requiredCases observations = [caseRow name required | (name, required) <- cases]
+-- A binary observation is required only where the suite carries one; the completion profile
+-- separately refuses a gate run whose binary rows are absent.
+requiredCases :: Bool -> [Row] -> [Row]
+requiredCases binaryPresent observations = [caseRow name [wanted | wanted <- required, binaryPresent || not ("binary." `Text.isPrefixOf` wanted)] | (name, required) <- cases]
  where
   caseRow name required = check ("case:" <> name)
     (all (\wanted -> [passed | Row actual passed _ <- observations, actual == wanted] == [True]) required)

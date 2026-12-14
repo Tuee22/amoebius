@@ -61,6 +61,7 @@ data LegacyId
   | LtdVal006
   | LtdVal007
   | LtdVal008
+  | LtdVal009
   | LtdDoc001
   | LtdName001
   | LtdHost001
@@ -137,7 +138,7 @@ legacyRequirements = map legacyRequirement allLegacyIds
 legacyRequirement :: LegacyId -> LegacyRequirement
 legacyRequirement identifier =
   let (analyzer, cases) = requiredBinding identifier
-      lifecycle = if identifier `elem` [LtdVal001, LtdVal002, LtdVal003, LtdVal004, LtdVal006, LtdKrn001, LtdKrn002, LtdKrn003, LtdBoot001, LtdSrc007, LtdSrc009] then LegacyRetired else LegacyActive
+      lifecycle = if identifier `elem` [LtdVal001, LtdVal002, LtdVal003, LtdVal004, LtdVal006, LtdVal009, LtdKrn001, LtdKrn002, LtdKrn003, LtdBoot001, LtdSrc007, LtdSrc009, LtdSrc000, LtdSrc001, LtdSrc005, LtdSrc006, LtdSrc008, LtdMeta001, LtdName001, LtdSrc002, LtdSrc003, LtdVal005, LtdDoc001, LtdDsl001, LtdDsl002, LtdDsl003, LtdDsl009] then LegacyRetired else LegacyActive
   in LegacyRequirement identifier lifecycle LegacySnapshot analyzer cases
 
 -- The genesis source check supplies no whole-snapshot zero and cannot retire
@@ -162,12 +163,13 @@ requiredBinding identifier = case identifier of
   LtdMeta001 -> binding "ignore-context" "retired-generated-root" ["undeclared-state-root"]
   LtdVal001 -> binding "runner-authority" "noop-subject" ["constant-success-checker", "forged-exit", "omitted-discovery", "unavailable-boundary"]
   LtdVal002 -> binding "contract-correspondence" "gate-spec-mismatch" ["phase-role-swap", "byte-copy-equivalence", "subject-not-shipped", "retired-domain-literal"]
-  LtdVal003 -> binding "receipt-custody" "generation-one-receipt" ["verifier-diverged", "predecessor-closure-edited", "uncommitted-prefix-series"]
+  LtdVal003 -> binding "receipt-custody" "generation-one-receipt" ["verifier-diverged", "predecessor-closure-edited", "uncommitted-prefix-series", "gate-subset-selector", "unanchored-ratchet-raise"]
   LtdVal004 -> binding "status-authority" "status-surface-dirty" ["status-without-receipt", "predecessor-not-reproduced", "status-edit-without-receipt"]
   LtdVal005 -> binding "spine-handoffs" "hand-built-stage" ["noop-stage", "render-omitted", "executed-argv-diverged"]
   LtdVal006 -> binding "fresh-inputs" "stale-run" ["ignored-input", "authored-output", "ambient-temp", "replayed-input", "empty-discovery"]
   LtdVal007 -> binding "bounded-supervisor" "wrong-length-entropy" ["endless-entropy", "missing-limit", "deadline-exceeded", "memory-pressure", "forced-cleanup"]
   LtdVal008 -> binding "child-environment" "path-absent" ["ambient-path", "foreign-executable", "precedence-reordered", "undeclared-variable"]
+  LtdVal009 -> binding "matrix-iteration" "serial-matrix" ["shared-unit-scope", "completion-ordered-results", "unchecked-unit-keys", "width-override", "minting-diagnostic", "warm-gate-unit", "gate-reads-diagnostics"]
   LtdDoc001 -> binding "semantic-inputs" "markdown-behavior-consumer" ["serialized-registry-consumer"]
   LtdName001 -> binding "runtime-identity" "stale-ordinal" ["copied-ordinal", "phase-named-runtime"]
   LtdHost001 -> binding "host-ensure" "ensure-caller-bypassed" ["install-result-ignored", "idempotency-broken"]
@@ -224,6 +226,7 @@ renderLegacyId identifier = case identifier of
   LtdVal006 -> "LTD-VAL-006"
   LtdVal007 -> "LTD-VAL-007"
   LtdVal008 -> "LTD-VAL-008"
+  LtdVal009 -> "LTD-VAL-009"
   LtdDoc001 -> "LTD-DOC-001"
   LtdName001 -> "LTD-NAME-001"
   LtdHost001 -> "LTD-HOST-001"
@@ -279,6 +282,7 @@ legacyOwner identifier = case identifier of
   LtdVal006 -> PhaseOwner "documentation_suite"
   LtdVal007 -> PhaseOwner "host_assert_cli"
   LtdVal008 -> PhaseOwner "host_assert_cli"
+  LtdVal009 -> PhaseOwner "toolchain_spike"
   LtdDoc001 -> PhaseOwner "typed_spine"
   LtdName001 -> PhaseOwner "repository_layout_conformance"
   LtdHost001 -> PhaseOwner "host_ensure_kernel"

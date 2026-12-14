@@ -1,0 +1,6 @@
+green	True
+spec-digest	ae69f5fe7ab3aa3223d5446030a24df2be5818f5c53621f829c2ee1ee7582ff3
+chain	af2e9b4a6200c6357eaadaa6841f7eea2385b010413c78f91af6daf921a0b52c
+reproducible-core	b30fead5495562bbec6b6d0470b3522d02aaea096ddd836aca817faa3a903509
+capability	substrates_lanes_image_recipe
+claim	Supplied host observations determine every node's substrate, architecture, and lanes through one profile that also owns the Linux frame. A payload-bearing three-server rke2 quorum and agents reach fake-applied bytes with control-plane and maintenance taints respected. Required lanes determine ordered recipe steps, exact resource fields, the bake catalog, and Dockerfiles; unrequired lanes and digest-bearing base channels refuse. Pure native build argument vectors cover both image flavors and architectures and refuse observed/requested mismatches. Distinct run-local resolutions leave recipe bytes unchanged. Profiles, base channels, and base resolutions cannot be forged by construction or record update. The Apple arm64 example stops after lowering and recipe rendering. The runner plants a nonce and moves a maintenance taint between agents without changing identities or replicas, and the independent oracle judges resulting placement from that input. Extensions, children, UI, hardware discovery, image execution, and publication are excluded.

@@ -82,6 +82,7 @@ loweringInputs = do
      ("missing-explicit-inference-binding", changeBinding (\binding -> binding {Raw.bindingInference = Nothing}) cpu),
      ("vllm-on-cpu", changeBinding (\binding -> binding {Raw.bindingInference = Just (Raw.RawInferenceBinding Raw.LinuxCpu Raw.Vllm)}) cpu),
      ("missing-peer-configuration", cpu {Raw.rootExtensions = filter ((/= "jit-build") . Raw.extensionId) (Raw.rootExtensions cpu)}),
+     ("missing-issuer-configuration", cpu {Raw.rootExtensions = filter ((`notElem` ["infernix", "jitml"]) . Raw.extensionId) (Raw.rootExtensions cpu)}),
      ("wrong-peer-schema", requestChange "jit-build" (\request -> request {Raw.extensionParameters = Raw.InferenceParameters 4096}) cpu),
      ("unknown-extension-request", cpu {Raw.rootExtensions = Raw.rootExtensions cpu <> [Raw.RawExtensionRequest "unknown" (Raw.InferenceParameters 4096)]}),
      ("coordination-reference-unbound", requestChange "coordination" (\request -> request {Raw.extensionParameters = Raw.CoordinationParameters "absent"}) cpu),

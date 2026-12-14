@@ -106,7 +106,7 @@ instance FromJSON Prerequisite where
 main :: IO ()
 main = do
   root <- projectRoot
-  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_50/infernix-ui-live.json")
+  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_10/infernix-ui-live.json")
   evidence <- either die pure (eitherDecodeStrict' bytes)
   verify evidence
   putStrLn "infernix-ui-lift-live-gate: PASS-SCOPED (real browser/tenant sessions/providers, durable receipt, denial, cleanup)"

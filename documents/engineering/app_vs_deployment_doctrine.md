@@ -15,7 +15,7 @@ capacity, capability, and platform doctrines it cites. It presumes only that a s
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/network_fabric_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/engineering/testing_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/capability_extension_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/network_fabric_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/tenancy_doctrine.md, documents/engineering/testing_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -198,7 +198,7 @@ The deployment-rules surface declares:
   type, the promotion pointer, and the immutable release ledger are owned by
   [release_lifecycle_doctrine.md §3](./release_lifecycle_doctrine.md#3-environment-and-the-etag-cas-promotion-pointer). This is the type-level reason there is
   no separate "dev version" and "prod version" of an app ([§5](#5-why-the-split-matters--cashing-it-out)).
-  Phase 71 owns the acceptance criterion: Dev, Staging, and Prod must point at the same immutable release hash
+  Phase 31 owns the acceptance criterion: Dev, Staging, and Prod must point at the same immutable release hash
   without rebuilding any app bytes, while environment changes remain CAS operations on pointer objects.
 - **Offline policy and realtime topology.** The application decides whether it is `OnlineOnly` or defines
   offline projections, queueable ports, blob classes, and an offline view: those choices change what the app
@@ -399,7 +399,7 @@ Cashing out "zero app change":
 - The app spec is **byte-identical** across the single-cluster and N-cluster deployments; the diff is
   entirely in the deployment-rules layer.
 
-> **Honesty.** Geo-replication is **Phase 74**; cross-cluster gateway failover is **Phase 75**; neither is
+> **Honesty.** Geo-replication is **Phase 34**; cross-cluster gateway failover is **Phase 35**; neither is
 > started. Synchronous
 > intra-cluster HA is delegated to the systems that do their own consensus (MinIO / Pulsar / Postgres /
 > Patroni); the **asynchronous** cross-cluster boundary — what happens if a cluster dies mid-geo-sync and amoebius
@@ -436,19 +436,19 @@ the concentration principle intact: distribution behavior is still exercised and
 boundary rather than duplicated inside each application
 ([chaos_failover_doctrine.md §6](./chaos_failover_doctrine.md#6-the-concentration-principle--where-the-obligation-lives)).
 
-[Phase 72](../../DEVELOPMENT_PLAN/phase_72_ui_program_release.md) owns the concrete hardware-free acceptance
+[Phase 32](../../DEVELOPMENT_PLAN/phase_32_ui_program_release.md) owns the concrete hardware-free acceptance
 case for this split. Its Haskell cases declare five application interactions and four visible-state
 expectations for single- and multi-tenant shapes, while the production composition exposes no replica,
 topology, rollout, failover, or fault-schedule choice. Five changed-production checks constrain scope,
 ready-receipt order, plan identity, and direct bypass. The complete integrated gate remains **NOT VALIDATED**;
 later operator-selected live topologies are still required for any deployment, replica-loss, or HA claim.
 
-Phase 79 owns the concrete provider-node classification boundary: workflow-completion and load may be
+Phase 39 owns the concrete provider-node classification boundary: workflow-completion and load may be
 inputs to a declared deployment `ScalingPolicy`, but application logic cannot request a node, select a provider
 SKU, weaken quota/capability admission, or bypass taint and scheduler authority. Its gate must accept the
 contract and a retained-Kubernetes signal analogue; real EKS node mutation remains UNVERIFIED.
 
-Phase 91 must exercise this split at the core boundary: the application-facing contract names a scope-bound
+Phase 51 must exercise this split at the core boundary: the application-facing contract names a scope-bound
 artifact workflow, while `linux-cpu`, the finite CPU resource envelope, the named engine, cache placement,
 Pulsar/MinIO/Vault wiring, and worker topology remain deployment/runtime choices. The scoped gate uses a pinned
 micro-decoder and one untouched sibling compacted-topic module; a production TinyLlama engine and the full

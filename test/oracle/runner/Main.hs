@@ -75,8 +75,9 @@ legacyMain arguments = do
     ["--source-tree", directory] -> map (\(name,green,observed) -> LedgerRow name green observed) <$> sourceTreeChecks directory
     ["--legacy-preflight", directory] -> do
       rows <- map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "runner.tsv")
-      let selected = [row | row <- judge rows, rowName row `elem` ["legacy.direct-unsupported", "legacy.direct-unsupported.created"]]
-      unless (length selected == 2) (fail "legacy preflight oracle inventory incomplete")
+      let observed = [kind <> "." <> name | [kind, name, _] <- rows, kind `elem` ["legacy", "fresh"]]
+          selected = [row | row <- judge rows, rowName row `elem` observed]
+      unless (length selected == 18 && sort (map rowName selected) == sort observed) (fail "legacy preflight oracle inventory incomplete")
       pure selected
     ["--attribution", directory] -> do
       rows <- map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "runner.tsv")
@@ -89,6 +90,7 @@ legacyMain arguments = do
     ["--contracts", directory] -> contractStructureJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "contracts.tsv")
     ["--contract-correspondence", directory] -> correspondenceJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "correspondence.tsv")
     ["--receipt-custody", directory] -> receiptCustodyJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "custody.tsv")
+    ["--matrix-iteration", directory] -> matrixIterationJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "matrix-iteration.tsv")
     ["--status-authority", directory] -> statusAuthorityJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "status-authority.tsv")
     ["--package-syntax", directory] -> packageSyntaxJudge . map (Text.splitOn "\t") . Text.lines <$> TextIO.readFile (directory </> "package-syntax.tsv")
     ["--mutation-source", directory] -> map (\(name, green, observed) -> LedgerRow name green observed) <$> mutationChecks directory
@@ -497,7 +499,6 @@ runnerInventoryNames =
   , "contracts.missing-seed"
   , "contracts.unregistered"
   , "contracts.out-of-domain"
-  , "contracts.reserved-gap"
   , "contracts.document-unregistered"
   , "contracts.document-duplicate-fence"
   , "contracts.document-mismatch"
@@ -570,6 +571,19 @@ runnerInventoryNames =
   , "custody.dependency.cleanup"
   , "custody.uncommitted-prefix-series.positive"
   , "custody.uncommitted-prefix-series.negative"
+  , "custody.gate-subset-selector.positive"
+  , "custody.gate-subset-selector.negative"
+  , "custody.unanchored-ratchet-raise.positive"
+  , "custody.unanchored-ratchet-raise.negative"
+  , "custody.helper.readiness-survivors"
+  , "custody.helper.readiness-ratio"
+  , "custody.helper.readiness-offlocus"
+  , "custody.helper.rerun-plan"
+  , "custody.helper.sync-plan"
+  , "custody.helper.meminfo"
+  , "custody.helper.df"
+  , "custody.helper.admission-progress"
+  , "custody.helper.contained"
   , "custody.prefix.publication-prefixes"
   , "custody.prefix.earlier-whole-changed"
   , "custody.prefix.latest-whole"
@@ -652,17 +666,17 @@ runnerInventoryNames =
   , "authority.manifest.omitted.phase.table"
   , "authority.manifest.omitted.phase.resource-required"
   , "authority.manifest.omitted.phase.paths"
-  , "authority.manifest.omitted.predecessor.50"
+  , "authority.manifest.omitted.predecessor.10"
   , "authority.manifest.omitted.predecessor.0"
   , "authority.manifest.omitted.predecessor.1"
   , "authority.manifest.omitted.successor.9"
-  , "authority.manifest.omitted.successor.95"
+  , "authority.manifest.omitted.successor.55"
   , "authority.manifest.omitted.role.DSL_BARRIER"
   , "authority.manifest.omitted.role.BOOTSTRAP_HANDOFF"
   , "authority.manifest.omitted.role.HOST_ENSURE"
   , "authority.manifest.omitted.role.FIRST_HARDWARE"
   , "authority.manifest.omitted.role.REGISTRY_BOUNDARY"
-  , "authority.manifest.omitted.gap"
+  , "authority.manifest.omitted.domain"
   , "authority.manifest.omitted.integrity.problems"
   , "authority.manifest.omitted.legacy.cardinality"
   , "authority.manifest.omitted.legacy.owners"
@@ -838,6 +852,7 @@ runnerInventoryNames =
   , "legacy.inventory.LTD-VAL-006"
   , "legacy.inventory.LTD-VAL-007"
   , "legacy.inventory.LTD-VAL-008"
+  , "legacy.inventory.LTD-VAL-009"
   , "legacy.inventory.LTD-DOC-001"
   , "legacy.inventory.LTD-NAME-001"
   , "legacy.inventory.LTD-HOST-001"
@@ -904,52 +919,52 @@ runnerInventoryNames =
   , "reset.projection.7"
   , "reset.projection.8"
   , "reset.projection.9"
+  , "reset.projection.10"
+  , "reset.projection.11"
+  , "reset.projection.12"
+  , "reset.projection.13"
+  , "reset.projection.14"
+  , "reset.projection.15"
+  , "reset.projection.16"
+  , "reset.projection.17"
+  , "reset.projection.18"
+  , "reset.projection.19"
+  , "reset.projection.20"
+  , "reset.projection.21"
+  , "reset.projection.22"
+  , "reset.projection.23"
+  , "reset.projection.24"
+  , "reset.projection.25"
+  , "reset.projection.26"
+  , "reset.projection.27"
+  , "reset.projection.28"
+  , "reset.projection.29"
+  , "reset.projection.30"
+  , "reset.projection.31"
+  , "reset.projection.32"
+  , "reset.projection.33"
+  , "reset.projection.34"
+  , "reset.projection.35"
+  , "reset.projection.36"
+  , "reset.projection.37"
+  , "reset.projection.38"
+  , "reset.projection.39"
+  , "reset.projection.40"
+  , "reset.projection.41"
+  , "reset.projection.42"
+  , "reset.projection.43"
+  , "reset.projection.44"
+  , "reset.projection.45"
+  , "reset.projection.46"
+  , "reset.projection.47"
+  , "reset.projection.48"
+  , "reset.projection.49"
   , "reset.projection.50"
   , "reset.projection.51"
   , "reset.projection.52"
   , "reset.projection.53"
   , "reset.projection.54"
   , "reset.projection.55"
-  , "reset.projection.56"
-  , "reset.projection.57"
-  , "reset.projection.58"
-  , "reset.projection.59"
-  , "reset.projection.60"
-  , "reset.projection.61"
-  , "reset.projection.62"
-  , "reset.projection.63"
-  , "reset.projection.64"
-  , "reset.projection.65"
-  , "reset.projection.66"
-  , "reset.projection.67"
-  , "reset.projection.68"
-  , "reset.projection.69"
-  , "reset.projection.70"
-  , "reset.projection.71"
-  , "reset.projection.72"
-  , "reset.projection.73"
-  , "reset.projection.74"
-  , "reset.projection.75"
-  , "reset.projection.76"
-  , "reset.projection.77"
-  , "reset.projection.78"
-  , "reset.projection.79"
-  , "reset.projection.80"
-  , "reset.projection.81"
-  , "reset.projection.82"
-  , "reset.projection.83"
-  , "reset.projection.84"
-  , "reset.projection.85"
-  , "reset.projection.86"
-  , "reset.projection.87"
-  , "reset.projection.88"
-  , "reset.projection.89"
-  , "reset.projection.90"
-  , "reset.projection.91"
-  , "reset.projection.92"
-  , "reset.projection.93"
-  , "reset.projection.94"
-  , "reset.projection.95"
   , "reset.tracker-projection"
   , "reset.complete-document-discovery"
   -- actual native constructor/privacy pairs; independent Main.hs:563-614
@@ -1176,12 +1191,34 @@ receiptCustodyJudge rows =
         ,("control","specification-binding","ReceiptSpecificationMismatch"),("control","phase-binding","ReceiptIdentityMismatch")]
         <> [("dependency",key,"True") | key <- ["suite","oracle","custody-suite","entry","build-tool","seed-driver","metadata","bootstrap","documentation","status-projection","cleanup"]]
         <> [("uncommitted-prefix-series","positive","True"),("uncommitted-prefix-series","negative","False")]
+        <> [("gate-subset-selector","positive","unlimited|admitted"),("gate-subset-selector","negative","GATE-SUBSET-SELECTOR")]
+        <> [("unanchored-ratchet-raise","positive","3900|budget"),("unanchored-ratchet-raise","negative","3352")]
+        <> [("helper",key,value) | (key,value) <- [("readiness-survivors","True"),("readiness-ratio","False"),("readiness-offlocus","False"),("rerun-plan","failed=m2;unreached=m4"),("sync-plan","write:b+x,write:c,remove:d"),("meminfo","42400000"),("df","604000000"),("admission-progress","4"),("contained","Right@1;Left@2;Right@3;Right@4")]]
         <> [("prefix",key,"True") | key <- ["publication-prefixes","earlier-whole-changed","latest-whole","uncommitted-observed","metadata-red","legacy-bytes","legacy-whole","legacy-durable","public-evidence-refusal"]]
         <> [("prefix",key,"False") | key <- ["prefix-heading","prefix-receipt","prefix-tracker","prefix-phase","prefix-sprint","malformed-target","ambiguous-bound","latest-anchor","current-selection","missing-target","stale-identity","verifier","governance","reset-target","legacy-none","duplicate-reader","corrupt-reader","missing-reader","unknown-phase","inconsistent-surface","replay-stale-prefix","superseded","voided"]]
         <> [("prefix","malformed","receipt accepted-prefix digest is malformed or repeated"),("prefix","repeated","receipt accepted-prefix digest is malformed or repeated"),("prefix","ambiguous-latest","ArchiveLatestPublicationAmbiguous"),("prefix","public-evidence-reason","accepted kernel observation is absent, repeated, or invalid")]
       observed name role = [value | [key,control,value] <- rows,key == name,control == role]
   in LedgerRow "custody.discovery" (sort [(key,role) | [key,role,_] <- rows] == sort [(key,role) | (key,role,_) <- expected] && all ((==3) . length) rows) "canonical receipt pairs and complete bindings"
     : [LedgerRow ("custody." <> key <> "." <> role) (observed key role == [value]) (Text.pack (show (observed key role))) | (key,role,value) <- expected]
+
+-- The bounded cold-unit matrix and failure-driven diagnostics (LTD-VAL-009), stated
+-- from literals: peak concurrency, selection order, key alignment, the width
+-- policy, ordered scope merges, diagnostic refusals, fresh unit trees and the
+-- ignored diagnostic root.
+matrixIterationJudge :: [[Text]] -> [LedgerRow]
+matrixIterationJudge rows =
+  let expected =
+        [("serial-matrix","positive","3"),("serial-matrix","negative","1")
+        ,("completion-ordered-results","positive","1,2,3,4,5,6"),("completion-ordered-results","negative","True")
+        ,("unchecked-unit-keys","positive","True"),("unchecked-unit-keys","negative","False")
+        ,("width-override","positive","4,2,1,2"),("width-override","negative","8,1")
+        ,("shared-unit-scope","positive","P1,A1,A2,B1"),("shared-unit-scope","negative","P1,A1,B1,A2")
+        ,("minting-diagnostic","positive","DIAGNOSE-SEED-GATE|False"),("minting-diagnostic","negative","SPEC-ABSENT")
+        ,("warm-gate-unit","positive","materialized"),("warm-gate-unit","negative","SourceCopyNotFresh")
+        ,("gate-reads-diagnostics","positive","excluded"),("gate-reads-diagnostics","negative","included")]
+      observed name role = [value | [key,control,value] <- rows,key == name,control == role]
+  in LedgerRow "matrix-iteration.discovery" (sort [(key,role) | [key,role,_] <- rows] == sort [(key,role) | (key,role,_) <- expected] && all ((==3) . length) rows) "eight canonical pairs"
+    : [LedgerRow ("matrix-iteration." <> key <> "." <> role) (observed key role == [value]) (Text.pack (show (observed key role))) | (key,role,value) <- expected]
 
 correspondenceJudge :: [[Text]] -> [LedgerRow]
 correspondenceJudge rows =
@@ -1191,7 +1228,7 @@ correspondenceJudge rows =
         ,("phase-role-swap","positive","accepted"),("phase-role-swap","negative","SPEC-ROLE-MISMATCH: typed_spine")
         ,("byte-copy-equivalence","positive","accepted"),("byte-copy-equivalence","negative","SPEC-CURRENT-MISMATCH: typed_spine")
         ,("subject-not-shipped","positive","accepted"),("subject-not-shipped","negative","SUBJECT-NOT-SHIPPED: Amoebius.Parked.Thing (parked)")
-        ,("retired-domain-literal","positive","accepted"),("retired-domain-literal","negative","PHASE-ABSENT: 10")
+        ,("retired-domain-literal","positive","accepted"),("retired-domain-literal","negative","PHASE-ABSENT: 56")
         ,("control","render-collision","True")
         ,("entry","phase-role-swap","SPEC-ROLE-MISMATCH: typed_spine")
         ,("entry","byte-copy-equivalence","SPEC-CURRENT-MISMATCH: typed_spine")
@@ -1209,7 +1246,7 @@ contractStructureJudge rows =
         ,("unknown","SPEC-PHASE-ABSENT: orphan-contract"),("capability-mismatch","SPEC-CAPABILITY-MISMATCH: documentation_suite")
         ,("missing-binary","BINARY-FACT-MISSING"),("missing-seed","SEED-ABSENT")
         ,("unregistered","SPEC-ABSENT: no gate specification is registered for documentation_suite")
-        ,("out-of-domain","PHASE-ABSENT: 96"),("reserved-gap","PHASE-ABSENT: 10")
+        ,("out-of-domain","PHASE-ABSENT: 56")
         ,("document-unregistered","DOC-GATE-SPEC-PHASE:" <> path),("document-duplicate-fence","DOC-GATE-SPEC-PHASE:" <> path)
         ,("document-mismatch","DOC-GATE-SPEC-MISMATCH:" <> path),("document-matched","")
         ,("native","")
@@ -1223,8 +1260,8 @@ contractStructureJudge rows =
         ,("slice-substrates","none,none,none")
         ,("slice-oracles","oracle-dsl,oracle-dsl,oracle-dsl")
         ,("barrier-inherits-cases","True")
-        ,("role-root","0:SeedGate"),("role-upper","95:HardwareGate"),("role-barrier","9:BarrierGate")
-        ,("role-bootstrap","50:OrdinaryGate"),("role-ensure","51:OrdinaryGate"),("role-hardware","52:HardwareGate")]
+        ,("role-root","0:SeedGate"),("role-upper","55:HardwareGate"),("role-barrier","9:BarrierGate")
+        ,("role-bootstrap","10:OrdinaryGate"),("role-ensure","11:OrdinaryGate"),("role-hardware","12:HardwareGate")]
       observed key = [value | [name,value] <- rows,name == key]
   in LedgerRow "contracts.discovery" (sort [key | [key,_] <- rows] == sort (map fst expected) && all ((==2) . length) rows) "closed contract correspondence controls"
     : [LedgerRow ("contracts." <> key) (observed key == [value]) (Text.pack (show (observed key))) | (key,value) <- expected]
@@ -1298,8 +1335,9 @@ judge rows =
   , expect "sample.seed-sensitive" "differs" (value "sample" "seed-sensitive")
   , expect "sample.size" "4" (value "sample" "size")
   , expect "sample.cap" "9" (value "sample" "cap")
-  , expect "sample.fixed-a" "9:boundary-shift,17:constant-flip,18:field-drop,22:constant-flip" (value "sample" "fixed-a")
-  , expect "sample.fixed-b" "6:constant-flip,12:constant-flip,12:branch-swap,22:constant-flip" (value "sample" "fixed-b")
+  -- Hash-rank selection (DL-0045): each locus ranked by the digest of the seed and its stable key.
+  , expect "sample.fixed-a" "6:constant-flip,17:constant-flip,18:field-drop,22:list-truncation" (value "sample" "fixed-a")
+  , expect "sample.fixed-b" "6:constant-flip,12:branch-swap,17:constant-flip,22:constant-flip" (value "sample" "fixed-b")
   , expect "apply.witness" "changed" (value "apply" "witness")
   , expect "apply.line-6" "limit = 4" (value "apply" "line-6")
   , expect "apply.stale-locus" "refused" (value "apply" "stale-locus")
@@ -1342,19 +1380,19 @@ judge rows =
   , expect "legacy.clean-hygiene" "True" (value "legacy" "clean-hygiene")
   , expect "legacy.direct-unsupported" "user error (LegacyQualificationUnsupported)" (value "legacy" "direct-unsupported")
   , expect "legacy.direct-unsupported.created" "False" (value "legacy" "direct-unsupported.created")
-  , expect "legacy.required-evidence" legacyUnavailable (value "legacy" "required-evidence")
+  , expect "legacy.required-evidence" predecessorUnavailable (value "legacy" "required-evidence")
   , expect "legacy.required-evidence.run-root" "False" (value "legacy" "required-evidence.run-root")
-  , expect "legacy.preflight-disabled" legacyUnavailable (value "legacy" "preflight-disabled")
+  , expect "legacy.preflight-disabled" predecessorUnavailable (value "legacy" "preflight-disabled")
   , expect "legacy.preflight-disabled.run-root" "False" (value "legacy" "preflight-disabled.run-root")
-  , expect "legacy.unknown-phase" "LEGACY-INVENTORY-UNAVAILABLE: unknown phase 96" (value "legacy" "unknown-phase")
+  , expect "legacy.unknown-phase" "LEGACY-INVENTORY-UNAVAILABLE: unknown phase 56" (value "legacy" "unknown-phase")
   , expect "legacy.unknown-phase.run-root" "False" (value "legacy" "unknown-phase.run-root")
   , expect "fresh.directory-refusal" "RUN-ROOT-NOT-FRESH:.build/runs/stale-dir" (value "fresh" "directory-refusal")
   , expect "fresh.directory-sentinel" "\"keep stale work\\n\"" (value "fresh" "directory-sentinel")
   , expect "fresh.file-refusal" "RUN-ROOT-NOT-FRESH:.build/runs/stale-file" (value "fresh" "file-refusal")
   , expect "fresh.file-bytes" "\"keep stale file\\n\"" (value "fresh" "file-bytes")
-  , expect "fresh.absent-refusal" legacyUnavailable (value "fresh" "absent-refusal")
+  , expect "fresh.absent-refusal" predecessorUnavailable (value "fresh" "absent-refusal")
   , expect "fresh.absent-created" "False" (value "fresh" "absent-created")
-  , expect "fresh.custody-refusal" legacyUnavailable (value "fresh" "custody-refusal")
+  , expect "fresh.custody-refusal" "KERNEL-RATCHET-UNAVAILABLE: archive Git inventory unavailable" (value "fresh" "custody-refusal")
   , expect "fresh.custody-sentinel" "\"keep stale work\\n\"" (value "fresh" "custody-sentinel")
   , expect "fresh.custody-entries" "[\"sentinel\"]" (value "fresh" "custody-entries")
   , expect "ratchet.empty" "none" (value "ratchet" "empty")
@@ -1598,7 +1636,7 @@ resetChecks rows =
   <> [LedgerRow "reset.complete-document-discovery"
         ([number | ["reset-projection", number, _] <- rows] == ordinals) "closed phase inventory"]
  where
-  ordinals = map (Text.pack . show) ([0 .. 9] <> [50 .. 95] :: [Int])
+  ordinals = map (Text.pack . show) ([0 .. 55] :: [Int])
   value key = case [v | ["reset", name, v] <- rows, key == name] of [v] -> v; _ -> "missing-or-duplicate"
   shown values = case values of
     [raw] -> case reads (Text.unpack raw) :: [(Text, String)] of [(v, "")] -> v; _ -> "unreadable"
@@ -1631,10 +1669,10 @@ inventoryChecks rows =
   actual = [(identifier, fields) | ("legacy-inventory" : identifier : fields) <- rows]
   bootstrap = [fields | ("legacy-bootstrap" : fields) <- rows]
   supported = [fields | ("legacy-supported" : fields) <- rows]
-  qualified = ["LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-KRN-001","LTD-KRN-002","LTD-KRN-003","LTD-BOOT-001","LTD-SRC-000","LTD-SRC-008","LTD-SRC-001","LTD-SRC-005","LTD-SRC-006","LTD-NAME-001","LTD-META-001","LTD-SRC-007","LTD-SRC-009"
-    ,"LTD-DSL-001","LTD-DSL-002","LTD-DSL-009","LTD-VAL-005","LTD-DOC-001","LTD-SRC-002"]
+  qualified = ["LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-VAL-009","LTD-KRN-001","LTD-KRN-002","LTD-KRN-003","LTD-BOOT-001","LTD-SRC-000","LTD-SRC-008","LTD-SRC-001","LTD-SRC-005","LTD-SRC-006","LTD-NAME-001","LTD-META-001","LTD-SRC-007","LTD-SRC-009"
+    ,"LTD-DSL-001","LTD-DSL-002","LTD-DSL-003","LTD-DSL-004","LTD-DSL-009","LTD-VAL-005","LTD-DOC-001","LTD-SRC-002","LTD-SRC-003"]
   expected = [(identifier, [owner, if identifier `elem` retired then "retired" else "active", "snapshot", analyzer, cases]) | (identifier, owner, analyzer, cases) <- obligations]
-  retired = ["LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003", "LTD-BOOT-001", "LTD-SRC-007", "LTD-SRC-009"]
+  retired = ["LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003", "LTD-BOOT-001", "LTD-SRC-007", "LTD-SRC-009", "LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001", "LTD-SRC-002", "LTD-SRC-003", "LTD-VAL-005", "LTD-DOC-001", "LTD-DSL-001", "LTD-DSL-002", "LTD-DSL-003", "LTD-DSL-009"]
   obligations =
     [ ("LTD-SRC-000", "repository_layout_conformance", "source-graph", "path-omitted,mode-changed,bytes-changed,foreign-behavior-disguised,effect-unattributed")
     , ("LTD-SRC-001", "repository_layout_conformance", "tool-source", "tracked-python-gate,renamed-tool-root")
@@ -1649,12 +1687,13 @@ inventoryChecks rows =
     , ("LTD-META-001", "repository_layout_conformance", "ignore-context", "retired-generated-root,undeclared-state-root")
     , ("LTD-VAL-001", "documentation_suite", "runner-authority", "noop-subject,constant-success-checker,forged-exit,omitted-discovery,unavailable-boundary")
     , ("LTD-VAL-002", "documentation_suite", "contract-correspondence", "gate-spec-mismatch,phase-role-swap,byte-copy-equivalence,subject-not-shipped,retired-domain-literal")
-    , ("LTD-VAL-003", "documentation_suite", "receipt-custody", "generation-one-receipt,verifier-diverged,predecessor-closure-edited,uncommitted-prefix-series")
+    , ("LTD-VAL-003", "documentation_suite", "receipt-custody", "generation-one-receipt,verifier-diverged,predecessor-closure-edited,uncommitted-prefix-series,gate-subset-selector,unanchored-ratchet-raise")
     , ("LTD-VAL-004", "documentation_suite", "status-authority", "status-surface-dirty,status-without-receipt,predecessor-not-reproduced,status-edit-without-receipt")
     , ("LTD-VAL-005", "typed_spine", "spine-handoffs", "hand-built-stage,noop-stage,render-omitted,executed-argv-diverged")
     , ("LTD-VAL-006", "documentation_suite", "fresh-inputs", "stale-run,ignored-input,authored-output,ambient-temp,replayed-input,empty-discovery")
     , ("LTD-VAL-007", "host_assert_cli", "bounded-supervisor", "wrong-length-entropy,endless-entropy,missing-limit,deadline-exceeded,memory-pressure,forced-cleanup")
     , ("LTD-VAL-008", "host_assert_cli", "child-environment", "path-absent,ambient-path,foreign-executable,precedence-reordered,undeclared-variable")
+    , ("LTD-VAL-009", "toolchain_spike", "matrix-iteration", "serial-matrix,shared-unit-scope,completion-ordered-results,unchecked-unit-keys,width-override,minting-diagnostic,warm-gate-unit,gate-reads-diagnostics")
     , ("LTD-DOC-001", "typed_spine", "semantic-inputs", "markdown-behavior-consumer,serialized-registry-consumer")
     , ("LTD-NAME-001", "repository_layout_conformance", "runtime-identity", "stale-ordinal,copied-ordinal,phase-named-runtime")
     , ("LTD-HOST-001", "host_ensure_kernel", "host-ensure", "ensure-caller-bypassed,install-result-ignored,idempotency-broken")
@@ -1682,11 +1721,8 @@ inventoryChecks rows =
     , ("LTD-HELPER-001", "host_assert_cli", "runtime-handoff", "python-runtime-helper,foreign-deploy-command")
     ]
 
--- The wire analyzer remains unavailable until the typed-spine gate owns its complete
--- binding and consumer observations. Refusal precedes source capture and transport.
--- This literal does not import the production inventory.
-legacyUnavailable :: Text
-legacyUnavailable = "LEGACY-ANALYZER-UNAVAILABLE: LTD-SRC-003"
+predecessorUnavailable :: Text
+predecessorUnavailable = "PREDECESSOR-GATE-UNAVAILABLE: an exact-source immediate-predecessor pass is required"
 
 expect :: Text -> Text -> Text -> LedgerRow
 expect name expected observed = LedgerRow name (expected == observed) observed

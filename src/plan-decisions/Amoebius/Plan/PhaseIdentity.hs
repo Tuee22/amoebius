@@ -2,8 +2,7 @@
 
 -- | The one table that maps a phase capability to the ordinal it currently occupies.
 --
--- The plan's domain is @0..9 ∪ 50..95@; ordinals @10..49@ are a reserved gap with no
--- row (decision log DL-0008). Every consumer that once did arithmetic on ordinals —
+-- The plan's domain is the contiguous @0..55@ (decision log DL-0052). Every consumer that once did arithmetic on ordinals —
 -- "the predecessor is @n - 1@", "the domain is @0..95@", "the barrier is 49" — asks this
 -- table instead, so a re-sequence changes one list and no literal elsewhere.
 --
@@ -28,7 +27,6 @@ module Amoebius.Plan.PhaseIdentity
   , phaseOrdinals
   , predecessorOrdinal
   , renderPhaseRole
-  , reservedGap
   , roleCapability
   , roleOrdinal
   , successorOrdinal
@@ -85,11 +83,6 @@ roleCapability role = case role of
 roleOrdinal :: PhaseRole -> Maybe Int
 roleOrdinal = lookupCapabilityOrdinal . roleCapability
 
--- | The reserved gap: ordinals with no row, occupiable only by a new decision-log
--- entry and a new certification generation.
-reservedGap :: (Int, Int)
-reservedGap = (10, 49)
-
 allPhaseIdentities :: [PhaseIdentity]
 allPhaseIdentities = canonicalPhaseIdentities
 
@@ -113,7 +106,7 @@ lookupCapabilityOrdinal :: Text -> Maybe Int
 lookupCapabilityOrdinal capability = Map.lookup capability phaseOrdinalByCapability
 
 -- | The previous row of the table, which is the immediate predecessor a gate binds.
--- Phase 50's predecessor is Phase 9; Phase 0 has none.
+-- Phase 10's predecessor is Phase 9; Phase 0 has none.
 predecessorOrdinal :: Int -> Maybe Int
 predecessorOrdinal ordinal = Map.lookup ordinal predecessorByOrdinal
 
@@ -146,7 +139,7 @@ phaseIdentityIntegrityProblems =
   [ "phase identity cardinality must be exactly " <> showText expectedCardinality
   | length allPhaseIdentities /= expectedCardinality
   ]
-    <> [ "phase ordinals must be the reserved-gap domain 0..9 and 50..95 in order"
+    <> [ "phase ordinals must be the contiguous domain 0..55 in order"
        | phaseOrdinals /= expectedOrdinals
        ]
     <> [ "phase capability identifiers must be unique"
@@ -167,7 +160,7 @@ phaseIdentityIntegrityProblems =
        ]
  where
   expectedCardinality = length expectedOrdinals
-  expectedOrdinals = [0 .. 9] <> [50 .. 95]
+  expectedOrdinals = [0 .. 55]
   actualResourceRequiredOrdinals =
     Set.fromList
       [ phaseIdentityOrdinal identityRow
@@ -196,7 +189,7 @@ expectedResourceRequiredCapabilities =
   "toolchain_spike"
     : [ phaseIdentityCapability identityRow
       | identityRow <- canonicalPhaseIdentities
-      , phaseIdentityOrdinal identityRow >= 50
+      , phaseIdentityOrdinal identityRow >= 10
       ]
 
 canonicalPhaseIdentities :: [PhaseIdentity]
@@ -211,52 +204,52 @@ canonicalPhaseIdentities =
   , identity 7 "child_clusters_obligation_teardown" ResourceProvisionAbsent
   , identity 8 "ui_program_language_binding" ResourceProvisionAbsent
   , identity 9 "dsl_barrier" ResourceProvisionAbsent
-  , identity 50 "host_assert_cli" ResourceProvisionRequired
-  , identity 51 "host_ensure_kernel" ResourceProvisionRequired
-  , identity 52 "linux_engine_bringup" ResourceProvisionRequired
-  , identity 53 "apple_engine_bringup" ResourceProvisionRequired
-  , identity 54 "windows_engine_bringup" ResourceProvisionRequired
-  , identity 55 "bootstrap_coordinator_kind" ResourceProvisionRequired
-  , identity 56 "base_image_registry" ResourceProvisionRequired
-  , identity 57 "complementary_arch_child" ResourceProvisionRequired
-  , identity 58 "object_reconciler" ResourceProvisionRequired
-  , identity 59 "capacity_scheduler" ResourceProvisionRequired
-  , identity 60 "retained_storage" ResourceProvisionRequired
-  , identity 61 "vault_pki" ResourceProvisionRequired
-  , identity 62 "platform_backbone" ResourceProvisionRequired
-  , identity 63 "platform_services_2" ResourceProvisionRequired
-  , identity 64 "keycloak_ingress" ResourceProvisionRequired
-  , identity 65 "live_dsl_deploy" ResourceProvisionRequired
-  , identity 66 "app_tenancy" ResourceProvisionRequired
-  , identity 67 "pulsar_client" ResourceProvisionRequired
-  , identity 68 "user_tenant_isolation_live" ResourceProvisionRequired
-  , identity 69 "content_store_workflow" ResourceProvisionRequired
-  , identity 70 "ui_projection_runtime" ResourceProvisionRequired
-  , identity 71 "release_lifecycle" ResourceProvisionRequired
-  , identity 72 "ui_program_release" ResourceProvisionRequired
-  , identity 73 "network_fabric_wireguard" ResourceProvisionRequired
-  , identity 74 "multicluster_spawn_georepl" ResourceProvisionRequired
-  , identity 75 "gateway_migration_drills" ResourceProvisionRequired
-  , identity 76 "provider_deploy_checkpoint" ResourceProvisionRequired
-  , identity 77 "provider_child_bringup" ResourceProvisionRequired
-  , identity 78 "provider_ebs_credential" ResourceProvisionRequired
-  , identity 79 "provider_dynamic_nodes" ResourceProvisionRequired
-  , identity 80 "determinism_jitcache" ResourceProvisionRequired
-  , identity 81 "ui_single_tenant_live" ResourceProvisionRequired
-  , identity 82 "ui_multi_tenant_live" ResourceProvisionRequired
-  , identity 83 "ui_rollout_reconnect" ResourceProvisionRequired
-  , identity 84 "ui_ha_multizone" ResourceProvisionRequired
-  , identity 85 "offline_replay_receipts" ResourceProvisionRequired
-  , identity 86 "offline_blobs_isolation" ResourceProvisionRequired
-  , identity 87 "offline_release_evolution" ResourceProvisionRequired
-  , identity 88 "offline_multizone_continuity" ResourceProvisionRequired
-  , identity 89 "apple_metal_host_daemon" ResourceProvisionRequired
-  , identity 90 "test_topology_live" ResourceProvisionRequired
-  , identity 91 "infernix_rederivation" ResourceProvisionRequired
-  , identity 92 "infernix_ui_rederivation" ResourceProvisionRequired
-  , identity 93 "jitml_rederivation" ResourceProvisionRequired
-  , identity 94 "jitml_ui_rederivation" ResourceProvisionRequired
-  , identity 95 "webapp_rederivation" ResourceProvisionRequired
+  , identity 10 "host_assert_cli" ResourceProvisionRequired
+  , identity 11 "host_ensure_kernel" ResourceProvisionRequired
+  , identity 12 "linux_engine_bringup" ResourceProvisionRequired
+  , identity 13 "apple_engine_bringup" ResourceProvisionRequired
+  , identity 14 "windows_engine_bringup" ResourceProvisionRequired
+  , identity 15 "bootstrap_coordinator_kind" ResourceProvisionRequired
+  , identity 16 "base_image_registry" ResourceProvisionRequired
+  , identity 17 "complementary_arch_child" ResourceProvisionRequired
+  , identity 18 "object_reconciler" ResourceProvisionRequired
+  , identity 19 "capacity_scheduler" ResourceProvisionRequired
+  , identity 20 "retained_storage" ResourceProvisionRequired
+  , identity 21 "vault_pki" ResourceProvisionRequired
+  , identity 22 "platform_backbone" ResourceProvisionRequired
+  , identity 23 "platform_services_2" ResourceProvisionRequired
+  , identity 24 "keycloak_ingress" ResourceProvisionRequired
+  , identity 25 "live_dsl_deploy" ResourceProvisionRequired
+  , identity 26 "app_tenancy" ResourceProvisionRequired
+  , identity 27 "pulsar_client" ResourceProvisionRequired
+  , identity 28 "user_tenant_isolation_live" ResourceProvisionRequired
+  , identity 29 "content_store_workflow" ResourceProvisionRequired
+  , identity 30 "ui_projection_runtime" ResourceProvisionRequired
+  , identity 31 "release_lifecycle" ResourceProvisionRequired
+  , identity 32 "ui_program_release" ResourceProvisionRequired
+  , identity 33 "network_fabric_wireguard" ResourceProvisionRequired
+  , identity 34 "multicluster_spawn_georepl" ResourceProvisionRequired
+  , identity 35 "gateway_migration_drills" ResourceProvisionRequired
+  , identity 36 "provider_deploy_checkpoint" ResourceProvisionRequired
+  , identity 37 "provider_child_bringup" ResourceProvisionRequired
+  , identity 38 "provider_ebs_credential" ResourceProvisionRequired
+  , identity 39 "provider_dynamic_nodes" ResourceProvisionRequired
+  , identity 40 "determinism_jitcache" ResourceProvisionRequired
+  , identity 41 "ui_single_tenant_live" ResourceProvisionRequired
+  , identity 42 "ui_multi_tenant_live" ResourceProvisionRequired
+  , identity 43 "ui_rollout_reconnect" ResourceProvisionRequired
+  , identity 44 "ui_ha_multizone" ResourceProvisionRequired
+  , identity 45 "offline_replay_receipts" ResourceProvisionRequired
+  , identity 46 "offline_blobs_isolation" ResourceProvisionRequired
+  , identity 47 "offline_release_evolution" ResourceProvisionRequired
+  , identity 48 "offline_multizone_continuity" ResourceProvisionRequired
+  , identity 49 "apple_metal_host_daemon" ResourceProvisionRequired
+  , identity 50 "test_topology_live" ResourceProvisionRequired
+  , identity 51 "infernix_rederivation" ResourceProvisionRequired
+  , identity 52 "infernix_ui_rederivation" ResourceProvisionRequired
+  , identity 53 "jitml_rederivation" ResourceProvisionRequired
+  , identity 54 "jitml_ui_rederivation" ResourceProvisionRequired
+  , identity 55 "webapp_rederivation" ResourceProvisionRequired
   ]
 
 identity :: Int -> Text -> ResourceProvisionRequirement -> PhaseIdentity

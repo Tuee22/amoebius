@@ -348,10 +348,12 @@ everywhere the indicative is not. What remains forbidden in every mood is the un
 does not compile", "there is no back door" — about machinery no gate has run against, because a reader cannot
 tell it from a result.
 
-Every required row of the qualified phase gate must pass before a phase or sprint becomes Done. The human's
-Agent-run `accept` then records that result as a mechanical status-only projection and publishes its accepted
-bundle; an agent runs `preview` and edits no status line by hand
-([DL-0015](./decision_log.md#dl-0015--accepted-validation-records-are-tracked-historical-evidence)).
+Every required row of the qualified phase gate must pass before a phase or sprint becomes Done. An agent-run
+`accept` then records that result as a mechanical status-only projection and publishes its accepted bundle
+([DL-0013](./decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible),
+[DL-0015](./decision_log.md#dl-0015--accepted-validation-records-are-tracked-historical-evidence)). An agent
+edits no status line by hand, and `preview`, which mints nothing, is never a required step
+([DL-0047](./decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
 Documentation may describe a target contract, candidate evidence, or an observed footprint, but prose alone
 cannot turn any of them into validation status. The development-plan standards own the gate-pass procedure;
 this rule prevents doctrine prose from bypassing it.

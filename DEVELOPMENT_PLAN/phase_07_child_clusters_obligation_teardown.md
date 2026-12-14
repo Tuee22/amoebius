@@ -14,7 +14,7 @@ bring-up, which the multi-cluster phases own. Its predecessor is
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/dsl_doctrine.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/dsl_doctrine.md
 **Generated sections**: none
 
 </details>
@@ -179,7 +179,7 @@ evidence remains phase-local and requires the immediate predecessor gate pass.
 |---|---|
 | `Claim` | For every corpus example with children, `amoebius compile` over the projected child subtree byte-equals `amoebius compile` over the root for the child's deployment; `chain` is typed `ProvisionedSpec -> Workflow '[] '[] [Step]`, so a chain provisioning without release does not compile; the test-topology ledger balances. Live children, multi-cluster spawn, and UI are excluded. |
 | `Subject` | `Amoebius.Dsl.Children`, `Amoebius.Dsl.Lower`, `Amoebius.Kernel.Step`, and `Amoebius.Calculus.Workflow.Obligation`, all inside the closure of `executable amoebius`. |
-| `Command` | Future public spelling is `pb validate phase 07`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 07`; then `amoebius-validate accept --phase 07` records the receipt and applies one phase's status patch. The runner spawns the shipped binary for `compile` over the root and over each projected child. |
+| `Command` | Future public spelling is `pb validate phase 07`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 07`, which records the receipt and applies one phase's status patch; `preview` is optional and mints nothing, and a red run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run. The runner spawns the shipped binary for `compile` over the root and over each projected child. |
 | `Oracle` | `test/oracle/dsl/Main.hs` compares the child and root manifests and reads the release ledger; it depends on no `amoebius` library. |
 | `Positive controls` | The forest example: child and root compilation byte-equal; the test-topology example: the ledger reports zero owned resources and the release steps appear in reverse provisioning order. |
 | `Paired negatives` | `ReleaseLessChain` is a compile-negative twin at the obligation index; `ChildNamesUnknownParent` and `CyclicForest` are refused at the forest stage with their exact tags, each with an accepted twin. |
@@ -190,11 +190,11 @@ evidence remains phase-local and requires the immediate predecessor gate pass.
 | `Authority/bypass` | `SUBJECT-NOT-SHIPPED` and oracle stanza hygiene as in Phase 3; no `Workflow` value with a non-empty obligation index may be produced by `chain`, checked by the compile-negative twin. |
 | `Freshness` | A unique run root; a fresh render every run; the verifier digest equals the seed's. |
 | `Qualification` | The generated-mutant matrix precedes the clean candidate in the same run. |
-| `Cleanroom` | `.build/runs/phase-07/**`, absent afterward; the kernel ratchet is recorded. |
+| `Cleanroom` | `.build/runs/phase-07/**`, absent afterward; the kernel ratchet is recorded. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-07/**`, which no gate reads and no candidate admits. |
 | `Legacy closure` | No new identifier closes here; the due-count for every identifier is zero. The workflow calculus is consumed as a linked library. |
 | `Predecessor` | The Phase-6 receipt in certification generation 2, chained by the digest of Phase 6's product closure plus the verifier and governance digests. |
-| `Residue` | Phases 8 and 9 and every phase from 50 onward remain explicit limitations. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | Phases 8 and 9 and every phase from 10 onward remain explicit limitations. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -281,8 +281,9 @@ Author the specification the runner executes for this phase.
 
 ### Validation
 
-Run `preview phase 07` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 07`, which must find every row green and record exactly one phase's patch; a red
+run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 

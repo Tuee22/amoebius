@@ -16,6 +16,7 @@ forkWireObservation = Text.unlines
   [ row "ping" (encodeBaseCommand Nothing Nothing Commands.ping)
   , row "flow" (encodeBaseCommand Nothing Nothing (Commands.flow 7 11))
   , row "send" (encodeBaseCommand Nothing Nothing (Commands.send 7 11))
+  , row "connect" (encodeBaseCommand Nothing Nothing Commands.connect)
   ]
  where
   row name bytes = name <> "\t" <> Text.pack (concatMap hex (ByteString.unpack bytes))

@@ -28,6 +28,7 @@ runtimeRows suite = do
   controls <- readTable (suite </> "extensions/runtime/scope-controls.tsv")
   reentry <- readTable (suite </> "extensions/runtime/reentry-controls.tsv")
   origins <- readTable (suite </> "extensions/runtime/authority-origins.tsv")
+  owned <- readTable (suite </> "extensions/runtime/owned-controls.tsv")
   examples <- readTable (suite </> "extensions/runtime/corpus.tsv")
   rendered <- readTable (suite </> "extensions/runtime/corpus-files.tsv")
   stages <- readTable (suite </> "extensions/runtime/chain-stage-controls.tsv")
@@ -51,6 +52,13 @@ runtimeRows suite = do
      expectEqual "scope.authority.reentry-controls"
        [["same-scope", "accepted:payload"], ["different-need", "ReentryScopeMismatch"],
         ["different-tenant", "ReentryTenantMismatch"], ["bottom-scope-eliminator", "exception"]] reentry,
+     expectEqual "scope.authority.owned-controls"
+       [["own-subject", "SubjectHandleKind"], ["foreign-subject", "OwnerMismatch"], ["foreign-tenant", "TenantMismatch"],
+        ["own-tenant", "TenantHandleKind"], ["other-tenant-owner", "TenantMismatch"], ["grant-active", "SubjectHandleKind"],
+        ["grant-revoked", "GrantRevoked"], ["grant-absent", "GrantAbsent"], ["grant-own-subject", "OwnerMismatch"],
+        ["grant-foreign-tenant", "TenantMismatch"], ["membership-same", "accepted"], ["membership-foreign", "MembershipMismatch"],
+        ["tenant-punctuation", "accepted"], ["tenant-bang", "InvalidTenant \"a!b\""], ["tenant-empty", "InvalidTenant \"\""],
+        ["resource-bang", "InvalidResourceId \"r!\""]] owned,
      expectEqual "scope.authority.origins"
        [[issuer, application, need, attestedScopeLabel issuer application need] | (issuer, application, need) <-
          [("core/ObjectStore", "notes-" <> sentinel, "assets-" <> sentinel),
@@ -190,7 +198,13 @@ runtimeView name nonce compiled applied = do
         <> [("extension." <> need <> "." <> identifier <> ".declaration.workflow.field." <> Text.pack (show index), value)
            | (index, value) <- zip [1 :: Int ..] (["ledger", "arms", Text.pack (show (length arms))] <> arms <> ["provisioned", "0", "released", "0"])]
       workflowPairs = [(key, value) | [key, value] <- maybe [] id workflows]
-      exactWorkflow = all (\(key, value) -> [observed | (actual, observed) <- workflowPairs, actual == key] == [value])
+      declKey identifier suffix' = "extension." <> need <> "." <> identifier <> ".declaration." <> suffix'
+      declTags = [("artifact", "plan"), ("budget", "budget"), ("lift", "placement"), ("workflow", "workflow"), ("evidence", "evidence")]
+      onlyValue key = case [observed | (actual, observed) <- workflowPairs, actual == key] of [value] -> Just value; _ -> Nothing
+      declarationNames = and [onlyValue (declKey identifier (tag <> ".name")) == Just (identifier <> "/" <> suffix) | (identifier, _) <- declarationWorkflows, (tag, suffix) <- declTags]
+      declarationResources = and [maybe False ("ResourceVector {" `Text.isPrefixOf`) (onlyValue (declKey identifier (tag <> ".resource"))) | (identifier, _) <- declarationWorkflows, (tag, _) <- declTags]
+      declarationDigests = and [maybe False (\d -> Text.length d == 64 && Text.all (`elem` ("0123456789abcdef" :: String)) d) (onlyValue (declKey identifier "digest")) | (identifier, _) <- declarationWorkflows]
+      exactWorkflow = declarationNames && declarationResources && declarationDigests && all (\(key, value) -> [observed | (actual, observed) <- workflowPairs, actual == key] == [value])
         (concat [workflowKeys identifier arms | (identifier, arms) <- declarationWorkflows])
       expectedController = "inferenceengine/" <> need <> "/member-0:" <>
         if cuda then "DaemonSetBody [\"kind-host-1\"] DaemonSetOnDelete" else "DeploymentBody 1 RecreateRollout"

@@ -277,8 +277,9 @@ observations root directory = do
       protoc <- findExecutable "protoc"
       generated <- case (plugin, protoc) of
         (Right (compiler, _), Just executable) -> do
-          result <- codegenProbe executable compiler (directory </> "proto")
-          recordCodegen directory (either (Left . renderProbeRefusal) Right result)
+          -- A thrown probe failure is an observation, not a suite crash.
+          result <- try (codegenProbe executable compiler (directory </> "proto"))
+          recordCodegen directory (either (\problem -> Left ("codegen exception: " <> Text.pack (show (problem :: IOException)))) (either (Left . renderProbeRefusal) Right) result)
         (Left problem, _) -> recordCodegen directory (Left (renderResolveRefusal problem))
         _ -> recordCodegen directory (Left "CodegenToolAbsent: protoc")
       upstream <- acquireUpstream native (directory </> "upstream") forkUpstream

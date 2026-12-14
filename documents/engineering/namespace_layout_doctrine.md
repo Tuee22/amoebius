@@ -100,7 +100,7 @@ Three properties make the set a *derivation*, not a convention:
 
 Phase 3's NOT-VALIDATED contract requires every provision-sealed render-source identity to be emitted once
 in deterministic order, with missing, duplicate, and cross-owned identities rejected. Existing source and
-test material are observed footprints only; live namespace admission remains Phase-58/runtime residue.
+test material are observed footprints only; live namespace admission remains Phase-18/runtime residue.
 
 - **One namespace per capability, never a shared one.** The Identity edge (Keycloak) and the L7 edge
   (Envoy/Gateway) are distinct capabilities and therefore distinct namespaces (`amoebius-keycloak`,

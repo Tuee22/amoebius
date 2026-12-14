@@ -1,0 +1,6 @@
+green	True
+spec-digest	ec29614eb28e53ccfd857ba10f05dc0062af96b530d9d743d5738c74799e5efa
+chain	7b89becafc53c42812dd97f9f2cb6613751be666b13d1149380cb0b8cb55903b
+reproducible-core	95efadc7b3b6dfc3ddbf08a0c7e20b298bbb988d28cf2e4c3566b7ed0ac3f38f
+capability	toolchain_spike
+claim	The shipped toolchain-report accepts native GHCup and GHC by their declared version requirements, with no toolchain digest pin, signature, archive, operating-system, architecture, or device prerequisite. Two observations agree on versions; the independent oracle judges version boundaries, actual missing/malformed/failed tools, retained decoder/simulator/codegen/provenance probes, and pure planning from supplied platform fixtures. The runner plants a nonce and requests an unsupported compiler version, which the shipped binary reports as refused. Builds remain serial. Compiler correctness and publisher identity remain assumptions.

@@ -6,7 +6,7 @@
 This phase owns the language: the typed effect-port catalog, the expression and update algebra with its
 checker, the program-joined binding, and the plan compiler. It does not own the browser runtime, the UI server
 boundary, local composition, or the generated bundle, which
-[Phase 70](phase_70_ui_projection_runtime.md) and [Phase 72](phase_72_ui_program_release.md) own. Its
+[Phase 30](phase_30_ui_projection_runtime.md) and [Phase 32](phase_32_ui_program_release.md) own. Its
 predecessor is [Phase 7](phase_07_child_clusters_obligation_teardown.md).
 
 <details>
@@ -14,7 +14,7 @@ predecessor is [Phase 7](phase_07_child_clusters_obligation_teardown.md).
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/illegal_state/illegal_state_capability_messaging.md, documents/illegal_state/illegal_state_security.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/service_capability_doctrine.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/illegal_state/illegal_state_capability_messaging.md, documents/illegal_state/illegal_state_security.md
 **Generated sections**: none
 
 </details>
@@ -60,7 +60,7 @@ every other example, so the UI is a deployment fact and not a separate pipeline.
 **Lane:** `none`
 **Register:** 2
 **Depends on:** [Phase 7](phase_07_child_clusters_obligation_teardown.md)
-**Forward-deferred:** the browser runtime projection, the UI-server boundary, local composition, and the generated bundle — [Phase 70](phase_70_ui_projection_runtime.md) `ui_projection_runtime` and [Phase 72](phase_72_ui_program_release.md) `ui_program_release` / `LTD-UI-001`
+**Forward-deferred:** the browser runtime projection, the UI-server boundary, local composition, and the generated bundle — [Phase 30](phase_30_ui_projection_runtime.md) `ui_projection_runtime` and [Phase 32](phase_32_ui_program_release.md) `ui_program_release` / `LTD-UI-001`
 **Gate:** `pb validate phase 08`; see [Gate integrity](#gate-integrity).
 
 ### Corpus
@@ -195,7 +195,7 @@ evidence remains phase-local and requires the immediate predecessor gate pass.
 |---|---|
 | `Claim` | `checkExpr`, `bindUiProgram`, and the plan compiler on the approval-threshold example produce client and server plans equal to the oracle's rows over every `EffectClass` arm; the `ui-server` Deployment and the program ConfigMap render on the wire through `amoebius compile`; the six refusals are refused by name at their stage. The browser runtime, the server process, and live tenants are excluded. |
 | `Subject` | `Amoebius.Ui.Effect.Catalog`, `Amoebius.Ui.Expr`, `Amoebius.Ui.Check`, `Amoebius.Ui.Bind`, `Amoebius.Ui.Plan`, and `Amoebius.Dsl.Lower`, all inside the closure of `executable amoebius`. |
-| `Command` | Future public spelling is `pb validate phase 08`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 08`; then `amoebius-validate accept --phase 08` records the receipt and applies one phase's status patch. The runner spawns the shipped binary for `compile` and reads the two plans and the manifest. |
+| `Command` | Future public spelling is `pb validate phase 08`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 08`, which records the receipt and applies one phase's status patch; `preview` is optional and mints nothing, and a red run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run. The runner spawns the shipped binary for `compile` and reads the two plans and the manifest. |
 | `Oracle` | `test/oracle/dsl/Main.hs` holds the expected plans as literal rows over `[minBound..maxBound] :: [EffectClass]` — dispatch row, permission, audit class each — and depends on no `amoebius` library. |
 | `Positive controls` | The approval-threshold program and its parameter sibling: plans equal to the oracle rows; the `ui-server` Deployment and ConfigMap present in the manifest with the program digest. |
 | `Paired negatives` | `UnboundPort`, `RequirementWithoutPort`, `GuardGap`, `TypeMismatch`, `UnboundedFuel`, and `UnknownFunction`, each refused at its exact stage and name with the accepted twin; `Apply CmpNat` over a text value is a compile-negative twin. |
@@ -206,11 +206,11 @@ evidence remains phase-local and requires the immediate predecessor gate pass.
 | `Authority/bypass` | `SUBJECT-NOT-SHIPPED` and oracle stanza hygiene as in Phase 3; no `HandlerImpl` may carry `IO`, checked by a compile-negative twin; every `PortContract` carries a non-optional `AuthPolicyRef`. |
 | `Freshness` | A unique run root; a fresh render every run; the verifier digest equals the seed's. |
 | `Qualification` | The generated-mutant matrix precedes the clean candidate in the same run. |
-| `Cleanroom` | `.build/runs/phase-08/**`, absent afterward; the kernel ratchet is recorded. |
-| `Legacy closure` | `LTD-DSL-006` closes here. `LTD-SRC-004` closes its language share here; its generated-artifact share is re-homed to Phase 72 under `LTD-UI-001`. |
+| `Cleanroom` | `.build/runs/phase-08/**`, absent afterward; the kernel ratchet is recorded. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-08/**`, which no gate reads and no candidate admits. |
+| `Legacy closure` | `LTD-DSL-006` closes here. `LTD-SRC-004` closes its language share here; its generated-artifact share is re-homed to Phase 32 under `LTD-UI-001`. |
 | `Predecessor` | The Phase-7 receipt in certification generation 2, chained by the digest of Phase 7's product closure plus the verifier and governance digests. |
-| `Residue` | Phase 9 and every phase from 50 onward remain explicit limitations; `LTD-UI-001` is visible residue until Phases 70 and 72. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | Phase 9 and every phase from 10 onward remain explicit limitations; `LTD-UI-001` is visible residue until Phases 30 and 32. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -284,7 +284,7 @@ Implement the two modules and the compile-negative twin.
 **Blocked by**: Sprint 8.2
 **Independent Validation**: `bindUiProgram` derives requirements from the program's port nodes and refuses `UnboundPort` and `RequirementWithoutPort` by name; the plan compiler's output equals the oracle rows over every arm; `appUi` is decoded through `decodeFrozen` and lowered so the `ui-server` Deployment and ConfigMap render on the wire.
 **Oracle**: `test/oracle/dsl/Main.hs` states the expected plans and the expected manifest objects from literals.
-**Legacy IDs**: `LTD-SRC-004` — language share; the generated-artifact share is `LTD-UI-001` at Phase 72
+**Legacy IDs**: `LTD-SRC-004` — language share; the generated-artifact share is `LTD-UI-001` at Phase 32
 **Docs to update**: `documents/engineering/low_code_ui_runtime_doctrine.md`
 
 ### Objective
@@ -325,8 +325,9 @@ Author the specification the runner executes for this phase.
 
 ### Validation
 
-Run `preview phase 08` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 08`, which must find every row green and record exactly one phase's patch; a red
+run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
@@ -343,15 +344,15 @@ gate only after the Phase-7 gate passes; `accept` alone ends this phase.
 
 **Cross-references to add:**
 
-- Phase 7 predecessor gate pass, Phase 9 consumer link, and the Phase 70/72 forward deferral.
+- Phase 7 predecessor gate pass, Phase 9 consumer link, and the Phase 30/32 forward deferral.
 
 ## Related Documents
 
 - [Development-plan tracker](README.md)
 - [Phase 7 child clusters](phase_07_child_clusters_obligation_teardown.md) — the predecessor
 - [Phase 9 DSL barrier](phase_09_dsl_barrier.md) — re-runs this corpus
-- [Phase 70 UI projection runtime](phase_70_ui_projection_runtime.md) — consumes the checked program
-- [Phase 72 UI program release](phase_72_ui_program_release.md) — owns the generated bundle
+- [Phase 30 UI projection runtime](phase_30_ui_projection_runtime.md) — consumes the checked program
+- [Phase 32 UI program release](phase_32_ui_program_release.md) — owns the generated bundle
 - [Reader-facing legacy register](legacy_tracking_for_deletion.md)
 - [Low-code UI runtime doctrine](../documents/engineering/low_code_ui_runtime_doctrine.md)
 - [App versus deployment doctrine](../documents/engineering/app_vs_deployment_doctrine.md)

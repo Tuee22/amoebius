@@ -3,8 +3,10 @@
 -- | The verifier executable (gate_runner_doctrine.md section 6; DL-0013). It owns
 -- no product command. Every command is agent-run: @preview@ mints nothing,
 -- @accept@ records one phase, @replay@ re-derives recorded receipts, @reset@ and
--- @demo@ record their receipts. The documentation checker and its rendered
--- negatives are exposed for component diagnostics.
+-- @demo@ record their receipts, and @diagnose@ reruns chosen units in warm trees
+-- and mints nothing (DL-0046). The documentation checker and its rendered
+-- negatives are exposed for component diagnostics. Every command refuses an
+-- option it does not read.
 module Main (main) where
 
 import Amoebius.Doc.Check (checkTree, discoverDocuments)
@@ -36,10 +38,12 @@ main = do
       config =
         (defaultCustodyConfig (option "root" "." options))
           { custodyStore = Store (option "store" ".build/certification" options)
-          , custodyMutantLimit = readMaybe =<< lookup "mutant-limit" options
           , custodyCabal = lookup "cabal" options
           , custodyCompiler = lookup "ghc" options
           }
+  case [name | (name, _) <- options, name `notElem` (["root", "store", "cabal", "ghc"] <> allowedOptions positional)] of
+    unknown : _ -> putStrLn ("UNKNOWN-OPTION: --" <> unknown <> " is not an option of this command") >> mapM_ putStrLn usage >> exitFailure
+    [] -> pure ()
   case positional of
     ["doc-check"] -> docCheck (option "root" "." options) (option "out" ".build/docs" options)
     ["doc-negatives"] -> docNegatives (option "root" "." options) (option "out" ".build/docs" options)
@@ -57,24 +61,41 @@ main = do
     ["reset"] | Just decision <- lookup "decision" options, Just gap <- lookup "product-gap" options -> resetGeneration config (Text.pack decision) (Text.pack (option "validator-gap" "gates measured the harness" options)) (Text.pack gap) >>= finish
     ["demo"] | Just file <- lookup "file" options -> demoFile config file >>= finish
     ["replay"] -> replayThrough config (readMaybe =<< lookup "through" options) >>= finish
+    ["diagnose", "phase", ordinal] | Just phase <- readMaybe ordinal -> diagnosePhase config phase (Text.pack (option "units" "pending" options)) >>= finish
     _ -> do
       mapM_ putStrLn usage
       exitFailure
  where
   option name fallback options = maybe fallback id (lookup name options)
 
+-- The options each command reads; any other option refuses before work starts.
+allowedOptions :: [String] -> [String]
+allowedOptions positional = case positional of
+  ["doc-check"] -> ["out"]
+  ["doc-negatives"] -> ["out"]
+  ["legacy-audit"] -> ["phase"]
+  ["legacy-qualify"] -> ["phase", "analyzer", "out"]
+  ["accept"] -> ["phase"]
+  ["reset"] -> ["decision", "product-gap", "validator-gap"]
+  ["demo"] -> ["file"]
+  ["replay"] -> ["through"]
+  ["diagnose", "phase", _] -> ["units"]
+  [command] | command `elem` ["kernel-observe", "mutation-observe", "solver-observe", "bootstrap-observe", "authority-observe"] -> ["input"]
+  _ -> []
+
 usage :: [String]
 usage =
   [ "usage: amoebius-validate <command> [--root DIR] [--store DIR] [--cabal PATH] [--ghc PATH]"
   , "  preview phase NN                      run the complete gate; mint nothing (agent)"
   , "  accept --phase NN                     run the gate, record the receipt, apply one phase's status patch"
-  , "  replay [--through NN]                 re-derive every Done phase's receipt for this verifier"
+  , "  replay [--through NN]                 re-derive every Done phase's receipt for this verifier, threading each pass"
+  , "  diagnose phase NN [--units failed|unreached|pending|list|all|KEY,...]  rerun units in warm trees; mint nothing"
   , "  reset --decision DL-NNNN --product-gap LTD-XXX-NNN [--validator-gap TEXT]"
   , "  demo --file PATH                      record the digest of an operator-authored input"
   , "  doc-check | doc-negatives [--out DIR] the documentation checker and its rendered negatives"
   , "  authority-observe --input PATH        collect source-bound native observations; mint nothing"
   , "  legacy-audit --phase NN              print untrusted reports and prequalification refusals; mint nothing"
-  , "  legacy-qualify --phase NN [--analyzer kernel|mutation|solver|bootstrap|correspondence|custody|status|authority|fresh|admission|probe-source|vendor-source|test-source|tool-source|pulumi-source|runtime-identity|ignore-context|source-graph|bootstrap-source] [--out DIR] mint no phase evidence"
+  , "  legacy-qualify --phase NN [--analyzer kernel|mutation|solver|bootstrap|correspondence|custody|status|authority|fresh|admission|probe-source|vendor-source|test-source|tool-source|pulumi-source|runtime-identity|ignore-context|source-graph|bootstrap-source|wire-schema|matrix-iteration|witness-rendering|substrate-recipes] [--out DIR] mint no phase evidence"
   , "  spec phase NN                         print the registered specification's rendering (the gate-spec block)"
   ]
 
@@ -114,6 +135,10 @@ legacyQualifyDiagnostic config phase analyzer output = do
     "tool-source" -> pure (qualifyLegacy Legacy.LtdSrc001)
     "test-source" -> pure (qualifyLegacy Legacy.LtdSrc006)
     "vendor-source" -> pure (qualifyLegacy Legacy.LtdSrc009)
+    "wire-schema" -> pure (qualifyLegacy Legacy.LtdSrc003)
+    "matrix-iteration" -> pure (qualifyLegacy Legacy.LtdVal009)
+    "witness-rendering" -> pure (qualifyLegacy Legacy.LtdDsl003)
+    "substrate-recipes" -> pure (qualifyLegacy Legacy.LtdDsl004)
     _ -> TextIO.putStrLn "LegacyQualificationAnalyzerUnknown" >> exitFailure
   result <- qualify (custodyRoot config) output phase (custodyCabal config) (custodyCompiler config) source
   case result of

@@ -15,7 +15,7 @@ nor the phase gates that consume its registers, owned by
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_81_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_84_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_90_test_topology_live.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_laws.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/inforcespec_migration_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulumi_ebs_credential_model.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/vault_pki_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_41_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_44_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_50_test_topology_live.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_laws.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/inforcespec_migration_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulumi_ebs_credential_model.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/resource_capacity_sources.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_failure_iteration.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/vault_pki_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -36,6 +36,7 @@ nor the phase gates that consume its registers, owned by
 - [12. Spoof-resistant evidence](#12-spoof-resistant-evidence)
 - [13. End-to-end tests run in the Playwright image, against three browsers](#13-end-to-end-tests-run-in-the-playwright-image-against-three-browsers)
 - [14. Offline-state semantic evidence](#14-offline-state-semantic-evidence)
+- [15. Failure-driven iteration](#15-failure-driven-iteration)
 - [Related Documents](#related-documents)
 
 ```mermaid
@@ -224,8 +225,10 @@ subject is not an observation.
 A content-addressed candidate envelope binds the source-snapshot digest, phase contract, exact command,
 resolved dependencies, toolchain, substrate, raw observations, and cleanup outcome. Its digest proves only
 which bytes were bundled; it proves neither that the command exercised the requirement nor that the oracle
-was independent. Git contains no ledger, receipt, enumeration, log, trace, report, screenshot, resolved path,
-or copied envelope. Placement and retention are owned by
+was independent. Outside the verifier-issued `validation-records/**` archive, Git contains no ledger, receipt,
+enumeration, log, trace, report, screenshot, resolved path, or copied envelope
+([DL-0015](../decision_log.md#dl-0015--accepted-validation-records-are-tracked-historical-evidence),
+[DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)). Placement and retention are owned by
 [repository_layout_doctrine.md §5](./repository_layout_doctrine.md#5-run-evidence-and-phase-status).
 
 Only a complete qualified gate may move a sprint or phase to Done or Validated. Before that pass, the gate
@@ -239,6 +242,10 @@ to an enumerated surface lacking an independent Haskell expectation, a missing o
 cleanup, and an unavailable specialized substrate. A baseline `linux-cpu` route remains available on every
 hardware substrate, but it cannot stand in for an Apple or Linux-CUDA claim.
 
+A diagnostic subset ([§15](#15-failure-driven-iteration)) is held to the same rule: it reports every
+unselected unit as unreached, never as green, and none of its outcomes is gate evidence
+([DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
+
 After the development gate passes, an admitted ledger may become typed evidence consumed by a product `PromotionGate`.
 That runtime release transition is distinct from development-plan status and cannot promote a sprint or
 phase. Production promotion requires the Runtime/chaos layer at `tested`; a design-only or
@@ -247,9 +254,11 @@ Runtime-`UNVERIFIED` record cannot construct that transition. The promotion type
 
 The methodology and strength vocabulary remain owned by
 [chaos_failover_doctrine.md](./chaos_failover_doctrine.md). This section owns the per-run artifact boundary:
-generate the raw candidate bundle beneath `.build/runs/**`; a complete qualified gate pass may install its
-content-addressed receipt beneath `.build/evidence-store/**`. Neither location is committed, and no partial
-bundle can stand in for that pass.
+generate the raw candidate bundle beneath `.build/runs/**`; a complete qualified gate pass publishes its
+immutable accepted bundle in the tracked `validation-records/**` archive. The run root itself is never
+tracked, and no partial bundle can stand in for that pass
+([DL-0015](../decision_log.md#dl-0015--accepted-validation-records-are-tracked-historical-evidence),
+[DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
 
 ---
 
@@ -535,9 +544,8 @@ predecessor's corpus and adds pairs, and the `DSL_BARRIER` re-runs the union
 ([`gate_runner_doctrine.md` §7](./gate_runner_doctrine.md#7-the-example-corpus-and-the-hardware-rule)). A field
 an example authors that reaches no byte on the wire is refused as `AuthoredFieldUnconsumed`.
 
-**Specification** ([DL-0031](../decision_log.md#dl-0031--unqualified-validation-claims-remain-obligations)).
-Qualification is owed by [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) for the first corpus module,
-`Amoebius.Dsl.Examples.Spine`, through the shipped executable's link closure and `amoebius render-examples`.
+Observed implementation: The [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) gate qualifies the first corpus module,
+`Amoebius.Dsl.Examples.Spine`, through the shipped executable's link closure and `amoebius render-examples` [GateSpec:typed_spine].
 Its `case:fields-consumed` differential must refuse an authored field that reaches no byte and receives no
 typed refusal. A component footprint or historical receipt must not replace that complete gate.
 
@@ -615,8 +623,19 @@ Browser storage, locks, crypto APIs, service workers, and cross-tab behaviour re
 the [browser-offline doctrine](./browser_offline_runtime_doctrine.md). Deferring those live observations cannot
 excuse missing pure state semantics or invalid generated source.
 
+## 15. Failure-driven iteration
+
+A red gate is reworked unit by unit. After each candidate fix, only the failed units rerun, then only the
+units the red run never reached, with an incremental build wherever a warm tree exists. The next full cold
+gate runs only when every unit's latest individual outcome satisfies the gate's own aggregate, or when the
+verifier instructs a full run. A diagnostic outcome is never evidence. The units, the loop, readiness, and
+the gate-instructed cases are owned by
+[testing_failure_iteration.md](./testing_failure_iteration.md#15-failure-driven-iteration)
+([DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
+
 ## Related Documents
 - [Engineering Doctrine Index](./README.md)
+- [Testing Failure Iteration](./testing_failure_iteration.md) — the slice that owns failure-driven iteration: rerunning only failed and unreached units before one full cold gate
 - [Evidence Calculus Doctrine](./evidence_calculus_doctrine.md) — the evidence calculus, which binds each claim to its fixture and defers to this document for what a discharged claim is worth
 - [Chaos / Failover Doctrine](./chaos_failover_doctrine.md)
 - [Storage Lifecycle Doctrine](./storage_lifecycle_doctrine.md)

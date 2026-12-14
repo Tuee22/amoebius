@@ -38,8 +38,17 @@ module Amoebius.Capacity.Types
   , storageReservation
   ) where
 
+import Amoebius.Capacity.Fits (firstExceeded)
+import Amoebius.Capacity.Types.Internal
+  ( AvailableCapacity (..)
+  , Axis (..)
+  , Demand (..)
+  , Headroom (..)
+  , Overcommit (..)
+  , ResourceEnvelope (..)
+  )
 import Amoebius.Capacity.Vector (ResourceVector (..), addResources, zeroResources)
-import Amoebius.Vocabulary (Detected, Quantity (..), Unit (..), quantityValue)
+import Amoebius.Vocabulary (Detected, Quantity (..), Unit (..))
 import Control.DeepSeq (NFData)
 import Data.Map.Strict (Map)
 import Data.Set (Set)
@@ -47,49 +56,9 @@ import Data.Text (Text)
 import GHC.Generics (Generic)
 import Numeric.Natural (Natural)
 
-data Axis
-  = CpuAxis
-  | MemoryAxis
-  | EphemeralStorageAxis
-  | PodSlotsAxis
-  | CsiAttachmentsAxis Text
-  | InstanceCountAxis
-  | VcpuQuotaAxis
-  | ClassMaximumAxis Text
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
-newtype Demand = Demand {demandResources :: ResourceVector}
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
-newtype AvailableCapacity = AvailableCapacity {availableResources :: ResourceVector}
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
-newtype Headroom = Headroom {headroomResources :: ResourceVector}
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
-data Overcommit = Overcommit
-  { overcommitAxis :: Axis
-  , overcommitRequired :: Natural
-  , overcommitAvailable :: Natural
-  }
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
 data CpuOvercommitPolicy
   = NoCpuOvercommit
   | BoundedCpuOvercommit Natural
-  deriving stock (Eq, Generic, Ord, Show)
-  deriving anyclass (NFData)
-
-data ResourceEnvelope = ResourceEnvelope
-  { envelopeRequests :: ResourceVector
-  , envelopeLimits :: ResourceVector
-  , envelopeHeadroom :: ResourceVector
-  }
   deriving stock (Eq, Generic, Ord, Show)
   deriving anyclass (NFData)
 
@@ -225,18 +194,6 @@ data Placement = Placement
   }
   deriving stock (Eq, Generic, Show)
   deriving anyclass (NFData)
-
-firstExceeded :: ResourceVector -> ResourceVector -> Maybe Overcommit
-firstExceeded required available
-  | resourceCpu required > resourceCpu available =
-      Just (Overcommit CpuAxis (quantityValue (resourceCpu required)) (quantityValue (resourceCpu available)))
-  | resourceMemory required > resourceMemory available =
-      Just (Overcommit MemoryAxis (quantityValue (resourceMemory required)) (quantityValue (resourceMemory available)))
-  | resourceEphemeralStorage required > resourceEphemeralStorage available =
-      Just (Overcommit EphemeralStorageAxis (quantityValue (resourceEphemeralStorage required)) (quantityValue (resourceEphemeralStorage available)))
-  | resourcePodSlots required > resourcePodSlots available =
-      Just (Overcommit PodSlotsAxis (quantityValue (resourcePodSlots required)) (quantityValue (resourcePodSlots available)))
-  | otherwise = Nothing
 
 -- | One quantity repeated a whole number of times.
 scaleQuantity :: Natural -> Quantity unit -> Quantity unit

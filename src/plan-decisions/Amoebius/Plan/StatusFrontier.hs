@@ -9,8 +9,8 @@ projection typed prevents a reset-only parser, a Markdown marker, or a hole in
 the completed prefix from becoming an alternative status authority.
 
 Ordinals are positions of the phase-identity table, never arithmetic on the
-number: the successor of the DSL barrier is the bootstrap handoff across the
-reserved gap (DL-0008).
+number: the successor of the DSL barrier is the bootstrap handoff, which the
+table lists next.
 -}
 module Amoebius.Plan.StatusFrontier
   ( PlanStatus (..)

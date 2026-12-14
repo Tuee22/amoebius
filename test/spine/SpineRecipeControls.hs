@@ -3,7 +3,7 @@
 
 -- | Materialize observations of the shipped recipe API for the independent
 -- oracle. This module supplies inputs and records results, never a verdict.
-module SpineRecipeControls (recipeControls) where
+module SpineRecipeControls (recipeControls, recipeLegacyPairs) where
 
 import Amoebius.Image.Bake (bakeCatalog, imageRecipeArtifacts, renderLaneDockerfile)
 import Amoebius.Image.Recipe (ImageRecipe, imageRecipe, recipeRefusalTag, recipeStages)
@@ -19,6 +19,24 @@ import Data.Text qualified as Text
 import Data.Text.IO qualified as TextIO
 import System.Directory (createDirectoryIfMissing)
 import System.FilePath (takeDirectory, (</>))
+
+recipeLegacyPairs :: [(Text, Text, Text)]
+recipeLegacyPairs =
+  [ ("unrequired-lane", rendered (LinuxCpuAt Amd64), rendered (LinuxCpuAt Arm64))
+  , ("digest-bearing-channel", channel reference, channel (reference <> "@sha256:" <> Text.replicate 64 "a"))
+  , ("architecture-mismatch", arguments Inventory.Amd64, arguments Inventory.Arm64)
+  ]
+ where
+  reference = "ubuntu:24.04"
+  rendered lane = either recipeRefusalTag (const "rendered") $
+    imageRecipe "controls" KindEngine (linuxCpuDetected Amd64 :| []) >>= (`renderLaneDockerfile` lane)
+  channel = either (Text.pack . show) Base.renderBaseChannel . Base.mkBaseChannel
+  arguments requested = case Base.mkBaseChannel reference of
+    Left problem -> Text.pack (show problem)
+    Right base -> case Argv.buildImageArguments base Inventory.Amd64 requested Argv.Cpu "recipe.Dockerfile" "context" of
+      Left (Argv.BuildArchitectureMismatch observed wanted) ->
+        Text.unwords ("BuildArchitectureMismatch" : map (Text.pack . Argv.renderPlatform) [observed, wanted])
+      Right argv -> Text.unwords (map Text.pack argv)
 
 recipeControls :: FilePath -> IO ()
 recipeControls suite = do
@@ -40,7 +58,7 @@ boundaryControls directory = do
         [("tagged", "ubuntu:24.04"), ("cuda", "nvidia/cuda:12.8.2-devel-ubuntu24.04")
         , ("registry-port", "localhost:5000/library/ubuntu:24.04"), ("empty", ""), ("untagged", "ubuntu")
         , ("port-only", "localhost:5000/ubuntu"), ("digest", "ubuntu@" <> digest "a")
-        , ("digest-algorithm", digest "a"), ("space", "ubuntu:bad tag"), ("quote", "ubuntu:bad\"tag"), ("backslash", "ubuntu:bad\\tag")]
+        , ("digest-algorithm", digest "a"), ("tag-pin", "ubuntu:24.04@pinned"), ("space", "ubuntu:bad tag"), ("quote", "ubuntu:bad\"tag"), ("backslash", "ubuntu:bad\\tag")]
       badBase = "ubuntu@" <> digest "a"
   kind <- either (fail . show) pure (imageRecipe "controls" KindEngine (linuxCpuDetected Amd64 :| []))
   let badCatalog = (bakeCatalog kind) {Inventory.baseImage = badBase}

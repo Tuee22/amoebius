@@ -12,7 +12,7 @@ from literals. Its predecessor is [Phase 1](phase_01_toolchain_spike.md).
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/validation_frame_doctrine.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/validation_frame_doctrine.md
 **Generated sections**: none
 
 </details>
@@ -36,7 +36,11 @@ from literals. Its predecessor is [Phase 1](phase_01_toolchain_spike.md).
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 6263eabc33dc2091f7d8e2f9ed565b8cf44ecccc4afb1a06979b64211c15c0b8
+**Receipt**: 77a026f0297c5fc1dadbdd1356f77504d80fe8eb4a83b03aa392988a42149ffa
+
+**Reset note — DL-0045.** The receipt-bearing reset that
+[DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+names moves the frontier to Phase 0 and blocks this phase until Phases 0 and 1 pass again.
 
 **Predecessor checkpoint on 2026-10-28 — DL-0042.** The repaired Phase-0 replay and the
 separate complete Phase-1 preview and acceptance had finished. That numerical reproduction issued
@@ -45,7 +49,7 @@ Phase-1 receipt `f553c8e9abcc4b3f8e8d6d303c4bfe496309a13a9e8a5315fa2b51896769aa9
 [status projection](phase_01_toolchain_spike.md#phase-status).
 [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority)
 retains the qualified runner boundary and every inherited guard. Source changes made for this phase require
-fresh numerical predecessor replay before its complete preview and separate acceptance. The earlier
+fresh numerical predecessor replay before its complete acceptance. The earlier
 interrupted Phase-2 previews and component observations supply no current phase pass.
 
 The native layout component baseline on 2026-10-28 returned 1,437 unique independent judgments and
@@ -108,7 +112,7 @@ reader exhausts that same heap before returning its first judgment. The repaired
 twenty-eight retained format controls, including exact reconstruction of the 154,483,478-byte native report.
 
 The changed production-subject matrix, all seven owning legacy qualifications in the numerical gate,
-fresh numerical predecessor replay, and the complete Phase-2 preview and separate acceptance remain
+fresh numerical predecessor replay, and one complete Phase-2 acceptance remain
 required. These component observations mint no phase evidence and change no status.
 
 The subsequent complete native preview returned failure. Its mutation ratio met the threshold at
@@ -119,7 +123,7 @@ the existing 16 MiB bound. The preview cleaned its owned tree, so the oversized 
 and the internal per-mutant completion joins are not retained by its terminal summary. This failed run
 issued no receipt. That failure prompted repairs to independent local-group ordering, complete
 observation of individual case refusals, and lossless evidence capacity. The later component observations
-below do not replace a fresh complete preview and separate acceptance.
+below do not replace a fresh complete acceptance.
 
 The expanded supplied-AST component now passes 205 independent judgments over 33 cases in the same
 three span modes, preserving its earlier semantic checks and adding explicit case outcomes and ordered
@@ -155,7 +159,7 @@ complete red ledger over the same 1,865 judgments. Twenty-seven checks bind that
 executable to both complete native protocols; thirty-seven further checks retain the actual query error,
 unavailable result and closing acquisitions across both unchanged controls and five physical edits,
 without fabricated graph facts. These are component observations, not a qualified matrix kill or phase
-pass; current numerical predecessor reproduction, the complete gate and a separate fresh acceptance
+pass; current numerical predecessor reproduction and one complete fresh acceptance
 remain required.
 
 **Resumed checkpoint on 2026-11-04.** The native product, verifier and toolchain diagnostic targets
@@ -211,7 +215,7 @@ source copy, resolved the whole graph, passed all thirteen independent source-gr
 its source/image/native-return checks, and removed the copied source. The diagnostic command
 qualified that binding but exited 1 because the other uncollected legacy bindings remained unavailable.
 These are component observations only. The changed product and oracle source requires fresh
-numerical predecessor reproduction before this phase's complete preview and separate acceptance.
+numerical predecessor reproduction before this phase's complete acceptance.
 
 **Complete preview checkpoint on 2026-11-06.** The fresh ordered replay at the quiet-carrier source
 passed both predecessors, refreshing Phase 0 with receipt
@@ -268,11 +272,11 @@ These are component diagnostics on retained observations, not a new gate or arch
 actual regenerated candidate and every archive member must still pass the fixed limit.
 
 Repeat complete numerical predecessor reproduction at this repaired source with matching native
-tools and restored software inputs, then run this phase's complete preview and separate fresh
+tools and restored software inputs, then run this phase's complete fresh
 acceptance.
 Every gate category, the full forty-mutant matrix, complete viable-mutant observations and each named
 subject kill remain required. Preserve the per-record archive bounds, independent oracles, source
-closure and serial compiler execution. All seven owning legacy bindings remain open. After actual
+closure and per-build serial compiler execution. All seven owning legacy bindings remain open. After actual
 acceptance, reconcile all six Remaining Work sections and those bindings before proceeding to Phase 3.
 Continue numerically through hardware-free work; stop at the first phase requiring a specific
 hardware substrate.
@@ -327,14 +331,14 @@ extension or claimed role ([DL-0018](../documents/decision_log.md#dl-0018--plan-
 
 This phase absorbs the source queries the retired tool-generation phase owned: the tool root, the Pulumi
 program root, and the non-Haskell test inputs are refused here as paired negatives. Dhall, Proto, and UI roots
-are classified to their owners — Phase 3 for Dhall and Proto, Phase 8 for the UI language share, and Phase 72 for the UI generated-artifact share — and reported as owed, never admitted.
+are classified to their owners — Phase 3 for Dhall and Proto, Phase 8 for the UI language share, and Phase 32 for the UI generated-artifact share — and reported as owed, never admitted.
 
 **Phase scope:** One cohesive claim — the shipped binary's layout report classifies every tracked path against the closed rule, the admitted non-Haskell metadata set is exactly six files plus the exact accepted historical-evidence class, every Phase-2 source query is zero, and a compiler-backed graph resolves Haskell imports, calls, control flow, potential effects, content roles, provenance, dynamic loads, sinks, and consumers across the complete source inventory. Product behaviour and host effects remain with their later owners.
 **Substrate:** `none`
 **Lane:** `none`
 **Register:** 2
 **Depends on:** [Phase 1](phase_01_toolchain_spike.md)
-**Forward-deferred:** Dhall and Proto declarations rendered from Haskell — [Phase 3](phase_03_typed_spine.md) `typed_spine` / `LTD-SRC-002`, `LTD-SRC-003`; UI language share — [Phase 8](phase_08_ui_program_language_binding.md) `ui_program_language_binding` / `LTD-SRC-004`; UI generated-artifact share — [Phase 72](phase_72_ui_program_release.md) `ui_program_release` / `LTD-UI-001`
+**Forward-deferred:** Dhall and Proto declarations rendered from Haskell — [Phase 3](phase_03_typed_spine.md) `typed_spine` / `LTD-SRC-002`, `LTD-SRC-003`; UI language share — [Phase 8](phase_08_ui_program_language_binding.md) `ui_program_language_binding` / `LTD-SRC-004`; UI generated-artifact share — [Phase 32](phase_32_ui_program_release.md) `ui_program_release` / `LTD-UI-001`
 **Gate:** `pb validate phase 02`; see [Gate integrity](#gate-integrity).
 
 ### Gate specification
@@ -370,7 +374,7 @@ negative: static-text.invalid-utf8.findings | input=invalid UTF-8 source | tag=H
 negative: opaque.result-constructor.compiler | input=forged diagnostic carrier | tag=ConstructorNotExported | stage=compile
 negative: opaque.result-read.compiler | input=decoded diagnostic carrier | tag=NoReadInstance | stage=compile
 negative: opaque.result-generic.compiler | input=generic diagnostic carrier | tag=NoGenericInstance | stage=compile
-mutants: stages=Amoebius.Layout.Classify,Amoebius.Layout.PackageMap,Amoebius.Layout.PbGrammar,Amoebius.Layout.Report,Amoebius.Layout.SourceGraph,Amoebius.Internal.SourceText.Lexical per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Layout.Classify:path-set,Amoebius.Layout.Classify:finding-set,Amoebius.Layout.Classify:challenge-set,Amoebius.Layout.Classify:challenge-finding:,Amoebius.Layout.Classify:case:positive.,Amoebius.Layout.Classify:case:negative.,Amoebius.Layout.Classify:case:challenge.,Amoebius.Layout.Classify:case:owner.,Amoebius.Layout.Classify:case:six-metadata-files,Amoebius.Layout.Classify:source-graph.,Amoebius.Layout.PackageMap:package-imports.,Amoebius.Layout.PackageMap:case:package.,Amoebius.Layout.PackageMap:case:graph.package-,Amoebius.Layout.PackageMap:compiler-cabal-dependency,Amoebius.Layout.PackageMap:compiler-component,Amoebius.Layout.PackageMap:fork-declared-packages,Amoebius.Layout.PbGrammar:bootstrap-source.,Amoebius.Layout.PbGrammar:bootstrap-call-sites,Amoebius.Layout.PbGrammar:bootstrap-effect-sites,Amoebius.Layout.PbGrammar:case:positive.bootstrap,Amoebius.Layout.PbGrammar:case:negative.bootstrap,Amoebius.Layout.PbGrammar:finding-set,Amoebius.Layout.Report:path-set,Amoebius.Layout.Report:path:,Amoebius.Layout.Report:finding-set,Amoebius.Layout.Report:challenge-set,Amoebius.Layout.Report:challenge-finding:,Amoebius.Layout.Report:compiler-,Amoebius.Layout.Report:source-graph.,Amoebius.Layout.Report:bootstrap-source.,Amoebius.Layout.Report:bootstrap-call-sites,Amoebius.Layout.Report:bootstrap-effect-sites,Amoebius.Layout.Report:static-text.,Amoebius.Layout.Report:consumer-,Amoebius.Layout.Report:case:identity.layout,Amoebius.Layout.Report:case:graph-qualified,Amoebius.Layout.Report:case:report.,Amoebius.Layout.Report:case:challenge.,Amoebius.Layout.Report:forward-owned-generated-proto,Amoebius.Layout.Report:route-,Amoebius.Layout.Report:fork-declared-packages,Amoebius.Layout.Report:sink-catalogue-recomputed,Amoebius.Layout.Report:test-source.product-examples,Amoebius.Layout.Report:tool-source.product-examples,Amoebius.Layout.Report:pulumi-source.product-examples,Amoebius.Layout.Report:runtime-identity.product-examples,Amoebius.Layout.Report:ignore-context.product-examples,Amoebius.Layout.Report:lexical.product-examples,Amoebius.Layout.Report:opaque.product-examples,Amoebius.Layout.SourceGraph:source-graph.,Amoebius.Layout.SourceGraph:compiler-,Amoebius.Layout.SourceGraph:case:graph.,Amoebius.Layout.SourceGraph:case:graph-qualified,Amoebius.Layout.SourceGraph:fixture-graph-,Amoebius.Layout.SourceGraph:route-,Amoebius.Layout.SourceGraph:sink-,Amoebius.Layout.SourceGraph:consumer-,Amoebius.Layout.SourceGraph:forward-owned-generated-proto,Amoebius.Layout.SourceGraph:standalone-,Amoebius.Internal.SourceText.Lexical:lexical.,Amoebius.Internal.SourceText.Lexical:static-text.,Amoebius.Internal.SourceText.Lexical:compiler-,Amoebius.Internal.SourceText.Lexical:case:graph.,Amoebius.Internal.SourceText.Lexical:route-,Amoebius.Internal.SourceText.Lexical:sink-,Amoebius.Internal.SourceText.Lexical:consumer-,Amoebius.Internal.SourceText.Lexical:finding-set,Amoebius.Internal.SourceText.Lexical:standalone-,Amoebius.Internal.SourceText.Lexical:case:graph-qualified,Amoebius.Internal.SourceText.Lexical:fork-declared-packages,Amoebius.Internal.SourceText.Lexical:fixture-,Amoebius.Internal.SourceText.Lexical:package-imports.,Amoebius.Internal.SourceText.Lexical:source-graph.,Amoebius.Internal.SourceText.Lexical:challenge-finding:syntax,Amoebius.Internal.SourceText.Lexical:forward-owned-generated-proto
+mutants: stages=Amoebius.Layout.Classify,Amoebius.Layout.PackageMap,Amoebius.Layout.PbGrammar,Amoebius.Layout.Report,Amoebius.Layout.SourceGraph,Amoebius.Internal.SourceText.Lexical per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Layout.Classify:path:,Amoebius.Layout.Classify:test-source.,Amoebius.Layout.Classify:tool-source.,Amoebius.Layout.Classify:pulumi-source.,Amoebius.Layout.Classify:runtime-identity.,Amoebius.Layout.Classify:ignore-context.,Amoebius.Layout.Classify:path-set,Amoebius.Layout.Classify:finding-set,Amoebius.Layout.Classify:challenge-set,Amoebius.Layout.Classify:challenge-finding:,Amoebius.Layout.Classify:case:positive.,Amoebius.Layout.Classify:case:negative.,Amoebius.Layout.Classify:case:challenge.,Amoebius.Layout.Classify:case:owner.,Amoebius.Layout.Classify:case:six-metadata-files,Amoebius.Layout.Classify:source-graph.,Amoebius.Layout.PackageMap:route-,Amoebius.Layout.PackageMap:challenge-finding:,Amoebius.Layout.PackageMap:case:graph-qualified,Amoebius.Layout.PackageMap:case:fork.,Amoebius.Layout.PackageMap:source-graph.discovery,Amoebius.Layout.PackageMap:finding-set,Amoebius.Layout.PackageMap:compiler-,Amoebius.Layout.PackageMap:package-imports.,Amoebius.Layout.PackageMap:case:package.,Amoebius.Layout.PackageMap:case:graph.package-,Amoebius.Layout.PackageMap:compiler-cabal-dependency,Amoebius.Layout.PackageMap:compiler-component,Amoebius.Layout.PackageMap:fork-declared-packages,Amoebius.Layout.PbGrammar:challenge-finding:,Amoebius.Layout.PbGrammar:bootstrap-source.,Amoebius.Layout.PbGrammar:bootstrap-call-sites,Amoebius.Layout.PbGrammar:bootstrap-effect-sites,Amoebius.Layout.PbGrammar:case:positive.bootstrap,Amoebius.Layout.PbGrammar:case:negative.bootstrap,Amoebius.Layout.PbGrammar:finding-set,Amoebius.Layout.Report:path-set,Amoebius.Layout.Report:path:,Amoebius.Layout.Report:finding-set,Amoebius.Layout.Report:challenge-set,Amoebius.Layout.Report:challenge-finding:,Amoebius.Layout.Report:compiler-,Amoebius.Layout.Report:source-graph.,Amoebius.Layout.Report:bootstrap-source.,Amoebius.Layout.Report:bootstrap-call-sites,Amoebius.Layout.Report:bootstrap-effect-sites,Amoebius.Layout.Report:static-text.,Amoebius.Layout.Report:consumer-,Amoebius.Layout.Report:case:identity.layout,Amoebius.Layout.Report:case:graph-qualified,Amoebius.Layout.Report:case:report.,Amoebius.Layout.Report:case:challenge.,Amoebius.Layout.Report:forward-owned-generated-proto,Amoebius.Layout.Report:route-,Amoebius.Layout.Report:fork-declared-packages,Amoebius.Layout.Report:sink-catalogue-recomputed,Amoebius.Layout.Report:test-source.product-examples,Amoebius.Layout.Report:tool-source.product-examples,Amoebius.Layout.Report:pulumi-source.product-examples,Amoebius.Layout.Report:runtime-identity.product-examples,Amoebius.Layout.Report:ignore-context.product-examples,Amoebius.Layout.Report:lexical.product-examples,Amoebius.Layout.Report:opaque.product-examples,Amoebius.Layout.SourceGraph:finding-set,Amoebius.Layout.SourceGraph:fixture-routes,Amoebius.Layout.SourceGraph:static-text.,Amoebius.Layout.SourceGraph:challenge-finding:syntax,Amoebius.Layout.SourceGraph:source-graph.,Amoebius.Layout.SourceGraph:compiler-,Amoebius.Layout.SourceGraph:case:graph.,Amoebius.Layout.SourceGraph:case:graph-qualified,Amoebius.Layout.SourceGraph:fixture-graph-,Amoebius.Layout.SourceGraph:route-,Amoebius.Layout.SourceGraph:sink-,Amoebius.Layout.SourceGraph:consumer-,Amoebius.Layout.SourceGraph:forward-owned-generated-proto,Amoebius.Layout.SourceGraph:standalone-,Amoebius.Internal.SourceText.Lexical:lexical.,Amoebius.Internal.SourceText.Lexical:static-text.,Amoebius.Internal.SourceText.Lexical:compiler-,Amoebius.Internal.SourceText.Lexical:case:graph.,Amoebius.Internal.SourceText.Lexical:route-,Amoebius.Internal.SourceText.Lexical:sink-,Amoebius.Internal.SourceText.Lexical:consumer-,Amoebius.Internal.SourceText.Lexical:finding-set,Amoebius.Internal.SourceText.Lexical:standalone-,Amoebius.Internal.SourceText.Lexical:case:graph-qualified,Amoebius.Internal.SourceText.Lexical:fork-declared-packages,Amoebius.Internal.SourceText.Lexical:fixture-,Amoebius.Internal.SourceText.Lexical:package-imports.,Amoebius.Internal.SourceText.Lexical:source-graph.,Amoebius.Internal.SourceText.Lexical:challenge-finding:syntax,Amoebius.Internal.SourceText.Lexical:forward-owned-generated-proto
 binary-fact: command=layout-report --root {tree} --paths-file {input} --output {run}/layout-report.tsv | input=paths.txt | perturbation=plant-foreign-paths(src/Challenge{nonce}.py=NonHaskellSource,dhall/Challenge{nonce}.dhall=ForeignSourceOwed,pulumi/Pulumi{nonce}.yaml=TrackedPulumiProgram) | outputs={run}/layout-report.tsv
 substrate: none
 ```
@@ -414,13 +418,39 @@ scope-fact truncation retained the full inventory with 137 red rows in those fam
 images differ from the clean image, and their source rechecks matched. A fresh complete
 ordered replay remains required; none of these component checks is a phase-gate pass.
 
+**Replay checkpoint on 2026-11-24.** The ordered replay refreshed both predecessor receipts.
+Phase 2 returned green in all eighteen candidate categories, with 65 green owning qualification
+judgments and 30 attributed kills among 38 viable mutants. Every named subject had a kill.
+Two additional changed subjects were refused by the compiler. The verifier rejected publication
+with `ARCHIVE-RECORD-OVERSIZED` because `candidate.tsv` occupied 50,826,092 bytes against its
+16 MiB limit. The native call and image-event projections account for about 45.5 MB of the candidate.
+The earlier receipt remains revoked. The next ordered replay must demonstrate that the complete,
+recoverable evidence fits the existing archive bounds and publish a new receipt before successor use.
+
+The verifier now shares one dictionary across each ordered native call and image-event inventory.
+The `native-scope-dictionary.v1` payload is a gzip-compressed, base64-encoded Haskell `Binary` pair
+of UTF-8 text fragments and eight byte planes for the fragment indices, least significant plane first.
+A diagnostic using the captured candidate reconstructed both observations and matched their original
+SHA-256 digests. Replacing the two fields in that candidate projects 15,167,423 bytes before the
+final cleanup observation, within the existing 16 MiB limit. The complete replay must still reproduce
+the gate and verify the actual archive.
+
+**Interrupted replay on 2026-11-25.** The new verifier published green replay receipts for both
+predecessors and re-derived them before admitting Phase 2. All 65 owning qualification judgments
+were green. Of the 25 completed mutation cases, 17 were killed, six survived, and two failed to compile.
+Case 26 stopped the run with `NativeJournalUnclosed`. Its last compiler call lacks a return record,
+the aggregate return file is empty, and the window has no close record. A serial diagnostic retry of
+the same mutant build in a fresh journal window succeeded, with 62 paired compiler calls and a
+recorded aggregate return of `ExitSuccess`. The interrupted run issued no receipt. A fresh ordered
+replay is required to complete the matrix and verify archive publication.
+
 **Historical component checkpoint:** All seven owning bindings recorded component qualification. The whole-snapshot
 `bootstrap-source` factory passes nine focused oracle checks and all forty-three independent
 qualification-join checks. The captured-bootstrap regression passes all twenty-eight independent join
 checks, including refusal to borrow its proof for the whole-snapshot owner. The complete layout
 regression passes 1,424 independent checks and the runner regression passes 745; documentation checking
-reports zero findings. These component results do not advance status. A complete phase preview and
-separate acceptance remain required. The source-bound `source-graph` factory passes thirteen focused oracle checks and all
+reports zero findings. These component results do not advance status. A complete phase acceptance
+remains required. The source-bound `source-graph` factory passes thirteen focused oracle checks and all
 fifty-two independent qualification-join checks. The source-bound `ignore-context`
 factory passes seven focused oracle checks and forty-two independent qualification-join checks. The source-bound `runtime-identity`
 factory passes nine focused oracle checks and forty-seven independent qualification-join checks. The `pulumi-source`
@@ -449,12 +479,12 @@ complete Phase-0 acceptance is recorded by [receipt `6d072c6371298209b4b1baaf77b
 2026-10-23 19:25:31.985079 UTC and completed at 2026-10-23 19:25:32 UTC.
 Its [bounded owning observations](phase_00_documentation_suite.md#phase-status) qualify the reopened binding;
 [DL-0040](../documents/decision_log.md#dl-0040--qualified-recursive-custody-retires-its-reopened-binding) retires exactly that binding. Complete numerical Phase-0 replay at the amended source and governance
-must precede a fresh complete Phase-1 preview and separate acceptance, and only then another complete
-Phase-2 preview and separate acceptance. Existing layout
+must precede a fresh complete Phase-1 acceptance, and only then another complete
+Phase-2 acceptance. Existing layout
 components and historical receipts cannot replace that authority. All seven Phase-2 owning bindings remain
 Active until this phase's own qualified pass. The
 whole-snapshot `bootstrap-source` qualification remains distinct from the finite predecessor's
-captured-bootstrap scope and Phase 50's runtime handoff.
+captured-bootstrap scope and Phase 10's runtime handoff.
 
 The first fresh layout baseline after Phase-1 acceptance produced 1,312 green independent oracle rows
 and two red rows: `compiler-residual-ownership-control` and `case:graph-qualified`. It left two imports
@@ -481,11 +511,20 @@ store (for example with `cabal install --lib`) because no tracked file can carry
 named finding `ForkDependencyUnregistered`, never a silent degradation; other versions of the same packages in the
 store are ignored. The graph claim is bounded by the limits in the `Residue` row below.
 
+Before this cycle's first gate, a `diagnose phase 02 --units clean` component run on 2026-11-28 recorded
+`case:graph-qualified`, `route-instance-coverage` and `source-graph.discovery` red. Two validator source forms
+introduced with the bounded matrix caused all three: a triple-constructor call site that the graph reports as
+opaque, which leaves the stage at `partial-calls`, and an instance declared after a semicolon, which the
+oracle's line-anchored instance count does not see. Both were rewritten without changing the kernel line
+count, and the rerun recorded the clean unit green with the binary fact observed. The same component run
+measured the layout oracle at a 7.64 GiB peak, so the bounded matrix's per-unit memory budget rose from 4 to
+8 GiB; this host's derived width is 6. These component observations are not a phase-gate pass.
+
 | Key | Contract |
 |---|---|
 | `Claim` | `amoebius layout-report` classifies every tracked path exactly once against the closed rule: behavioural source is `.hs` outside `pb/**`, the admitted non-Haskell metadata set is exactly six files, the exact `validation-records/**` accepted bundles and void markers are non-source historical evidence, the bounded bootstrap admits through the deny-by-default grammar, and the source query for every Phase-2 identifier is zero. The Phase-2 gate also resolves the compiler-backed whole-source graph required by the frozen gate-integrity rule. Product behaviour and hardware remain later claims ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope), [DL-0019](../documents/decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record)). |
 | `Subject` | The layout stage modules, including `Amoebius.Layout.PackageMap` and the compiler-backed `Amoebius.Layout.SourceGraph`, plus the `layout-report` subcommand in `app/amoebius/Main.hs`. Every subject must be inside the closure of `executable amoebius`. |
-| `Command` | Future public spelling is `pb validate phase 02`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 02`; then `amoebius-validate accept --phase 02` records the receipt and applies one phase's status patch. The runner spawns the shipped `amoebius` binary as a child for `layout-report` over the tracked tree and over each planted copy. |
+| `Command` | Future public spelling is `pb validate phase 02`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 02`, which records the receipt and applies one phase's status patch; `preview` is optional and mints nothing, and a red run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) before the next full run. The runner spawns the shipped `amoebius` binary as a child for `layout-report` over the tracked tree and over each planted copy. |
 | `Oracle` | `test/oracle/layout/Main.hs` restates the classification rule, the six metadata-file classes, the exact accepted-bundle and void-marker archive classes, the grammar's refused node families, and the expected finding per planted negative from literals; its own text scanner `test/oracle/layout/SourceScan.hs` recounts derivation clauses, standalone derivings, instance declarations, sink uses, and each use's consumer literals from raw source; it holds its own sink catalogue and expected fixture rows as literals and depends on no `amoebius` library. |
 | `Positive controls` | The tracked tree classifies with zero findings; the bootstrap admits through the grammar; the metadata set matches the oracle's six classes, exact accepted bundles and void markers classify as non-source evidence, the ordinal-identity query is zero, and the whole-source graph is `resolved` with both import partitions closed. |
 | `Paired negatives` | A seventh metadata file, an unexpected archive file, a tracked `.py` outside `pb/`, a tracked `.dhall`, a tracked Pulumi YAML, a tracked mutant body, a retired generated root re-admitted in an ignore file, an ordinal-bearing runtime identity, and one forbidden node per grammar family — each refused at its exact locus with the positive twin accepted. For the graph stage, one fixture per way it can stay open (an unresolved import, an unresolved standalone import, an unresolved derivation route, an opaque call site, an unscanned expression, an unscanned declaration) beside a clean twin that is `resolved`, and fork-registration fixtures for a missing, duplicated, wrong-version, and unrelated-version unit. The report's own refusals are fixtures too: an unreadable paths file and a failing Git inventory each exit 2, a bad option exits 2, a finding exits 1, and `--no-graph` states `graph-stage not-computed`; a declared module whose source is absent and is not the forward-owned generated Proto pair is a finding and is never recorded as owed. |
@@ -496,11 +535,11 @@ store are ignored. The graph claim is bounded by the limits in the `Residue` row
 | `Authority/bypass` | `SUBJECT-NOT-SHIPPED` refuses a subject outside the executable's closure; the oracle stanza's hygiene refuses a product dependency; `pb` is inadmissible as transport; no Markdown row, count, or tracker status reaches the classifier, checked by a compile-negative twin. |
 | `Freshness` | A unique run root; a fresh copy of the tracked tree per planted negative; the verifier digest equals the seed's; opening and closing source identities are equal. |
 | `Qualification` | The runner-generated mutant matrix over the six product subjects — eight per module, at most forty, kill ratio at least 0.6 — precedes the clean candidate in the same run. |
-| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-02/**` and is absent afterward; the kernel ratchet is recorded. |
-| `Legacy closure` | `LTD-SRC-000`, `LTD-SRC-001`, `LTD-SRC-005`, `LTD-SRC-006`, `LTD-SRC-008`, `LTD-META-001`, and `LTD-NAME-001` close here through the compiled inventory. `LTD-SRC-002` and `LTD-SRC-003` are reported as owed by Phase 3, the UI language share under `LTD-SRC-004` by Phase 8, and the UI generated-artifact share under `LTD-UI-001` by Phase 72; none is closed here. |
+| `Cleanroom` | Everything generated lives beneath `.build/runs/phase-02/**` and is absent afterward; the kernel ratchet is recorded. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-02/**`, which no gate reads and no candidate admits. |
+| `Legacy closure` | `LTD-SRC-000`, `LTD-SRC-001`, `LTD-SRC-005`, `LTD-SRC-006`, `LTD-SRC-008`, `LTD-META-001`, and `LTD-NAME-001` close here through the compiled inventory. `LTD-SRC-002` and `LTD-SRC-003` are reported as owed by Phase 3, the UI language share under `LTD-SRC-004` by Phase 8, and the UI generated-artifact share under `LTD-UI-001` by Phase 32; none is closed here. |
 | `Predecessor` | The Phase-1 receipt in certification generation 2, chained by the digest of Phase 1's product closure plus the verifier and governance digests. |
-| `Residue` | The runtime handoff of the bootstrap remains Phase 50's claim; Phases 3 through 9 and every phase from 50 onward remain explicit limitations. The graph is a potential-route model over the resolved imports and compiler interfaces, and every attribution in it is at the level of names: a call, derivation, or import is attributed to a candidate that could supply it, never proven to be the one that runs. Runtime dispatch, higher-order flow, the internals of external packages (interfaces are digest-recorded, bodies and instance lists are not read), and the values of non-literal path expressions remain explicit `UNVERIFIED` limitations. A forward-owned, deferred-seed, or available-unit import records an absence or an ownership, not a resolution; a non-buildable component (`lib:infernix`, `lib:jitml`) and the maintained fork are accounted, not compiled. An `external-instance` derivation route records that the delegate's instance is presumed to come from the class's external provider, not that it was found; derived-instance delegation is recorded as routes without being folded into potential-effect reachability. The sink catalogue is a closed list of effect primitives (process, file, environment, network, dynamic-load, and unsafe entities) authored separately in the product and the oracle rather than derived from the libraries' interfaces, so an effect outside it, including ambient clock, randomness, and standard-stream use, is not a sink; a consumer is only a literal path fragment at a catalogued argument position read through path-preserving forms, and a fragment behind a non-literal operand is `dynamic-root`. The graph stage is judged on the report the suite produces from the same library the shipped binary links; the gate's shipped-binary runs plant foreign paths and judge their classification, and their own graph rows are computed but not judged. Native version-compatible tools and the declared dependency units are explicit inputs; the retired bootstrap archive set is not required. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | The runtime handoff of the bootstrap remains Phase 10's claim; Phases 3 through 9 and every phase from 10 onward remain explicit limitations. The graph is a potential-route model over the resolved imports and compiler interfaces, and every attribution in it is at the level of names: a call, derivation, or import is attributed to a candidate that could supply it, never proven to be the one that runs. Runtime dispatch, higher-order flow, the internals of external packages (interfaces are digest-recorded, bodies and instance lists are not read), and the values of non-literal path expressions remain explicit `UNVERIFIED` limitations. A forward-owned, deferred-seed, or available-unit import records an absence or an ownership, not a resolution; a non-buildable component (`lib:infernix`, `lib:jitml`) and the maintained fork are accounted, not compiled. An `external-instance` derivation route records that the delegate's instance is presumed to come from the class's external provider, not that it was found; derived-instance delegation is recorded as routes without being folded into potential-effect reachability. The sink catalogue is a closed list of effect primitives (process, file, environment, network, dynamic-load, and unsafe entities) authored separately in the product and the oracle rather than derived from the libraries' interfaces, so an effect outside it, including ambient clock, randomness, and standard-stream use, is not a sink; a consumer is only a literal path fragment at a catalogued argument position read through path-preserving forms, and a fragment behind a non-literal operand is `dynamic-root`. The graph stage is judged on the report the suite produces from the same library the shipped binary links; the gate's shipped-binary runs plant foreign paths and judge their classification, and their own graph rows are computed but not judged. Native version-compatible tools and the declared dependency units are explicit inputs; the retired bootstrap archive set is not required. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -543,7 +582,7 @@ Classify the tree; plant each negative in a run-local copy; compare the findings
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified `test-source` factory and its guards in the complete phase gate while implementation
@@ -600,7 +639,7 @@ Classify the package description; plant each negative; compare with the oracle.
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified `tool-source` factory for the tracked Python gate and renamed tool root in the complete
@@ -662,7 +701,7 @@ the report's own rows and, where it can, from raw source text through its own sc
 **Status**: Done
 **Implementation**: `src/Amoebius/Layout/Classify.hs`, the separate Phase-2 suite, and `src/plan-decisions/Amoebius/Plan/Legacy.hs`
 **Blocked by**: Sprint 2.2
-**Independent Validation**: A tracked Pulumi YAML is refused at the layout locus, closing `LTD-SRC-005`. A tracked Dhall file, a tracked Proto schema, and a tracked UI root are each classified to their typed owner — Phase 3 for `LTD-SRC-002` and `LTD-SRC-003`, Phase 8 for `LTD-SRC-004` — and reported as owed, never admitted. Phase 72 owns the generated-artifact share under `LTD-UI-001`.
+**Independent Validation**: A tracked Pulumi YAML is refused at the layout locus, closing `LTD-SRC-005`. A tracked Dhall file, a tracked Proto schema, and a tracked UI root are each classified to their typed owner — Phase 3 for `LTD-SRC-002` and `LTD-SRC-003`, Phase 8 for `LTD-SRC-004` — and reported as owed, never admitted. Phase 32 owns the generated-artifact share under `LTD-UI-001`.
 **Oracle**: `test/oracle/layout/Main.hs` states the owner-by-class table from literals.
 **Legacy IDs**: `LTD-SRC-005`; `LTD-SRC-002`, `LTD-SRC-003`, `LTD-SRC-004`, and `LTD-UI-001` reported as owed
 **Docs to update**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`
@@ -687,7 +726,7 @@ Classify each foreign class; compare the owner with the oracle's table; refuse t
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified `pulumi-source` factory for tracked YAML and renamed YAML, TypeScript and Python
@@ -742,7 +781,7 @@ Run the ordinal query; plant an ordinal-bearing name; require the refusal at tha
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified `runtime-identity` factory for stale, copied and phase-named runtime identities in the
@@ -800,7 +839,7 @@ Classify both ignore files; plant each negative; compare with the oracle.
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified `ignore-context` factory for retired generated roots and undeclared state roots
@@ -833,7 +872,7 @@ tree remains. These component results supply no phase evidence. The original pol
 ### Objective
 
 Make the classifier a product subcommand whose output the oracle judges, and close static source admission for
-the bootstrap so that Phase 50 can observe its runtime handoff.
+the bootstrap so that Phase 10 can observe its runtime handoff.
 
 ### Deliverables
 
@@ -844,15 +883,16 @@ the bootstrap so that Phase 50 can observe its runtime handoff.
 
 ### Validation
 
-Run `preview phase 02` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 02`, which must find every row green and record exactly one phase's patch; a red
+run is reworked per [the failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
 The owner-0 runner boundary was qualified under [DL-0042](../documents/decision_log.md#dl-0042--qualified-image-and-completion-custody-retires-runner-authority).
 Retain this sprint's semantic deliverables and all prior guards. Resume from the dated handoff in
 [Phase Status](#phase-status): complete fresh numerical predecessor reproduction, then this phase's full
-preview and separate acceptance. The interrupted run and historical component observations below
+acceptance. The interrupted run and historical component observations below
 supply no current phase pass; no sprint status or legacy binding closes before actual acceptance.
 
 Retain the qualified whole-snapshot `source-graph` and `bootstrap-source` bindings in the complete numerical
@@ -885,8 +925,8 @@ complete layout and runner regressions passed all 1,424 and 745 independent chec
 documentation checking reported zero findings. Those observations remain historical. The
 recorded earliest-owner reset and completed custody components supply no owning gate pass. The distinct
 new Phase-0 acceptance and separate retirement are recorded under Gate integrity; complete Phase-0 replay
-and fresh Phase-1 preview and separate acceptance remain required before this phase's complete preview
-and separate acceptance. Its typed scope is separate from the Phase-0 captured
+and a fresh Phase-1 acceptance remain required before this phase's complete acceptance. Its typed scope is
+separate from the Phase-0 captured
 bootstrap; that earlier proof cannot qualify or retire the whole-snapshot binding. The protected source
 inventory, actual copied bytes, independently authored graph expectations, exact source joins, changed
 production subjects and cleanup remain required. Python is inspected statically and is not executed.
@@ -946,7 +986,9 @@ Gate integrity above. The [receipt-bearing Phase-0 reset](#gate-integrity) and f
 are recorded there under [DL-0039's recursive custody repair](../documents/decision_log.md#dl-0039--recursive-custody-preserves-accepted-completed-prefixes).
 The distinct new Phase-0 owning acceptance is recorded above. The separate qualified retirement under
 [DL-0040](../documents/decision_log.md#dl-0040--qualified-recursive-custody-retires-its-reopened-binding) requires complete numerical Phase-0 replay, followed by a fresh complete Phase-1 preview and separate
-acceptance before another complete Phase-2 preview. A diagnostic build, eligibility projection or digest alone cannot replace these ordered gates. The complete `preview` and then separate `accept` remain required; only `accept` changes Phase-2
+acceptance before another complete Phase-2 preview. A diagnostic build, eligibility projection or digest alone cannot replace these ordered gates. Under
+[DL-0046](../documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate), `preview` is no
+longer a required step and one complete `accept` remains required; only `accept` changes Phase-2
 and sprint statuses ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope)).
 
 ## Documentation Requirements
@@ -965,7 +1007,7 @@ and sprint statuses ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims
 - [Development-plan tracker](README.md)
 - [Phase 1 toolchain spike](phase_01_toolchain_spike.md) — the predecessor
 - [Phase 3](phase_03_typed_spine.md) — the owner of the Dhall and Proto declarations this phase reports as owed
-- [Phase 50 bounded handoff](phase_50_host_assert_cli.md) — the runtime claim over the bootstrap this phase admits statically
+- [Phase 10 bounded handoff](phase_10_host_assert_cli.md) — the runtime claim over the bootstrap this phase admits statically
 - [Reader-facing legacy register](legacy_tracking_for_deletion.md)
 - [Repository layout doctrine](../documents/engineering/repository_layout_doctrine.md)
 - [Generated artifacts doctrine](../documents/engineering/generated_artifacts_doctrine.md)

@@ -14,7 +14,7 @@ document each invariant cites. It presumes nothing.
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -128,8 +128,8 @@ authorization decision, tenant claim, or deployment knob — see
 [`app_vs_deployment_doctrine.md` §6 — The proof case: a low-code workflow UI as application-logic-only](../documents/engineering/app_vs_deployment_doctrine.md#6-the-proof-case-a-low-code-workflow-ui-as-application-logic-only).
 
 Their shared execution path is fixed: a UI server admits a typed start under one scope-qualified `CommandId`;
-the infernix/jitML adapter preserves it as the Phase-69 work-id through native-CBOR Pulsar commands, redelivery,
-progress, and terminal events; the effect owner commits the artifact and Phase 70 folds the terminal event into
+the infernix/jitML adapter preserves it as the Phase-29 work-id through native-CBOR Pulsar commands, redelivery,
+progress, and terminal events; the effect owner commits the artifact and Phase 30 folds the terminal event into
 a durable owner/command-qualified receipt. Redis only wakes or routes to the replica owning the authenticated
 WebSocket, and any replica repairs loss from the Pulsar-backed projection/receipt. For the initial offline
 surface, only infernix workflow start and jitML training start may opt into a complete bounded queue contract;
@@ -183,7 +183,7 @@ each enforced by code the runner executes rather than by prose alone.
 | **Baked service binaries + only `registry:2`** — every third-party *service* binary except the Registry provider, explicitly including `redis-server`/Sentinel mode and `redis-cli`, is baked into the base container for each architecture on hardware that natively runs it. The sole registry is the separately pinned and preloaded Distribution `registry:2` image; its binary is not baked into `amoebius-base`. The ML **engine payloads** are the other exception — jit-resolved into a `CacheBudget`-bounded cache, never baked or URL-fetched. | [`image_build_doctrine.md` §2](../documents/engineering/image_build_doctrine.md#2-the-single-distribution-rule-bake-the-binaries-build-the-amoebius-image-pull-only-in-cluster); [`content_addressing_determinism.md` §4.5](../documents/engineering/content_addressing_determinism.md#45-the-ml-asset-lifecycle-one-bounded-content-addressed-cache-resolved-on-first-miss) |
 | **All amoebius-owned state is repository-contained** — `.build/**` is reproducible/transient/evidentiary, `.data/**` is production runtime/durable state, and `.test_data/**` is marker-owned test state. Test secrets are supplied or generated at run time under the owned test root; no cleartext secret source file is tracked. No system temp/data root, user home, or host-global engine is an amoebius storage backend. | [`repository_layout_doctrine.md` §2.3](../documents/engineering/repository_layout_doctrine.md#23-the-closed-local-state-roots); [`testing_doctrine.md` §3](../documents/engineering/testing_doctrine.md#3-the-test-topology-contract-spin-up--run--always-tear-down); [`vault_pki_doctrine.md` §3.3](../documents/engineering/vault_pki_doctrine.md#33-the-test-secrets-seam-the-operators-prompt-automated) |
 | **Version-controlled behavioral source is Haskell only** — Python under `pb/**` is the sole bootstrap exception. Dhall, PureScript, JavaScript, Python outside `pb/**`, shell, Proto, Pulumi, Dockerfiles, manifests, fixtures, checking tools, oracle serializations, mutants, emitted `.tla`/`.cfg`, dependency resolution, enumerations, and candidate run evidence are generated lazily from Haskell under `.build/**`. Independently authored test expectations are Haskell values; serialized forms are generated. A completed gate's bounded accepted record is tracked as immutable historical evidence under `validation-records/**`, never as source or an oracle. | [`generated_artifacts_doctrine.md`](../documents/engineering/generated_artifacts_doctrine.md); [`repository_layout_doctrine.md`](../documents/engineering/repository_layout_doctrine.md); [DL-0015](../documents/decision_log.md#dl-0015--accepted-validation-records-are-tracked-historical-evidence) |
-| **The one formal obligation is the cross-cluster gateway migration** (both `Planned` and `Failover` branches), modelled as data, **safety + liveness-under-fairness** proven (TLC) and simulated (io-sim) once; its runtime fidelity is bridged by deterministic simulation + trace validation before live; intra-cluster consensus is delegated, not re-proven. The model is owned by Phase 75; the formal checkers are parked in the later-phases proof-assistant track. | [`gateway_migration_model_doctrine.md`](../documents/engineering/gateway_migration_model_doctrine.md); [`formal_model_doctrine.md`](../documents/engineering/formal_model_doctrine.md); [`deterministic_simulation_doctrine.md`](../documents/engineering/deterministic_simulation_doctrine.md) |
+| **The one formal obligation is the cross-cluster gateway migration** (both `Planned` and `Failover` branches), modelled as data, **safety + liveness-under-fairness** proven (TLC) and simulated (io-sim) once; its runtime fidelity is bridged by deterministic simulation + trace validation before live; intra-cluster consensus is delegated, not re-proven. The model is owned by Phase 35; the formal checkers are parked in the later-phases proof-assistant track. | [`gateway_migration_model_doctrine.md`](../documents/engineering/gateway_migration_model_doctrine.md); [`formal_model_doctrine.md`](../documents/engineering/formal_model_doctrine.md); [`deterministic_simulation_doctrine.md`](../documents/engineering/deterministic_simulation_doctrine.md) |
 | **A test generates the enumeration, authors the expectation** — the spec generates the *enumeration* of surfaces requiring coverage; the operator authors the *expectations* asserted against them; an uncovered surface emits an UNVERIFIED `coverage` ledger row, never a silent pass. | [`testing_doctrine.md` §9 — Derivation: generated enumeration, authored expectation](../documents/engineering/testing_doctrine.md#9-derivation-generated-enumeration-authored-expectation); [`chaos_failover_doctrine.md` §11.2](../documents/engineering/chaos_failover_doctrine.md#112-the-typed-expectation-surface-expectation) |
 | **An effectful gate cannot pass on a replay or self-report.** A post-start challenge must appear in an authenticated observation outside the subject; security gates pair authority-minted own-scope success with foreign-scope denial, zero forbidden effect, and direct-bypass probes. | [`testing_spoof_resistance.md` §12](../documents/engineering/testing_spoof_resistance.md#12-spoof-resistant-evidence) |
 | **Backups are write-only for amoebius; deletion/retention is out of band** — a backup names a bounded medium in a distinct failure domain, is written under a put-only credential (no delete/expire/lifecycle action is representable), is append-only/WORM where declared, and its restore **seeds a fresh coordinate, never overwrites** live bytes; a `ColdSeedFromBackup` down-primary secondary takes the gateway only after proven freshness — consistency over availability. | [`backup_recovery_doctrine.md`](../documents/engineering/backup_recovery_doctrine.md); [`storage_lifecycle_doctrine.md` §7](../documents/engineering/storage_lifecycle_doctrine.md#7-deleting-durable-data-is-forbidden-under-normal-operation); [`consistency_pacelc_doctrine.md` §3.7](../documents/engineering/consistency_pacelc_doctrine.md#37-the-cold-dr-seed-recovery-source) |
@@ -195,10 +195,10 @@ each enforced by code the runner executes rather than by prose alone.
 | **Reproducibility.** A receipt is a content-addressed record of one runner execution, never a signature; every verifier command is agent-run without `sudo` or an issuer key. The tracked archive preserves accepted bundles and red-replay void markers. A voided current bundle cannot qualify as a predecessor even while the phase still displays Done; a later green replay or explicit reset resolves that state. | [`AGENTS.md` — Reproducibility](../AGENTS.md#reproducibility); [DL-0020](../documents/decision_log.md#dl-0020--revocation-observations-share-the-non-source-archive-boundary) |
 | **One transition per accept.** An agent never edits a status line by hand; `amoebius-validate accept --phase NN` runs the complete gate, prints the Claim, specification digest, kill table, spine outcome, and corpus delta, records the receipt with its digest beside Done status, publishes its immutable bundle, and applies exactly one phase's patch. | [`gate_runner_doctrine.md` §6 — commands, generations, and receipts](../documents/engineering/gate_runner_doctrine.md#6-commands-generations-and-receipts); [DL-0016](../documents/decision_log.md#dl-0016--acceptance-and-replay-publish-the-archive-with-the-status-projection) |
 | **Verifier binding.** Every gate compares the tree's verifier digest with the accepted seed's and refuses `KERNEL-VERIFIER-DIVERGED`; a generation identifier is the verifier's content address, and a reseed archives the prior store under a decision identifier and never deletes it. | [`gate_runner_doctrine.md` §5 — preflight refusals and predecessor chaining](../documents/engineering/gate_runner_doctrine.md#5-preflight-refusals-and-predecessor-chaining); [§6](../documents/engineering/gate_runner_doctrine.md#6-commands-generations-and-receipts) |
-| **Kernel budget.** The validator — the gate-specification library, the runner, and the retained custody core — is at most 14,000 lines and never above the last accepted count, with no conditional compilation, no `*Run*` module, no phase-number literal, and one phase table; no other stanza exposes a validator module. | [`AGENTS.md` — Kernel budget](../AGENTS.md#kernel-budget); [`gate_runner_doctrine.md` §3 — the runner](../documents/engineering/gate_runner_doctrine.md#3-the-runner) |
+| **Kernel budget.** The validator — the gate-specification library, the runner, and the retained custody core — is at most 14,000 lines and never above the last accepted count, except within the single decision-admitted raise that ends at the next receipt, with no conditional compilation, no `*Run*` module, no phase-number literal, and one phase table; no other stanza exposes a validator module. | [`AGENTS.md` — Kernel budget](../AGENTS.md#kernel-budget); [`gate_runner_doctrine.md` §3 — the runner](../documents/engineering/gate_runner_doctrine.md#3-the-runner); [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix) |
 | **Subjects are shipped code.** Every gate subject and every mutated module belongs to exactly one library stanza inside the transitive closure of `executable amoebius`, which links no validator module; a validator-only corpus never counts as product coverage, and `SUBJECT-NOT-SHIPPED` refuses a subject outside the closure. | [`gate_runner_doctrine.md` §2 — the gate-specification vocabulary](../documents/engineering/gate_runner_doctrine.md#2-the-gate-specification-vocabulary); [DL-0007](../documents/decision_log.md#dl-0007--certification-generation-2-replaces-the-validation-kernel) |
 | **Runner-held verdicts.** A suite writes bytes; a separate oracle executable with no product or validator dependency prints its ledger from literals in its own source; the runner digests suite output, ledger, and kill table into the receipt. A `PASS` token, a count, or a matching substring is not a verdict. | [`gate_runner_doctrine.md` §4 — runner-held verdicts and the oracle protocol](../documents/engineering/gate_runner_doctrine.md#4-runner-held-verdicts-and-the-oracle-protocol) |
-| **Generated mutants only.** No authored mutant seam exists under `src/`, `app/`, or `test/`; the runner generates mutants from a fixed operator catalogue with deterministic sampling, applies them to copies beneath `.build/runs/**`, and rebuilds serially; a stillborn mutant is excluded, not counted. | [`gate_runner_doctrine.md` §3 — the runner](../documents/engineering/gate_runner_doctrine.md#3-the-runner); [`development_plan_gate_integrity.md` §M.3](development_plan_gate_integrity.md#m3-mutants-must-prove-that-they-changed-the-subject) |
+| **Generated mutants only.** No authored mutant seam exists under `src/`, `app/`, or `test/`; the runner generates mutants from a fixed operator catalogue with deterministic sampling, applies each to its own copy beneath `.build/runs/**`, and rebuilds cold in a bounded matrix, each build serial; a stillborn mutant is excluded, not counted. | [`gate_runner_doctrine.md` §3 — the runner](../documents/engineering/gate_runner_doctrine.md#3-the-runner); [`development_plan_gate_integrity.md` §M.3](development_plan_gate_integrity.md#m3-mutants-must-prove-that-they-changed-the-subject); [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix) |
 | **The spine runs through the shipped binary.** Every non-seed `GateSpec` carries a `BinaryFact` — a public `amoebius` command, a runner-perturbed input, and runner-digested outputs; the `DSL_BARRIER` specification carries a `SpineFact` whose rendered `.dhall` the runner rewrites after the run starts. | [`gate_runner_doctrine.md` §2 — the gate-specification vocabulary](../documents/engineering/gate_runner_doctrine.md#2-the-gate-specification-vocabulary); [§3](../documents/engineering/gate_runner_doctrine.md#3-the-runner) |
 | **Corpus and coverage.** Examples are Haskell values in `Amoebius.Dsl.Examples` linked by the executable, organised as distinguishing pairs with expected manifest deltas or negatives with an exact tag and stage; oracle rows are authored before the stage exists, and `AuthoredFieldUnconsumed` refuses a field that reaches no byte. | [`gate_runner_doctrine.md` §7 — the example corpus and the hardware rule](../documents/engineering/gate_runner_doctrine.md#7-the-example-corpus-and-the-hardware-rule); [`testing_doctrine.md` §9](../documents/engineering/testing_doctrine.md#9-derivation-generated-enumeration-authored-expectation) |
 | **Hardware consumes the barrier.** Every hardware specification binds the `DSL_BARRIER` receipt digest and runs a corpus command through its own subject; hardware evidence that consumes no barrier example is refused as `HARDWARE-BEFORE-BARRIER`. | [`gate_runner_doctrine.md` §7 — the example corpus and the hardware rule](../documents/engineering/gate_runner_doctrine.md#7-the-example-corpus-and-the-hardware-rule); [`AGENTS.md` — Validation outcome and ordering](../AGENTS.md#validation-outcome-and-ordering) |
@@ -224,19 +224,19 @@ here goes stale the moment a gate runs, which is what happened to the sentence t
 The DSL is designed to be validated and **simulated per phase**, never as a monolithic pre-implementation: each
 slice phase discharges an in-process Register-2 gate against a runner-materialized fake boundary, and each
 live-band phase a Register-3 gate, before the next opens. The formal checkers are parked in the later-phases
-proof-assistant track; the gateway model is owned by Phase 75. The **Register-2.5 deterministic-simulation
+proof-assistant track; the gateway model is owned by Phase 35. The **Register-2.5 deterministic-simulation
 activity is never a phase gate**
 ([development_plan_standards.md §K](development_plan_standards.md#k-honesty-proven--tested--assumed)); where a
 live-band phase eventually runs it, the activity may compare built code with the gateway model only after
-[Phase 75](phase_75_gateway_migration_drills.md) has passed its qualified gate. Its status and evidence belong
+[Phase 35](phase_35_gateway_migration_drills.md) has passed its qualified gate. Its status and evidence belong
 to the [tracker](README.md#phase-overview). Front-loading a *design* model ahead of its runtime is legitimate
 only while correspondence and runtime fidelity remain explicitly unverified
 ([development_plan_standards.md §K](development_plan_standards.md#k-honesty-proven--tested--assumed), [`deterministic_simulation_doctrine.md`](../documents/engineering/deterministic_simulation_doctrine.md)).
 
-The phase domain is 0 through 9 and 50 through 95; the ordinals between are a reserved gap recorded by
-[DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice). The four ordering
-barriers are named by role: `DSL_BARRIER` is Phase 9, `BOOTSTRAP_HANDOFF` is Phase 50, `HOST_ENSURE` is Phase
-51, and `FIRST_HARDWARE` is Phase 52; the compiled phase-identity table, not this index, resolves each role to
+The phase domain is the contiguous 0 through 55, made contiguous by
+[DL-0052](../documents/decision_log.md#dl-0052--the-plan-ordinals-become-sequential). The four ordering
+barriers are named by role: `DSL_BARRIER` is Phase 9, `BOOTSTRAP_HANDOFF` is Phase 10, `HOST_ENSURE` is Phase
+11, and `FIRST_HARDWARE` is Phase 12; the compiled phase-identity table, not this index, resolves each role to
 its ordinal.
 
 ### Hardware-free slices and the barrier
@@ -257,63 +257,59 @@ its ordinal.
 *The DSL barrier — the `DSL_BARRIER` role (substrate `none`, Register 2):*
 - **Phase 9 — The DSL barrier through the shipped binary** (the `DSL_BARRIER` role) → [phase_9](phase_09_dsl_barrier.md).
 
-*Reserved — ordinals 10 through 49:* no phase occupies these ordinals, no phase file or tracker row exists for
-them, and the gap is not a promise of later insertion
-([DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice)).
-
 ### Host realization, live platform, and domain instances
 
 *Pre-binary and host — the first machine (Registers 2–3):*
-- **Phase 50 — Bounded `pb` bootstrap and Haskell handoff** (the `BOOTSTRAP_HANDOFF` role) → [phase_50](phase_50_host_assert_cli.md).
-- **Phase 51 — The host-ensure kernel** (the `HOST_ENSURE` role) → [phase_51](phase_51_host_ensure_kernel.md).
-- **Phase 52 — Linux: sudoless Docker and the native image** (the `FIRST_HARDWARE` role) → [phase_52](phase_52_linux_engine_bringup.md).
-- **Phase 53 — Apple: Homebrew, Colima, and the native image** → [phase_53](phase_53_apple_engine_bringup.md).
-- **Phase 54 — Windows: WSL2 and the lifted Linux engine** → [phase_54](phase_54_windows_engine_bringup.md).
-- **Phase 55 — Haskell substrate coordinator and single kind cluster** → [phase_55](phase_55_bootstrap_coordinator_kind.md).
-- **Phase 56 — The base image, the jit-build resolver, and the in-cluster registry** → [phase_56](phase_56_base_image_registry.md).
-- **Phase 57 — The complementary-architecture base image** → [phase_57](phase_57_complementary_arch_child.md).
+- **Phase 10 — Bounded `pb` bootstrap and Haskell handoff** (the `BOOTSTRAP_HANDOFF` role) → [phase_10](phase_10_host_assert_cli.md).
+- **Phase 11 — The host-ensure kernel** (the `HOST_ENSURE` role) → [phase_11](phase_11_host_ensure_kernel.md).
+- **Phase 12 — Linux: sudoless Docker and the native image** (the `FIRST_HARDWARE` role) → [phase_12](phase_12_linux_engine_bringup.md).
+- **Phase 13 — Apple: Homebrew, Colima, and the native image** → [phase_13](phase_13_apple_engine_bringup.md).
+- **Phase 14 — Windows: WSL2 and the lifted Linux engine** → [phase_14](phase_14_windows_engine_bringup.md).
+- **Phase 15 — Haskell substrate coordinator and single kind cluster** → [phase_15](phase_15_bootstrap_coordinator_kind.md).
+- **Phase 16 — The base image, the jit-build resolver, and the in-cluster registry** → [phase_16](phase_16_base_image_registry.md).
+- **Phase 17 — The complementary-architecture base image** → [phase_17](phase_17_complementary_arch_child.md).
 
 *The live platform (Register 3):*
-- **Phase 58 — Typed renderer + object reconciler** → [phase_58](phase_58_object_reconciler.md).
-- **Phase 59 — amoebius-capacity scheduler + bootstrap cutover** → [phase_59](phase_59_capacity_scheduler.md).
-- **Phase 60 — No-provisioner retained storage + lossless rebind** → [phase_60](phase_60_retained_storage.md).
-- **Phase 61 — Root Vault + PKI + built-in Haskell Vault client** → [phase_61](phase_61_vault_pki.md).
-- **Phase 62 — Platform backbone (MetalLB + MinIO + Pulsar HA)** → [phase_62](phase_62_platform_backbone.md).
-- **Phase 63 — Platform services-2 (Redis/Sentinel + Percona/Patroni + pgAdmin + observability + readiness-DAG)** → [phase_63](phase_63_platform_services_2.md).
-- **Phase 64 — Keycloak-owned ingress** → [phase_64](phase_64_keycloak_ingress.md).
-- **Phase 65 — Live DSL deploy via the replicas=1 control-plane daemon** → [phase_65](phase_65_live_dsl_deploy.md).
-- **Phase 66 — Tenant/provider provisioning** → [phase_66](phase_66_app_tenancy.md).
-- **Phase 67 — Native Pulsar client (CBOR)** → [phase_67](phase_67_pulsar_client.md).
-- **Phase 68 — Live subject/tenant isolation** → [phase_68](phase_68_user_tenant_isolation_live.md).
-- **Phase 69 — Content store + workflow runtime (Pulsar-Failover single-writer)** → [phase_69](phase_69_content_store_workflow.md).
-- **Phase 70 — Owner-scoped UI projection runtime** → [phase_70](phase_70_ui_projection_runtime.md).
-- **Phase 71 — Release lifecycle** → [phase_71](phase_71_release_lifecycle.md).
-- **Phase 72 — Atomic immutable UI-program release** → [phase_72](phase_72_ui_program_release.md).
-- **Phase 73 — WireGuard network fabric** → [phase_73](phase_73_network_fabric_wireguard.md).
-- **Phase 74 — Multi-cluster spawn + geo-replication** → [phase_74](phase_74_multicluster_spawn_georepl.md).
-- **Phase 75 — Gateway-migration drills + model-correspondence** → [phase_75](phase_75_gateway_migration_drills.md).
-- **Phase 76 — Haskell-derived provider Pulumi program and enveloped checkpoint** → [phase_76](phase_76_provider_deploy_checkpoint.md).
-- **Phase 77 — Hostless provider child + convergence + Lease handoff** → [phase_77](phase_77_provider_child_bringup.md).
-- **Phase 78 — Per-PV EBS decoupling + create-vs-delete credential** → [phase_78](phase_78_provider_ebs_credential.md).
-- **Phase 79 — Dynamic node provisioning by signal + leak-free provider gate** → [phase_79](phase_79_provider_dynamic_nodes.md).
-- **Phase 80 — Determinism kernel + jit-build CacheBudget cache** → [phase_80](phase_80_determinism_jitcache.md).
-- **Phase 81 — Single-tenant low-code UI live path** → [phase_81](phase_81_ui_single_tenant_live.md).
-- **Phase 82 — Multi-tenant low-code UI isolation** → [phase_82](phase_82_ui_multi_tenant_live.md).
-- **Phase 83 — UI rollout, projection catch-up, and reconnect** → [phase_83](phase_83_ui_rollout_reconnect.md).
-- **Phase 84 — Initial online UI multi-zone high availability** → [phase_84](phase_84_ui_ha_multizone.md).
-- **Phase 85 — Offline replay and durable receipts** → [phase_85](phase_85_offline_replay_receipts.md).
-- **Phase 86 — Offline blobs and partition isolation** → [phase_86](phase_86_offline_blobs_isolation.md).
-- **Phase 87 — Offline release and schema evolution** → [phase_87](phase_87_offline_release_evolution.md).
-- **Phase 88 — Offline multi-zone continuity** → [phase_88](phase_88_offline_multizone_continuity.md).
-- **Phase 89 — Apple-Metal host compute daemon** → [phase_89](phase_89_apple_metal_host_daemon.md).
-- **Phase 90 — The live test topology and elevated harness** → [phase_90](phase_90_test_topology_live.md).
+- **Phase 18 — Typed renderer + object reconciler** → [phase_18](phase_18_object_reconciler.md).
+- **Phase 19 — amoebius-capacity scheduler + bootstrap cutover** → [phase_19](phase_19_capacity_scheduler.md).
+- **Phase 20 — No-provisioner retained storage + lossless rebind** → [phase_20](phase_20_retained_storage.md).
+- **Phase 21 — Root Vault + PKI + built-in Haskell Vault client** → [phase_21](phase_21_vault_pki.md).
+- **Phase 22 — Platform backbone (MetalLB + MinIO + Pulsar HA)** → [phase_22](phase_22_platform_backbone.md).
+- **Phase 23 — Platform services-2 (Redis/Sentinel + Percona/Patroni + pgAdmin + observability + readiness-DAG)** → [phase_23](phase_23_platform_services_2.md).
+- **Phase 24 — Keycloak-owned ingress** → [phase_24](phase_24_keycloak_ingress.md).
+- **Phase 25 — Live DSL deploy via the replicas=1 control-plane daemon** → [phase_25](phase_25_live_dsl_deploy.md).
+- **Phase 26 — Tenant/provider provisioning** → [phase_26](phase_26_app_tenancy.md).
+- **Phase 27 — Native Pulsar client (CBOR)** → [phase_27](phase_27_pulsar_client.md).
+- **Phase 28 — Live subject/tenant isolation** → [phase_28](phase_28_user_tenant_isolation_live.md).
+- **Phase 29 — Content store + workflow runtime (Pulsar-Failover single-writer)** → [phase_29](phase_29_content_store_workflow.md).
+- **Phase 30 — Owner-scoped UI projection runtime** → [phase_30](phase_30_ui_projection_runtime.md).
+- **Phase 31 — Release lifecycle** → [phase_31](phase_31_release_lifecycle.md).
+- **Phase 32 — Atomic immutable UI-program release** → [phase_32](phase_32_ui_program_release.md).
+- **Phase 33 — WireGuard network fabric** → [phase_33](phase_33_network_fabric_wireguard.md).
+- **Phase 34 — Multi-cluster spawn + geo-replication** → [phase_34](phase_34_multicluster_spawn_georepl.md).
+- **Phase 35 — Gateway-migration drills + model-correspondence** → [phase_35](phase_35_gateway_migration_drills.md).
+- **Phase 36 — Haskell-derived provider Pulumi program and enveloped checkpoint** → [phase_36](phase_36_provider_deploy_checkpoint.md).
+- **Phase 37 — Hostless provider child + convergence + Lease handoff** → [phase_37](phase_37_provider_child_bringup.md).
+- **Phase 38 — Per-PV EBS decoupling + create-vs-delete credential** → [phase_38](phase_38_provider_ebs_credential.md).
+- **Phase 39 — Dynamic node provisioning by signal + leak-free provider gate** → [phase_39](phase_39_provider_dynamic_nodes.md).
+- **Phase 40 — Determinism kernel + jit-build CacheBudget cache** → [phase_40](phase_40_determinism_jitcache.md).
+- **Phase 41 — Single-tenant low-code UI live path** → [phase_41](phase_41_ui_single_tenant_live.md).
+- **Phase 42 — Multi-tenant low-code UI isolation** → [phase_42](phase_42_ui_multi_tenant_live.md).
+- **Phase 43 — UI rollout, projection catch-up, and reconnect** → [phase_43](phase_43_ui_rollout_reconnect.md).
+- **Phase 44 — Initial online UI multi-zone high availability** → [phase_44](phase_44_ui_ha_multizone.md).
+- **Phase 45 — Offline replay and durable receipts** → [phase_45](phase_45_offline_replay_receipts.md).
+- **Phase 46 — Offline blobs and partition isolation** → [phase_46](phase_46_offline_blobs_isolation.md).
+- **Phase 47 — Offline release and schema evolution** → [phase_47](phase_47_offline_release_evolution.md).
+- **Phase 48 — Offline multi-zone continuity** → [phase_48](phase_48_offline_multizone_continuity.md).
+- **Phase 49 — Apple-Metal host compute daemon** → [phase_49](phase_49_apple_metal_host_daemon.md).
+- **Phase 50 — The live test topology and elevated harness** → [phase_50](phase_50_test_topology_live.md).
 
 *Domain instances — the seeds re-derived as conforming extensions (Register 3):*
-- **Phase 91 — The infernix inference core, re-derived** → [phase_91](phase_91_infernix_rederivation.md).
-- **Phase 92 — The infernix workflow and artifact contracts, re-derived** → [phase_92](phase_92_infernix_ui_rederivation.md).
-- **Phase 93 — The jitML numerical core, re-derived** → [phase_93](phase_93_jitml_rederivation.md).
-- **Phase 94 — The jitML training and checkpoint contracts, re-derived** → [phase_94](phase_94_jitml_ui_rederivation.md).
-- **Phase 95 — The multi-tenant web application re-derived** → [phase_95](phase_95_webapp_rederivation.md).
+- **Phase 51 — The infernix inference core, re-derived** → [phase_51](phase_51_infernix_rederivation.md).
+- **Phase 52 — The infernix workflow and artifact contracts, re-derived** → [phase_52](phase_52_infernix_ui_rederivation.md).
+- **Phase 53 — The jitML numerical core, re-derived** → [phase_53](phase_53_jitml_rederivation.md).
+- **Phase 54 — The jitML training and checkpoint contracts, re-derived** → [phase_54](phase_54_jitml_ui_rederivation.md).
+- **Phase 55 — The multi-tenant web application re-derived** → [phase_55](phase_55_webapp_rederivation.md).
 
 ---
 

@@ -16,7 +16,7 @@ bridges model and implementation, owned by
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/engineering/README.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_second_axis.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/glossary.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/engineering/README.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_second_axis.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/glossary.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -169,9 +169,9 @@ rejection. Unrelated compile errors, arbitrary exceptions, and missing output do
 counterexamples.
 
 The concrete-model owners are
-[Phase 75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md) and
+[Phase 35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md) and
 [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md).
-[Phase 75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md) owns correspondence under modeled
+[Phase 35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md) owns correspondence under modeled
 concurrency. Their plans define the executable case inventories; this doctrine records no passing counts.
 
 **What it forecloses.** A model that initializes a fixture count and asserts that same count does not validate

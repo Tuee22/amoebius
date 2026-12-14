@@ -20,7 +20,7 @@ import System.FilePath (splitDirectories, (</>))
 
 -- | The analyzer keys this judge owns.
 legacyKeys :: [Text]
-legacyKeys = ["dhall-source", "wire-schema", "endpoint-consumption", "typed-root", "spine-handoffs", "semantic-inputs"]
+legacyKeys = ["dhall-source", "wire-schema", "endpoint-consumption", "typed-root", "spine-handoffs", "semantic-inputs", "witness-rendering", "substrate-recipes"]
 
 -- | Every (case, role, expected value) of one analyzer, typed from the binding's contract.
 expected :: Text -> [(Text, Text, Text)]
@@ -45,6 +45,19 @@ expected key = case key of
   "semantic-inputs" ->
     [ ("markdown-behavior-consumer", "positive", "0"), ("markdown-behavior-consumer", "negative", "1")
     , ("serialized-registry-consumer", "positive", "0"), ("serialized-registry-consumer", "negative", "1") ]
+  "witness-rendering" ->
+    [ ("placement-ignored", "positive", "kind-host-1"), ("placement-ignored", "negative", "kind-host-2")
+    , ("requests-changed", "positive", "2,3,5,7"), ("requests-changed", "negative", "4,3,5,7")
+    , ("claim-bytes-changed", "positive", "4096"), ("claim-bytes-changed", "negative", "8192") ]
+  "substrate-recipes" ->
+    [ ("two-server-rke2", "positive", "decoded"), ("two-server-rke2", "negative", "frozen:IllTyped")
+    , ("duplicate-host", "positive", "server-a,server-b,server-c"), ("duplicate-host", "negative", "DuplicateHostId")
+    , ("tainted-only-host", "positive", "host-b"), ("tainted-only-host", "negative", "TaintedOnlyHost")
+    , ("unrequired-lane", "positive", "rendered"), ("unrequired-lane", "negative", "UnrequiredLaneStep")
+    , ("digest-bearing-channel", "positive", "ubuntu:24.04"), ("digest-bearing-channel", "negative", "BaseChannelContainsDigest")
+    , ("architecture-mismatch", "positive", "build --file recipe.Dockerfile --tag amoebius-base-cpu-amd64 --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg TARGETARCH=amd64 context")
+    , ("architecture-mismatch", "negative", "BuildArchitectureMismatch amd64 arm64")
+    ]
   _ -> []
 
 readText :: FilePath -> IO (Maybe Text)
@@ -120,6 +133,7 @@ independentChecks key directory = do
       generated <- traverse (\path -> try (ByteString.readFile (".build" </> "proto" </> "current" </> "generated" </> path)) :: IO (Either SomeException ByteString.ByteString)) ["Proto/PulsarApi.hs", "Proto/PulsarApi_Fields.hs"]
       fakeComplete <- fakePluginChecks directory (either (const Nothing) Just positiveRequest)
       attribution <- readText (directory </> "wire-attribution.tsv")
+      finishRefusal <- readText (directory </> "wire-finish-refusal.tsv")
       let twin = directory </> "ownership-source"
       twinExists <- doesDirectoryExist twin
       twinFiles <- if twinExists then map (intercalate "/" . splitDirectories) <$> filesUnder twin else pure []
@@ -145,6 +159,7 @@ independentChecks key directory = do
         && (case (positiveRequest, preparedRequest) of (Right original, Right actual) -> original == actual; _ -> False)
         && (case (preparedResponse, sequence generated) of (Right response, Right [api, fields']) -> pluginResponseMatchesGenerated response [("Proto/PulsarApi.hs", api), ("Proto/PulsarApi_Fields.hs", fields')]; _ -> False)
         && fakeComplete
+        && finishRefusal == Just "redirected-request\tuser error (wire preparation path redirected)\n"
         && attribution == Just expectedAttribution
         && sort twinFiles == ["proto/PulsarApi.proto", "src/vendor/PulsarApi.proto", "vendor/supernova/PulsarApi.proto"]
         && all (== Just "planted\n") twinBodies

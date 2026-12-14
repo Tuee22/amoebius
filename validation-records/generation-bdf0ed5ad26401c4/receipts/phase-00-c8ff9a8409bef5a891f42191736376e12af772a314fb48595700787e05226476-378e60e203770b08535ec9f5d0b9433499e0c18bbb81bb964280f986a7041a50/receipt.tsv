@@ -1,0 +1,17 @@
+record	amoebius-phase-receipt.v2
+phase	0
+capability	documentation_suite
+generation	bdf0ed5ad26401c4e36e19c54cb73ef4f3aa69fe0ba1d20a62537f9b95d7f7be
+spec-digest	ed3adebf777f1160f1d7f3ae354894003bc2969734bb494af78775c4becb7c6a
+spec	record\tamoebius-status-reset.v1\ndecision\t"DL-0045"\nvalidator-gap\t"replay re-derivation, gate subset selectors and an unanchored kernel ratchet; serial cold mutation matrix"\nproduct-gap\tLTD-VAL-003\nstatus-preimage\t0f2f877d6ae655d314542df164e9c23f88c309ceb495ca80a0deea9b64a1509e\ntarget\t0\n
+candidate-digest	c174af4236d135c5ec766b438a55e46025b3f9a20594fd0d040c3989bcfcce6c
+kill-table-digest	f402cb8b4b0dbecd8015e4717ebc59ec857e43946494ceef00dc611aff05b27b
+closure-digest	ed3adebf777f1160f1d7f3ae354894003bc2969734bb494af78775c4becb7c6a
+reproducible-digest	c8ff9a8409bef5a891f42191736376e12af772a314fb48595700787e05226476
+verifier-digest	bdf0ed5ad26401c4e36e19c54cb73ef4f3aa69fe0ba1d20a62537f9b95d7f7be
+governance-digest	b9c2ae25bd874cd50e9811cc65386dcc4034223e0ab8d069e62775cb7c300f6a
+status-postimage	53fe72585f9d4e6869ad0ef2326ca74046820e6e19887818c0682609669faf9e
+tree-commit	de03fab1f8835cdf723a4f2f0899a8d4f3755abd
+issued-at	2026-11-28 04:23:12.610840188 UTC
+reset-validator-gap	replay re-derivation, gate subset selectors and an unanchored kernel ratchet; serial cold mutation matrix
+reset-product-gap	LTD-VAL-003

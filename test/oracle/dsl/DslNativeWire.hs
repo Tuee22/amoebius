@@ -14,6 +14,7 @@ nativeWireRows path = do
       expected =
         [ ("connect", ["0000001f0000001b080212170a13616d6f65626975732d70756c7361722f302e31200f"])
         , ("decoded", ["BaseCommand'CONNECT", "False", "0"])
+        , ("ids", ["1,2,3", "1,2,3"])
         ]
       names = [name | name : _ <- rows]
   pure (check "wire-native.discovery" (sort names == sort (map fst expected) && length rows == length expected) "frame inventory"

@@ -46,6 +46,8 @@ astExpectations =
   , Refused "foreign-record-projection" "UnsafeOperation" "record-projection" 3 14
   , Refused "read-method" "UnsafeOperation" "identifier" 3 8
   , Refused "enumeration" "UnsafeOperation" "enumeration-expression" 3 9
+  , Refused "language-separator" "UnsafeOperation" "language-pragma" 1 32
+  , Refused "static-expression" "UnsafeOperation" "static-expression" 3 9
   , Refused "position-pragma" "UnsafeOperation" "position-pragma" 1 1
   , Refused "unknown-language" "UnsafeOperation" "language-pragma" 1 14
   , Refused "reserved-local-shadow" "RawIO" "name-reference" 2 1
@@ -74,6 +76,8 @@ astPairs =
   , ("foreign-record-projection", "local-record-constructor")
   , ("read-method", "string-data-twin")
   , ("enumeration", "qualified-safe")
+  , ("language-separator", "compiler-options-free-twin")
+  , ("static-expression", "string-data-twin")
   , ("position-pragma", "pure-simple")
   , ("unknown-language", "compiler-options-free-twin")
   , ("unbounded-import", "qualified-safe")

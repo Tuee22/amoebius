@@ -56,23 +56,21 @@ substrate doctrine already owns (Lima on apple, WSL2 on windows). This document 
 topology it induces; it owns **no** substrate names, no detection, no VM-provider mechanics, and no capacity
 numbers (those are [substrate_doctrine.md](./substrate_doctrine.md) and [resource_capacity_doctrine.md](./resource_capacity_doctrine.md)).
 
-**Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
-Qualification of the reflected schema and decoder consumers of this relation is owed by
-[Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md). `Amoebius.Dsl.Spec` must type the cluster's host records and refuse undeclared,
+Observed implementation: The [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) gate qualifies the
+reflected schema and decoder consumers of this relation [GateSpec:typed_spine]. `Amoebius.Dsl.Spec` must type the cluster's host records and refuse undeclared,
 unreferenced and duplicated hosts; `Amoebius.Dsl.Decode` must decode them from frozen Dhall. The relation
 itself and its complete engine/environment matrix must remain outside that bounded claim.
 
-**Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
-Qualification of fixed placement on the kind topology through placement witnesses and rendered node names
-is owed by [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md). The full
-engine/environment matrix, compile-time index pairs, host distinctness and elastic growth remain outside
-that bounded claim; component diagnostics cannot establish their complete gate qualification.
+Observed implementation: The [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md)
+gate checks the placement witness and rendered node names for a fixed kind topology with two hosts
+[GateSpec:witness_manifests_capacity_storage]. The engine/environment matrix, compile-time index pairs,
+host distinctness and elastic growth retain their own qualification boundaries.
 
 **Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
 Qualification is owed by [Phase 5](../../DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md) for the closed
 substrate/profile/frame catalog, derived lanes, the payload-bearing three-server rke2 quorum and agents,
 and taint-respecting placement through supplied host observations and fake-applied bytes. Runtime engine
-realization remains with Phases 52–54; EKS resources, VMs, and node joins remain **UNVERIFIED**. Status and
+realization remains with Phases 12–14; EKS resources, VMs, and node joins remain **UNVERIFIED**. Status and
 gates live only in [../../DEVELOPMENT_PLAN/README.md](../../DEVELOPMENT_PLAN/README.md).
 
 ---
@@ -295,7 +293,7 @@ the virtualization provider.
 - **Honesty.** The witness demand is type-foreclosed (no constructor). That the Lima/WSL2 VM *actually boots* and
   presents a working kernel is runtime-checked, owned by
   [substrate_doctrine.md §4](./substrate_doctrine.md#4-virtualized-substrates-synthesizing-a-linux-host-where-the-host-is-not-linux)
-  and is assigned to Phase 94 for runtime exercise.
+  and is assigned to Phase 54 for runtime exercise.
 
 ---
 
@@ -642,7 +640,7 @@ This doctrine owns the *shape* of a legal cluster; two siblings own what rides o
 > **Honesty.** Everything here is Phase-0 design intent. The type demands ([§3](#3-the-linuxhost-witness-rke2kind-on-a-host-with-no-linux-node-is-uninhabitable)-[§5](#5-the-compatibility-relation-technique-47-only-compatible-pairs-have-a-constructor)) are type-foreclosed/decode-foreclosed
 > spec-layer properties *when implemented as specified* (Phase 3); the runtime residue — the VM actually
 > booting, N rke2 nodes actually joining on N hosts, an EKS cluster actually coming up — is runtime-checked, owned by
-> the Phase 89/54/55 gates and [chaos_failover_doctrine.md](./chaos_failover_doctrine.md). Where a mechanism
+> the Phase 49/14/15 gates and [chaos_failover_doctrine.md](./chaos_failover_doctrine.md). Where a mechanism
 > generalizes hostbootstrap's virtualization providers or prodbox's EKS reality, that is sibling evidence,
 > not amoebius proof ([documentation_standards.md §6](../documentation_standards.md#6-honesty-the-proventestedassumed-discipline)).
 
@@ -654,9 +652,9 @@ This document is normative topology doctrine only. Delivery sequencing, completi
 gates are owned by [../../DEVELOPMENT_PLAN/README.md](../../DEVELOPMENT_PLAN/README.md): the `ComputeEngine` /
 `LinuxHost` / `Topology` types and the compatibility relation are assigned to **Phase 3**, with Haskell
 expectations and generated run-local Dhall negatives; the Lima `LinuxHost` witness is assigned to **Phase
-89** (`apple`) for runtime exercise; first live kind topology is assigned to **Phase 55**, while live
+49** (`apple`) for runtime exercise; first live kind topology is assigned to **Phase 15**, while live
 multi-node rke2 remains an explicitly unassigned
-Phase-N gate; the `Managed Eks` arm is assigned to **Phase 76**. This doc never maintains a competing status ledger; it
+Phase-N gate; the `Managed Eks` arm is assigned to **Phase 36**. This doc never maintains a competing status ledger; it
 states the target shape and links back for status, per [documentation_standards.md §6](../documentation_standards.md#6-honesty-the-proventestedassumed-discipline).
 
 ---

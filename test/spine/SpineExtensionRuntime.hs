@@ -90,6 +90,30 @@ extensionRuntimeSection directory = do
     pure [["same-scope", outcome (Scope.reenter scope saved)], ["different-need", differentNeed],
       ["different-tenant", differentTenant], ["bottom-scope-eliminator", either (const "exception") (const "escaped") bottom]])
   reentry <- entered
+  tenantA <- checked (Scope.trustedTenant "tenant_a.1-x")
+  tenantB <- checked (Scope.trustedTenant "tenant-b")
+  subjectA <- checked (Scope.trustedSubject tenantA "subject_a.1")
+  subjectA2 <- checked (Scope.trustedSubject tenantA "subject-two")
+  subjectB <- checked (Scope.trustedSubject tenantB "subject-b")
+  resource <- checked (Scope.trustedResourceId "resource_1.x")
+  requester <- checked (fixtureIdentityText "tenant_a.1-x" "subject_a.1")
+  let tagOf = either (Text.pack . show) (const "accepted")
+  ownedRows <- checked (Scope.attest (Scope.principalAttestation requester) (\scope ->
+    let resolve owner = either (Text.pack . show) (Text.pack . show . Scope.handleKind) (Scope.resolveOwned scope owner resource)
+    in [["own-subject", resolve (Scope.subjectOwner tenantA subjectA)],
+        ["foreign-subject", resolve (Scope.subjectOwner tenantA subjectA2)],
+        ["foreign-tenant", resolve (Scope.subjectOwner tenantB subjectB)],
+        ["own-tenant", resolve (Scope.tenantOwner tenantA)],
+        ["other-tenant-owner", resolve (Scope.tenantOwner tenantB)],
+        ["grant-active", resolve (Scope.grantOwner tenantA subjectA2 Scope.activeGrant)],
+        ["grant-revoked", resolve (Scope.grantOwner tenantA subjectA2 Scope.revokedGrant)],
+        ["grant-absent", resolve (Scope.grantOwner tenantA subjectA2 Scope.absentGrant)],
+        ["grant-own-subject", resolve (Scope.grantOwner tenantA subjectA Scope.activeGrant)],
+        ["grant-foreign-tenant", resolve (Scope.grantOwner tenantB subjectB Scope.activeGrant)]]))
+  Text.writeFile (directory </> "owned-controls.tsv") (Text.unlines (map (Text.intercalate "\t") (ownedRows <>
+    [["membership-same", tagOf (Scope.activeMembership tenantA subjectA)], ["membership-foreign", tagOf (Scope.activeMembership tenantA subjectB)],
+     ["tenant-punctuation", tagOf (Scope.trustedTenant "a_b.c-d")], ["tenant-bang", tagOf (Scope.trustedTenant "a!b")],
+     ["tenant-empty", tagOf (Scope.trustedTenant "")], ["resource-bang", tagOf (Scope.trustedResourceId "r!")]])))
   origins <- mapM (\evidence -> checked (Scope.attest evidence origin)) [coreEvidence, inferenceEvidence, otherEvidence, unicodeEvidence]
   Text.writeFile (directory </> "reentry-controls.tsv") (Text.unlines (map (Text.intercalate "\t") reentry))
   Text.writeFile (directory </> "authority-origins.tsv") (Text.unlines (map (Text.intercalate "\t") origins))

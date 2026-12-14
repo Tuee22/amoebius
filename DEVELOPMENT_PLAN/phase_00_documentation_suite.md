@@ -31,13 +31,23 @@ validator that judges every later phase, so nothing product-facing is a Phase-0 
 - [Sprint 0.5: Custody core and verifier commands](#sprint-05-custody-core-and-verifier-commands-)
 - [Sprint 0.6: Delete pass, package rewrite, and executable split](#sprint-06-delete-pass-package-rewrite-and-executable-split-)
 - [Sprint 0.7: Phase-0 gate specification, first generation, and receipt-bearing reset](#sprint-07-phase-0-gate-specification-first-generation-and-receipt-bearing-reset-)
+- [Sprint 0.8: Iteration custody and runner helpers](#sprint-08-iteration-custody-and-runner-helpers-)
 - [Documentation Requirements](#documentation-requirements)
 - [Related Documents](#related-documents)
 
 ## Phase Status
 
 ✅ Done.
-**Receipt**: d63eec54d322841b6ef6bc6c396afa7080daec8c2d98ddc68906d81bcc544d83
+**Receipt**: 11659c5d4e318c98f21dd806317cc2f3e236efbe9bca002d72c28a339afc5600
+
+**Reopening on 2026-11-27 — DL-0045.**
+[DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+reopens this phase for [Sprint 0.8](#sprint-08-iteration-custody-and-runner-helpers-). The verifier's
+receipt-bearing reset that names this entry and product gap `LTD-VAL-003` moves the validation frontier to this
+phase, and every later phase waits for this phase's next complete acceptance. The reset records a status action
+rather than a gate result. It also opens the single kernel-ratchet raise window, which the first later receipt
+closes by recording the new count. The paragraphs below remain historical observations of their own executions
+and supply no new Phase-0 pass.
 
 **Historical accepted repair and governance replay — DL-0042.** The complete repaired preview passed all
 eighteen gate rows and the archive-evidence projection with exit zero and minted nothing. The separate
@@ -76,6 +86,13 @@ verified. The receipt field above is the verifier's projection. The subsequent P
 at the user's request and supplies no new successor pass. The [Phase-2 handoff](phase_02_repository_layout_conformance.md#phase-status)
 records the stopping point. These observations bind the inputs of that completed reproduction; subsequent
 documentation or source changes require fresh affected-closure replay before reuse.
+
+The archive-encoding replay on 2026-11-24 stopped at Phase 0 and revoked the recorded receipt.
+The launch selected GHC 9.12.4 for the verifier, but the runner suite resolved its bare `ghc`
+through `PATH` to 9.14.1. The previous green replay selected 9.12.4 at both boundaries.
+With both boundaries set to 9.12.4, the corrected replay passed all eighteen categories and
+published a fresh receipt. Its candidate occupied 3,130,380 bytes. The archived native call and
+image-event fields decoded successfully under the new dictionary format.
 
 The earlier [receipt-bearing reset](../validation-records/generation-cb7e5824edef6f01/receipts/phase-00-d038b39e4408fe5b9493ba326cca0eb09f1d8bc7e496d95a912d084f6d45c3c6-3c35b68f109f63510fdc2864cdb7ba19568b6b23929960e48d50dd333c422279/receipt.tsv)
 at 2026-10-24 11:26:08 UTC was a nongate reopening under DL-0041. Earlier image-less observations and
@@ -278,24 +295,33 @@ observations; source and receipt hashes retain their separate custody role
 
 The validator is specified by the [gate-runner doctrine](../documents/engineering/gate_runner_doctrine.md):
 one generic runner consumes one typed `GateSpec` per phase, holds every verdict, generates every mutant, and
-records the kernel line count against a ratchet. The agent command `preview` mints nothing; agent-run
+records the kernel line count against a ratchet. The optional agent command `preview` mints nothing; agent-run
 `accept` applies exactly one phase's status patch and publishes its immutable bundle. The contract below
 specifies that machinery. Earlier accepted runs and replays remain historical observations. The new
 complete owning acceptance is recorded above, separately from the nongate reset and focused components.
 DL-0040's lifecycle and governance amendment requires complete Phase-0 replay before the fresh successor
 gates; the owning pass does not supply those later results.
 
+Under [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix),
+the subject also includes iteration custody and the runner's reusable helpers for failure-driven iteration: a
+bounded executor for cold units, a rerun planner with its readiness check, and warm-tree sync, each qualified on
+fixtures declared in `test/runner/Main.hs`. That custody adds threaded replay
+([DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)), gate
+commands that refuse subset options, and one anchored kernel-ratchet raise, while
+[Phase 1](phase_01_toolchain_spike.md) integrates the bounded matrix over shipped product modules and the finite
+seed and its legacy qualifications stay serial.
+
 Numerical order governs gate execution, evidence, and status. It does not prohibit implementation of a later
 `Substrate: none` phase after that phase has an exact typed contract and separately authored oracle. Such work
 cannot validate, mint candidate evidence, use `pb`, consume an absent predecessor, or touch live or hardware
 resources before the validation frontier reaches it.
 
-**Phase scope:** Build and validate the governance seed, the finite bootstrap seed, and the generation-2 validator; split immediately if a requirement needs native tool installation, compiler semantic analysis, product behavior, or live infrastructure.
+**Phase scope:** Build and validate the governance seed, the finite bootstrap seed, and the generation-2 validator, including its iteration custody and reusable runner helpers; split immediately if a requirement needs native tool installation, compiler semantic analysis, product behavior, or live infrastructure.
 **Substrate:** `none`
 **Lane:** `none`
 **Register:** —
 **Depends on:** genesis
-**Forward-deferred:** version-checked native toolchain selection, with publisher identity unverified — [Phase 1](phase_01_toolchain_spike.md) `toolchain_spike` / `LTD-BOOT-001`; compiler-backed source closure — [Phase 2](phase_02_repository_layout_conformance.md) `repository_layout_conformance` / `LTD-SRC-000`, `LTD-SRC-008`; the spine fact through the shipped binary — [Phase 3](phase_03_typed_spine.md) `typed_spine` / `LTD-DSL-001`
+**Forward-deferred:** version-checked native toolchain selection, with publisher identity unverified — [Phase 1](phase_01_toolchain_spike.md) `toolchain_spike` / `LTD-BOOT-001`; the bounded cold-unit matrix over shipped product modules and its non-minting diagnostics — [Phase 1](phase_01_toolchain_spike.md) `toolchain_spike` / `LTD-VAL-009`; compiler-backed source closure — [Phase 2](phase_02_repository_layout_conformance.md) `repository_layout_conformance` / `LTD-SRC-000`, `LTD-SRC-008`; the spine fact through the shipped binary — [Phase 3](phase_03_typed_spine.md) `typed_spine` / `LTD-DSL-001`
 **Gate:** `pb validate phase 00`; see [Gate integrity](#gate-integrity).
 
 ### Gate specification
@@ -348,7 +374,7 @@ items is assigned to its numbered owner instead of extending Phase 0.
 - Run the standalone documentation checker over the governed corpus and over a runner-rendered corpus of
   negatives; report zero findings on the corpus and the named finding on each negative.
 - Reconcile the checker with the fifty-six-phase plan: the domain, tracker cardinality, identity-table
-  cardinality, semantic registry, resource registry, and Phase 50's predecessor edge are derived from the
+  cardinality, semantic registry, resource registry, and Phase 10's predecessor edge are derived from the
   compiled phase-identity table, so the expected findings recorded in
   [DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice) reach zero.
 - Verify the frozen baseline and the decision-log structure; refuse a frozen body change without an entry.
@@ -358,9 +384,19 @@ items is assigned to its numbered owner instead of extending Phase 0.
   roundtrip, receipt roundtrip, tampered-receipt refusal, stable reproducible digest, dirty-status refusal,
   and missing-predecessor refusal. The tracked archive has separate exact-read, tamper, missing-file, and
   symlink controls ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope)).
+- Run `replay`'s ordered gates on unchanged source, thread each green pass into its successor, publish the
+  green prefix only after the fold, and refuse a threaded pass whose source drifted
+  ([DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
 - Record the kernel hygiene row: line count at or below the ratchet, no conditional compilation, no `*Run*`
   module, no phase-number literal, one phase table, one definition per vocabulary type.
+- Admit a rise of the kernel ratchet only inside the window that the receipt-bearing reset naming
+  [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+  opens; the first later receipt records the new count, which becomes the ratchet again.
 - Refuse `preview` from minting anything; allow agent-run `accept` only after the complete qualified gate.
+- Refuse an unknown or subset-selecting option on `preview`, `accept`, and `replay`.
+- Qualify the runner's bounded executor, iteration planner, and warm-tree sync on the fixtures that
+  `test/runner/Main.hs` declares, through the independent runner oracle `test/oracle/runner/Main.hs`, without
+  building a shipped product module.
 - Observe that the compiled legacy due-count for Phase 0 covers exactly the validator rows named in the
   `Legacy closure` cell below and nothing product-facing.
 - Produce one complete qualified candidate whose required rows pass, then record it with `accept`.
@@ -394,8 +430,8 @@ criterion. Later verifier and plan changes require fresh ordered reproduction be
 | Key | Contract |
 |---|---|
 | `Claim` | For one exact source snapshot, the standalone documentation checker reports zero findings on the governed corpus and the named finding on each rendered negative; the three bootstrap mutants are judged by the independent driver; the six custody controls pass; the kernel hygiene row is green at the recorded ratchet; the generation-2 seed is content-addressed and agent-recorded with an immutable accepted bundle. Toolchain reproducibility, source closure, product, and live-resource claims are excluded ([DL-0018](../documents/decision_log.md#dl-0018--plan-claims-follow-the-keyless-gates-observed-scope)). |
-| `Subject` | The documentation checker under `src/doc-check/**`, the gate-specification library under `src/gate-spec/**`, the plan-decisions library under `src/plan-decisions/**`, the retained custody core, and the runner under `src/validation-kernel/**`. No caller-authored snapshot, digest, row result, predecessor, or status projection can substitute for an acquired value. |
-| `Command` | Future public spelling is `pb validate phase 00`, but `pb` is inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs the shipped verifier directly as `amoebius-validate preview phase 00`, which mints nothing, then `amoebius-validate accept --phase 00`, which records the reproducible receipt and applies one phase's status patch. The seed hook compiles and runs the three-case predicate matrix serially with `-j1`. |
+| `Subject` | The documentation checker under `src/doc-check/**`, the gate-specification library under `src/gate-spec/**`, the plan-decisions library under `src/plan-decisions/**`, the retained custody core, and the runner under `src/validation-kernel/**`, including its reusable bounded-executor, iteration-planner, and warm-tree helpers. No caller-authored snapshot, digest, row result, predecessor, or status projection can substitute for an acquired value. |
+| `Command` | Future public spelling is `pb validate phase 00`, but `pb` is inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs the shipped verifier directly as `amoebius-validate accept --phase 00`, which runs the complete gate, records the reproducible receipt, and applies one phase's status patch. `amoebius-validate preview phase 00` runs the same gate and mints nothing; it is never a required step. `preview`, `accept`, and `replay` refuse an unknown or subset-selecting option. A red run is reworked under the [failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#153-the-loop) before the next `accept`: the seed gate has no diagnostic units, so its failed units rerun through their existing component diagnostics ([DL-0046](../documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)). The seed hook compiles and runs the three-case predicate matrix serially with `-j1`. |
 | `Oracle` | `test/oracle/doc/Main.hs` prints the expected finding ledger from literals and imports no product or validator module. Acquired `test/validation-kernel/BootstrapMutationDriver.hs` independently states the clean-plus-three predicate expectations. `test/oracle/runner/Main.hs` independently judges the record, preflight, and archive observations against its own literals. |
 | `Positive controls` | The governed corpus; the clean predicate; the three positive custody controls and accepted archive roundtrip; a frozen baseline that matches the tree; a decision log whose entries are well-formed and strictly increasing. |
 | `Paired negatives` | Rendered documentation negatives: broken link, stale backlink, missing status line, non-frontier status vector, unauthorised frozen edit, uncited module claim, gate-specification block mismatch, decision-log order. The three predicate mutants. Tampered-receipt, dirty-status, missing-predecessor, and archived-evidence tamper/missing/symlink refusals. Each is refused with its exact finding or case label at its exact locus. |
@@ -407,10 +443,10 @@ criterion. Later verifier and plan changes require fresh ordered reproduction be
 | `Freshness` | The verifier digest equals the seed's; opening and closing source identities are equal; the negative corpus is rendered fresh under a unique run root. |
 | `Qualification` | The eight owning legacy factories and the captured-bootstrap structural factory run serially against the same acquired source, followed by the finite three-case predicate matrix and the clean candidate. Missing qualification, unexpected observations, wrong source or scope, and incomplete discovery fail the gate. |
 | `Cleanroom` | All generated material lives beneath one unique `.build/runs/phase-00/**` leaf, which must be absent afterward; the kernel line count is recorded as the ratchet for the next accept. |
-| `Legacy closure` | `LTD-VAL-001`, `LTD-VAL-002`, `LTD-VAL-003`, `LTD-VAL-004`, `LTD-VAL-006`, `LTD-KRN-001`, `LTD-KRN-002`, and `LTD-KRN-003` close here through the compiled inventory; the due-count for every other identifier is zero. The Markdown register is reader-facing only. |
+| `Legacy closure` | `LTD-VAL-001`, `LTD-VAL-002`, `LTD-VAL-003`, `LTD-VAL-004`, `LTD-VAL-006`, `LTD-KRN-001`, `LTD-KRN-002`, and `LTD-KRN-003` close here through the compiled inventory; the due-count for every other identifier is zero. [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix) reactivates `LTD-VAL-003` with the added cases `threaded-predecessor-drift`, `gate-subset-selector`, and `unanchored-ratchet-raise`; it closes here again only through this phase's complete gate and a separate retirement entry. The Markdown register is reader-facing only. |
 | `Predecessor` | `genesis` means the explicit non-numbered `GenesisTrust`/`BootstrapRoot`; there is no prior numbered phase and no synthetic Phase -1 result. |
 | `Residue` | Phase-1 toolchain provenance, Phase-2 source closure, every product claim, and every hardware claim remain explicit typed limitations outside this claim. |
-| `Pass criterion` | `qualified-gate-pass` — every required Phase-0 row succeeds in one serial run for the same source and `GenesisTrust` identities, and `accept` records it. |
+| `Pass criterion` | `qualified-gate-pass` — every required Phase-0 row succeeds in one complete qualified run for the same source and `GenesisTrust` identities, and `accept` records it. |
 
 ## Doctrine adopted
 
@@ -422,6 +458,7 @@ criterion. Later verifier and plan changes require fresh ordered reproduction be
 - [`repository_layout_doctrine.md` §1 — classification rule](../documents/engineering/repository_layout_doctrine.md#1-classification-rule) — Haskell behavioral source and the bounded `pb/**` exception.
 - [`validation_frame_doctrine.md` §1 — native Haskell validation](../documents/engineering/validation_frame_doctrine.md#1-native-haskell-is-the-validation-environment) — the finite seed and explicit exclusions.
 - [`testing_spoof_resistance.md` §12 — spoof-resistant evidence](../documents/engineering/testing_spoof_resistance.md#12-spoof-resistant-evidence) — independent expectations and changed-source witnesses.
+- [`testing_failure_iteration.md` §15 — failure-driven iteration](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) — units, rerun plans, and readiness that the runner's reusable helpers implement.
 - [`development_plan_gate_integrity.md` §M.3 — mutants must prove that they changed the subject](development_plan_gate_integrity.md#m3-mutants-must-prove-that-they-changed-the-subject) — runner-generated mutants and the kill ratio.
 
 ## Sprints
@@ -440,7 +477,7 @@ criterion. Later verifier and plan changes require fresh ordered reproduction be
 
 Make the governance surface executable: one frozen set with a baseline, one decision log with a checked entry
 contract, one phase-identity table that resolves every role by capability, and a status frontier that is aware
-of the reserved gap.
+of the contiguous domain.
 
 ### Deliverables
 
@@ -483,8 +520,8 @@ same change that lands it, so the digest rows never lag the bytes they freeze.
 
 ### Objective
 
-Derive every ordinal-bearing check from the compiled phase-identity table so that the reserved gap, the
-fifty-six-row tracker, capability-keyed gate registrations, and Phase 50's predecessor edge are correct
+Derive every ordinal-bearing check from the compiled phase-identity table so that the
+fifty-six-row tracker, capability-keyed gate registrations, and Phase 10's predecessor edge are correct
 without a second ordinal authority. The selected candidate binds its own semantics; later-owned gaps do not
 require implementing later phases before Phase 0.
 
@@ -1015,7 +1052,7 @@ whole-current-postimage anchoring, legacy fallback and every archive/current-clo
 remain requirements of every complete gate and predecessor reproduction. The distinct complete owning
 acceptance recorded under [Phase Status](#phase-status), rather than these components, qualifies the
 reopened binding. [DL-0040](../documents/decision_log.md#dl-0040--qualified-recursive-custody-retires-its-reopened-binding) restores Retired and removes exactly its single active reader row, retaining all four
-canonical cases. This amended source and governance require complete Phase-0 replay before a fresh
+canonical cases. This amended source and governance required complete Phase-0 replay before a fresh
 complete Phase-1 preview and separate acceptance, then the Phase-2 preview and separate acceptance.
 The actual successor gates must still exercise their publication and recursive predecessor paths; this
 Phase-0 pass supplies no later phase result. No prior toolchain or documentation observation supplies
@@ -1130,7 +1167,7 @@ The recorded residues included flag-selected compile-fail twins rendered as flag
 their legal suites; their compilation-failure judgement remains owned by [Phase 3](phase_03_typed_spine.md).
 At that checkpoint the Pulsar client and the fifteen components linking it were held unbuilt pending the
 lazily generated transport input assigned to [Phase 1](phase_01_toolchain_spike.md). The historical toolchain
-records now describe that phase's bounded probes; maintained-fork compilation remains Phase 67's claim,
+records now describe that phase's bounded probes; maintained-fork compilation remains Phase 27's claim,
 not a result of this seed. Packaging defects exposed in never-built stanzas were repaired through declared
 dependencies and listed modules, never as source changes. The following component observations retain their checkpoint scope and
 supply no current Phase-0 acceptance.
@@ -1188,7 +1225,7 @@ green, and its factory refuses readiness. Borrowing the captured proof at the wh
 leaves that snapshot unqualified and reports unexpected scope evidence. Source/analyzer swaps, forged
 reports, duplicate or missing evidence, wrong-owner and reused runs, and teardown are checked. The normal
 runner regression has 449 green assertions. The whole-snapshot source binding remains later-owned, and
-runtime handoff remains owned by Phase 50; neither claim is discharged by these component checks.
+runtime handoff remains owned by Phase 10; neither claim is discharged by these component checks.
 The parked checkers' three separate audit defects and real decision-procedure admission remain owned by
 the [proof-assistant track](later_phases.md#candidate-phase-surgical-proof-assistant-track-emittla-faithfulness--fold-closure).
 
@@ -1238,10 +1275,11 @@ reset that starts the frontier at this phase.
 
 ### Validation
 
-Run `preview phase 00` and require every row green; run `accept --phase 00` and require exactly one phase's
-patch plus the receipt line and one complete archive bundle; delete the scratch cache and require archive
-verification to succeed. Remove the bundle in a negative test and require `replay` to run the gate green and
-publish a new bundle and refreshed digest.
+Run `accept --phase 00` and require every row green, exactly one phase's patch plus the receipt line, and one
+complete archive bundle; a red run is reworked under the
+[failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#153-the-loop) before the
+next `accept`. Delete the scratch cache and require archive verification to succeed. Remove the bundle in a
+negative test and require `replay` to run the gate green and publish a new bundle and refreshed digest.
 
 ### Remaining Work
 
@@ -1258,16 +1296,64 @@ role is the one role whose subjects are validator modules and whose closure is t
 It validates the finite validator seed and requires no product `BinaryFact`; it does not assert that a
 shipped product binary is absent. The specification joins the registry under its capability, and the fenced
 block in this document must equal its compiled rendering. The distinct complete owning acceptance
-recorded under [Phase Status](#phase-status) closes the reopened binding; DL-0040's lifecycle and governance
-amendment requires complete numerical Phase-0 replay before fresh Phase-1 preview and separate acceptance
+recorded under [Phase Status](#phase-status) closed the reopened binding; DL-0040's lifecycle and governance
+amendment required complete numerical Phase-0 replay before fresh Phase-1 preview and separate acceptance
 and then Phase 2. The human's durability action remains the commit.
+
+## Sprint 0.8: Iteration custody and runner helpers ✅
+
+**Status**: Done
+**Implementation**: `src/validation-kernel/Amoebius/Validation/Runner/Matrix.hs`, `src/validation-kernel/Amoebius/Validation/Runner/Iteration.hs`, `src/validation-kernel/Amoebius/Validation/Runner/WarmTree.hs`, `src/validation-kernel/Amoebius/Validation/Authority/Core.hs`, `app/amoebius-validate/Main.hs`, `amoebius.cabal`, `test/runner/Main.hs`, `test/runner/LegacyAudit.hs`, `test/oracle/runner/Main.hs`, and `test/oracle/runner/LegacyAudit.hs`
+**Blocked by**: Sprint 0.7
+**Independent Validation**: Deterministic simulated traces are the bounded executor's positive control: never more units in flight than the width, results in input order under adversarial completion, a throwing unit contained while its siblings finish, admission that never deadlocks, and a fixed table of admitted widths. Rerun plans and readiness carry paired cases: survivors within the kill ratio are ready, a ratio below threshold is not ready, and a stillborn mutant refused off its locus is not ready. Warm-tree sync plans state their exact writes, deletions, retained build products and resets. Threaded replay keeps the unchanged exact-source predecessor check; its first observation is the replay that follows this phase's retirement entry. The custody core never carries a subset selector into a gate, and a ratchet raise is admitted only inside the window the DL-0045 reset opens. Both added `LTD-VAL-003` cases pair a clean observation with the refused one in the owning qualification. Residue: the traces observe no real host capacity, product build or process-tree ceiling.
+**Oracle**: `test/oracle/runner/Main.hs` states the expected traces, rerun plans, readiness verdicts, sync plans, refusals and both added custody pairs from literals and imports no product module.
+**Legacy IDs**: `LTD-VAL-003` — receipt custody, reactivated with `gate-subset-selector` and `unanchored-ratchet-raise`
+**Docs to update**: `documents/engineering/gate_runner_doctrine.md` and `documents/engineering/testing_failure_iteration.md`
+
+### Objective
+
+Give failure-driven iteration its reusable runner helpers and close the custody gaps that the method exposes
+([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix),
+[DL-0048](../documents/decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
+The helpers are validator code inside the kernel budget and build no shipped product module in this sprint.
+The finite seed and its legacy qualifications stay serial.
+
+### Deliverables
+
+- `Amoebius.Validation.Runner.Matrix`: an `io-classes`-polymorphic executor that keeps at most the width of units in flight, dispatches and returns results in input order, and drains rather than cancels.
+- A `Width` under a compiled cap, derived by non-evidential resource admission over processor count, available memory and free disk, never from an argument, environment variable or gate-specification field. Admission is soft scheduling rather than containment; it never waits while no unit runs, and an unavailable probe yields width one.
+- `Amoebius.Validation.Runner.Iteration`: unit keys, kinds and outcomes, the iteration-ledger codec, the rerun planner, and a readiness check that mirrors the gate's own aggregate.
+- `Amoebius.Validation.Runner.WarmTree`: a sync plan and its application, which write changed files with their modes, delete removed files, keep build products, and reset observation and candidate state.
+- Threaded replay in the custody core: ordered gates on unchanged source, each green pass threaded into its successor, and the green prefix published in table order after the fold, with voids from a red or refused phase; `accept` keeps its recursive predecessor re-derivation.
+- Removal of the `--mutant-limit` selector and its custody field, with a per-command option whitelist in `app/amoebius-validate/Main.hs` that refuses unknown options.
+- An anchored kernel ratchet: the minimum count over non-reset receipts issued after the latest reset whose decision is in the compiled raise list, or the absolute budget when none exists; the `kernel-over-ratchet` case of `LTD-KRN-001` uses the same cap.
+- The two added `LTD-VAL-003` cases and the helper controls, each with runner-suite rows and independent oracle rows in the receipt-custody qualification.
+
+### Validation
+
+Run the runner suite and its independent oracle over the simulated traces, rerun plans, readiness pairs, sync
+plans and option refusals, and require every row green. Run the owning `LTD-VAL-003` qualification and require
+every custody, case and helper row green. Then run `accept --phase 00`; a red run is
+reworked under the
+[failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#153-the-loop) through
+these component diagnostics before the next `accept`.
+
+### Remaining Work
+
+None. The complete acceptance on 2026-11-28 issued receipt
+`929cdb5e44e7f9e652691101cacbfe321d6e5c21195bfbee0ed959103977ffeb` after a 48-minute gate. It recorded a kernel
+count of 3,921, which closed the raise window, and qualified the reactivated custody cases and helper controls.
+[DL-0050](../documents/decision_log.md#dl-0050--a-qualified-phase-0-pass-retires-the-reactivated-receipt-custody)
+then restored `LTD-VAL-003` to Retired; its changed governance makes the verifier instruct a Phase-0 replay before
+the Phase-1 gate.
 
 ## Documentation Requirements
 
 **Engineering docs to update when their governed boundary changes:**
 
 - `documents/documentation_standards.md` — only if governed document mechanics change.
-- `documents/engineering/gate_runner_doctrine.md` — only if the runner's vocabulary, refusals, or commands change.
+- `documents/engineering/gate_runner_doctrine.md` — only if the runner's vocabulary, refusals, or commands change; after the complete gate passes, also where the accepted executor, threaded replay, option refusal, or ratchet raise differs from its text.
+- `documents/engineering/testing_failure_iteration.md` — after the complete gate passes, only where the accepted unit keys, rerun plans, or readiness rule differ from the slice.
 - `documents/engineering/repository_layout_doctrine.md` — only if the finite source boundary changes.
 - `documents/engineering/validation_frame_doctrine.md` — only if `GenesisTrust` or the host precondition changes.
 

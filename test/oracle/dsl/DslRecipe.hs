@@ -67,7 +67,7 @@ recipeBoundaryRows directory = do
         , ["registry-port", "localhost:5000/library/ubuntu:24.04"]
         , ["empty", "BaseChannelEmpty"], ["untagged", "BaseChannelMissingTag"]
         , ["port-only", "BaseChannelMissingTag"]
-        , ["digest", "BaseChannelContainsDigest"], ["digest-algorithm", "BaseChannelContainsDigest"]
+        , ["digest", "BaseChannelContainsDigest"], ["digest-algorithm", "BaseChannelContainsDigest"], ["tag-pin", "BaseChannelContainsDigest"]
         , ["space", "BaseChannelInvalidCharacter"], ["quote", "BaseChannelInvalidCharacter"]
         , ["backslash", "BaseChannelInvalidCharacter"]
         , ["catalog-digest", "CatalogBaseChannelInvalid", "ubuntu@sha256:" <> Text.replicate 64 "a"]
@@ -121,14 +121,14 @@ recipeRows directory label owner rke2 lanes = do
       wantedArguments =
         [ [owner, lane, "build", "--file", "images/" <> Text.replace "linux-" "" (Text.replace "/" "-" lane) <> ".Dockerfile", "--tag", tag, "--build-arg", "BASE_IMAGE=" <> parent, "--build-arg", "TARGETARCH=" <> architecture, "."]
         | (lane, tag, parent) <- lanes, let architecture = if "/arm64" `Text.isSuffixOf` lane then "arm64" else "amd64"]
-  docker <- concat <$> mapM (dockerRows directory label rke2) lanes
+  docker <- concat <$> mapM (dockerRows directory label owner rke2) lanes
   present <- doesDirectoryExist (directory </> "images")
   actualFiles <- if present then map Text.pack <$> listDirectory (directory </> "images") else pure []
   let files = [Text.replace "linux-" "" (Text.replace "/" "-" lane) <> ".Dockerfile" | (lane, _, _) <- lanes]
   pure ([expectEqual ("recipe." <> label <> ".steps") wantedRecipe recipe, expectEqual ("bake." <> label <> ".catalog") wantedCatalog catalog, expectEqual ("build-argv." <> label <> ".arguments") wantedArguments arguments, check ("bake." <> label <> ".files") (sort actualFiles == sort files) "missing, duplicate, or unrequired lane recipe"] <> docker)
 
-dockerRows :: FilePath -> Text -> Bool -> (Text, Text, Text) -> IO [Row]
-dockerRows directory label rke2 (lane, tag, parent) = do
+dockerRows :: FilePath -> Text -> Text -> Bool -> (Text, Text, Text) -> IO [Row]
+dockerRows directory label owner rke2 (lane, tag, parent) = do
   let file = Text.replace "linux-" "" (Text.replace "/" "-" lane) <> ".Dockerfile"
       architecture = if "/arm64" `Text.isSuffixOf` lane then "arm64" else "amd64"
       named = "bake." <> label <> "." <> Text.replace "/" "-" lane
@@ -139,7 +139,7 @@ dockerRows directory label rke2 (lane, tag, parent) = do
       built = [("amoebius-jit-build-resolver", "/usr/bin/amoebius"), ("envoy-gateway", "/usr/bin/envoy-gateway"), ("metallb-controller", "/usr/bin/metallb-controller"), ("metallb-speaker", "/usr/bin/metallb-speaker"), ("percona-postgresql-operator", "/usr/bin/percona-postgresql-operator"), ("pgadmin", "/pgadmin4")]
       rke2Url = "https://github.com/rancher/rke2/releases/download/v1.34.1%2Brke2r1/"
   pure
-    [ check (named <> ".target") (exact ("# target: " <> tag) && exact ("ARG BASE_IMAGE=" <> parent) && exact ("ARG TARGETARCH=" <> architecture) && exact "FROM ${BASE_IMAGE} AS amoebius-base") "tag, base, or architecture differs"
+    [ check (named <> ".target") (exact ("# specification: " <> owner) && exact ("# target: " <> tag) && exact ("ARG BASE_IMAGE=" <> parent) && exact ("ARG TARGETARCH=" <> architecture) && exact "FROM ${BASE_IMAGE} AS amoebius-base") "tag, base, or architecture differs"
     , check (named <> ".built") (all (\(name, target) -> exact ("COPY --link out/${TARGETARCH}/" <> name <> " " <> target)) built) "a source-built binary is missing or duplicated"
     , check (named <> ".rke2") (if rke2 then all (`Text.isInfixOf` text) [rke2Url <> "rke2.linux-amd64.tar.gz", rke2Url <> "rke2.linux-arm64.tar.gz", rke2Url <> "sha256sum-amd64.txt", rke2Url <> "sha256sum-arm64.txt", "\"*/rke2\" > /usr/local/bin/rke2"] else not (rke2Url `Text.isInfixOf` text)) "rke2 step differs from the engine requirement"
     , check (named <> ".registry-excluded") (not (any (`Text.isInfixOf` text) ["docker-registry=", "/usr/bin/docker-registry"])) "the Registry provider was baked into the base"

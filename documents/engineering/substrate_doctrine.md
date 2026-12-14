@@ -19,7 +19,7 @@ does not own the cluster engine that runs on it, owned by
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_57_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/apple_metal_headless_builds.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/host_cluster_comms_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/network_fabric_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_node_inventory.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/vault_pki_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_techniques.md, documents/illegal_state/illegal_state_topology.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_17_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/apple_metal_headless_builds.md, documents/engineering/bootstrap_sequence_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/host_cluster_comms_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/network_fabric_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/resource_capacity_doctrine.md, documents/engineering/resource_capacity_folds.md, documents/engineering/resource_capacity_sources.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_node_inventory.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/vault_pki_doctrine.md, documents/glossary.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_techniques.md, documents/illegal_state/illegal_state_topology.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -357,7 +357,7 @@ flowchart TD
   classDef refuse   fill:#f8d6d6,stroke:#b23636,color:#5c1414,stroke-width:2px
 ```
 
-*Phase-51 implementation boundary, owed by [Phase 51](../../DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md). `Amoebius.Host.Ensure.installAndVerify` is to implement this probe/decision/refuse shape, and `Amoebius.Host.Context.ensureRequiredTools` is to be its production caller. The phase gate remains the authority for whether that implementation is validated.*
+*Phase-11 implementation boundary, owed by [Phase 11](../../DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md). `Amoebius.Host.Ensure.installAndVerify` is to implement this probe/decision/refuse shape, and `Amoebius.Host.Context.ensureRequiredTools` is to be its production caller. The phase gate remains the authority for whether that implementation is validated.*
 
 ### The exact boundary of the no-`PATH` rule
 
@@ -365,36 +365,36 @@ The rule governs **the host invocation surface**, and only that surface. When am
 boundary — running a subcommand of itself inside a VM or container ([§4](#4-virtualized-substrates-synthesizing-a-linux-host-where-the-host-is-not-linux); the composition lift owned by [daemon_topology_doctrine.md](./daemon_topology_doctrine.md)) — only the **outermost** host tool is
 resolved to an absolute path; every **nested** tool is the guest's *own* bare name run against the guest's
 own `PATH`, which is legitimate because it is that guest's environment, not the host's
-(`Amoebius.Host.Lift.liftArgv`, owed by [Phase 51](../../DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md)). The invariant is "amoebius never resolves a tool against the *host's*
+(`Amoebius.Host.Lift.liftArgv`, owed by [Phase 11](../../DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md)). The invariant is "amoebius never resolves a tool against the *host's*
 `PATH`," not "no `PATH` exists anywhere in the universe."
 
 > **Honesty.** The structural enforcement above is now amoebius-owned: `AbsExe` hides its constructor,
 > `HostTool` is closed, `candidates` is total and substrate-indexed, and `runTool` accepts only `AbsExe`.
-> `candidatesWithin` projects the same table beneath a fresh fake-host root for Phase 51. Real
+> `candidatesWithin` projects the same table beneath a fresh fake-host root for Phase 11. Real
 > package-manager prefix/permission fidelity remains deliberately unverified until the native host phases;
 > the gate proves the algebra and its fake boundary, not `brew`, `winget`, or `apt` behavior on hardware.
 >
 > The algebra is specified as follows and is owed by
-> [Phase 51](../../DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md): an install step is a typed `Performer` plus an argument vector in which a
+> [Phase 11](../../DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md): an install step is a typed `Performer` plus an argument vector in which a
 > version is a requirement reference rather than a literal, so a pin has one home; `HostTool` carries the
 > container engine, so it is ensured through the one closed enum instead of resolved beside it; a
 > reconciler is a row whose applicability column is the single statement of its set, with the diagnostic
 > rendered from that column; and the driver re-resolves after every step and verifies with the predicate
 > it probed with. `Context` reaches that driver before admitting bootstrap.
 >
-> `Amoebius.Host.LinuxEngine` is specified as the Phase-52 native Linux boundary, owed by
-> [Phase 52](../../DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md). It is specified to record separately
+> `Amoebius.Host.LinuxEngine` is specified as the Phase-12 native Linux boundary, owed by
+> [Phase 12](../../DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md). It is specified to record separately
 > durable Docker-group membership, current-process and future-session unelevated daemon access, native
 > architecture agreement, the run-local smoke-image result, and a freshly observed zero-mutation second
 > pass. The acquired supervisor owns the pristine Incus guest and external observations; the tracker records
 > whether that complete gate has passed. Native Apple and Windows provider/permission behavior remains
-> UNVERIFIED and belongs to Phases 53–54.
+> UNVERIFIED and belongs to Phases 13–14.
 
-**Phase-67 code generation.** The retired `amoebius-pulsar/Setup.hs` resolved `protoc` and
+**Phase-27 code generation.** The retired `amoebius-pulsar/Setup.hs` resolved `protoc` and
 `proto-lens-protoc` by absolute path and gave `proto-lens-setup` a closed search domain — never the ambient
 host `PATH`, so no unrelated executable could shadow code generation. It went with the package split, because
 [§2.1](./repository_layout_doctrine.md#21-when-a-unit-warrants-its-own-build-package) admits no ground for a
-package that exists only to carry a `Setup.hs`. Phase 67 re-establishes the same invariant against
+package that exists only to carry a `Setup.hs`. Phase 27 re-establishes the same invariant against
 `.build/proto/**`; the generated modules stay build artifacts either way.
 
 ---
@@ -413,7 +413,7 @@ synthesizes an operating system, never an instruction set.
 |----------------|-------------|---------------------|--------------------------|
 | **apple** | **Colima** (`colima`) or **Lima** (`limactl`), by workload ([§4.1](#41-colima-and-lima-on-apple-the-provider-follows-the-workload)) | An Ubuntu-24.04 `linux-cpu/arm64` VM, carrying a Docker endpoint under Colima | `hostbootstrap`'s Colima and Lima ensure modules |
 | **windows** | **WSL2** | An Ubuntu-24.04 `linux-cpu/amd64` distro | `hostbootstrap`'s WSL2 ensure module |
-| **linux-cpu** / **linux-cuda** | **Incus** | An Ubuntu-24.04 `linux-cpu` VM at the parent's natural architecture; CUDA devices are absent unless a different specialized gate explicitly requests passthrough | `Amoebius.Validation.LinuxEngineBringupRun` for the pristine Phase-52 guest boundary |
+| **linux-cpu** / **linux-cuda** | **Incus** | An Ubuntu-24.04 `linux-cpu` VM at the parent's natural architecture; CUDA devices are absent unless a different specialized gate explicitly requests passthrough | `Amoebius.Validation.LinuxEngineBringupRun` for the pristine Phase-12 guest boundary |
 
 The fourth column names a **reference implementation**, never a dependency: amoebius links none of those
 modules and re-derives the shape under its own obligations
@@ -438,7 +438,7 @@ require pure catalog observations and no hardware discovery.
 
 **Target provider transitions — NOT VALIDATED.** Total wildcard-free substrate/frame/engine transition
 relations and observation-only transition witnesses remain owed to their numerically owned Haskell
-contracts. Apple and Windows provider realization remains **UNVERIFIED**. Phase 52 owns only the scoped
+contracts. Apple and Windows provider realization remains **UNVERIFIED**. Phase 12 owns only the scoped
 Incus/Linux row and its live observations; its status, like every other phase's, lives only in the
 [tracker](../../DEVELOPMENT_PLAN/README.md). The cross-substrate frame boundary remains UNVERIFIED until its
 later owners close the other rows.
@@ -524,7 +524,7 @@ a host worker*.
 > **Honesty.** Lima, WSL2, and Incus are implemented VM providers in the `hostbootstrap` seed. The headless,
 > on-host Apple build/run shape is **proven in the sibling jitML project** (its implemented fixed-Metal-bridge
 > path) and the sibling `infernix` library **removed** its own legacy Tart path in favour of it — that is
-> sibling evidence for physical Metal. Phase 89 owns the future Lima/brew plan, private disk/capacity fold,
+> sibling evidence for physical Metal. Phase 49 owns the future Lima/brew plan, private disk/capacity fold,
 > and headless bridge/build/lifecycle contracts, but is **NOT VALIDATED**. A Linux `x86_64` scoped gate cannot
 > establish live Apple/Lima/brew or Metal behavior. Under [§1.1](#11-the-natural-architecture-rule) it cannot close them
 > later either: an `apple` claim is provable only on Apple Silicon, whose natural architecture is `arm64`.
@@ -638,27 +638,28 @@ target installation contract. A running invocation cannot update itself: doing s
 provenance unanswerable.
 
 Observed implementation: The [Phase 2](../../DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md) gate qualifies the tracked
-`pb/**` source boundary, including the SHA-256 identity of `pb/__main__.py`; its accepted observation and
+`pb/**` source boundary, including the SHA-256 identity of its single bootstrap source file
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)); its accepted observation and
 current-reuse requirements are recorded by [DL-0043](../decision_log.md#dl-0043--reconcile-phase-2-source-boundary-requirements-with-its-acceptance) [GateSpec:repository_layout_conformance]. This source admission must
 not establish runtime handoff behavior or become a compiler admission pin.
 
-Runtime identity, unchanged argv and exec replacement remain owed by the [bootstrap handoff](../../DEVELOPMENT_PLAN/phase_50_host_assert_cli.md).
+Runtime identity, unchanged argv and exec replacement remain owed by the [bootstrap handoff](../../DEVELOPMENT_PLAN/phase_10_host_assert_cli.md).
 
 Every phase through the DSL barrier (Phase 9) invokes the source-bound
-verifier directly and cannot use `pb` as evidence. [Phase 50](../../DEVELOPMENT_PLAN/phase_50_host_assert_cli.md) alone
+verifier directly and cannot use `pb` as evidence. [Phase 10](../../DEVELOPMENT_PLAN/phase_10_host_assert_cli.md) alone
 owns runtime adapter effects, executable identity, unchanged argv, exec replacement, and exit propagation for
 the already-bounded handoff. The [tracker](../../DEVELOPMENT_PLAN/README.md) is the sole status authority for
 those phases.
 
-Phase 65 owns the Haskell command-mode administrative client —
+Phase 25 owns the Haskell command-mode administrative client —
 node-local Vault init/unseal plus desired-spec update and KV CRUD against the control-plane daemon. Both phases
 are **NOT VALIDATED**. This does not change the universal baseline: every hardware substrate can always run
 `linux-cpu` at its own natural architecture ([§1.1](#11-the-natural-architecture-rule)), and a pristine Linux
 host uses Incus on Linux/Linux-CUDA, Lima on Apple, or WSL2 on Windows.
 
-The Phase-76 provider-parent target follows the same rule: its eventual contract must resolve the provider
+The Phase-36 provider-parent target follows the same rule: its eventual contract must resolve the provider
 engine and plugin by absolute path, independently observe an empty child environment, and reject `PATH`,
-`PULUMI_*`, and `AWS_*` authority. Phase 76 is **NOT VALIDATED**; former invalid-identity traces cannot
+`PULUMI_*`, and `AWS_*` authority. Phase 36 is **NOT VALIDATED**; former invalid-identity traces cannot
 establish provider execution. This does not alter the
 universal route: every hardware substrate can always run the linux-cpu parent at its own natural
 architecture, with pristine Linux supplied by Incus on Linux/Linux-CUDA, Lima on Apple, or WSL2 on Windows.
@@ -760,13 +761,13 @@ every inbound link already names.
 
 This document is normative substrate doctrine only. Delivery sequencing, completion status, and validation
 gates are owned by [../../DEVELOPMENT_PLAN/README.md](../../DEVELOPMENT_PLAN/README.md): substrate detection
-and the `bootstrap` contract land in **Phase 55** (`linux-cpu`); host compute daemons, the Lima/WSL2
-providers, and the headless Apple-Metal fixed-bridge contracts land in **Phase 89** (`apple`; physical Apple
+and the `bootstrap` contract land in **Phase 15** (`linux-cpu`); host compute daemons, the Lima/WSL2
+providers, and the headless Apple-Metal fixed-bridge contracts land in **Phase 49** (`apple`; physical Apple
 surfaces remain UNVERIFIED after its scoped Linux-host gate); the in-cluster CUDA path is exercised in
-**Phase 93** (`linux-cuda`). This doc never maintains a competing status ledger; it states the target shape
+**Phase 53** (`linux-cuda`). This doc never maintains a competing status ledger; it states the target shape
 and links back for status, per [documentation_standards.md §6](../documentation_standards.md#6-honesty-the-proventestedassumed-discipline).
 
-Phase 80 must eventually validate deterministic recomputation and Tier-1 executable-engine cache reuse on its
+Phase 40 must eventually validate deterministic recomputation and Tier-1 executable-engine cache reuse on its
 declared `linux-cpu` platform; it is currently **NOT VALIDATED**. Its bounded target cannot establish
 cross-substrate bit equality, cross-node reuse, production llama.cpp inference, or CUDA/Metal cache behavior.
 Those exclusions do not narrow the target platform model: every hardware substrate can run `linux-cpu` at its
@@ -805,9 +806,9 @@ calculus — which frames exist on which hardware, and which engine each frame p
 The calculus is specified to be realised as pure values with the layer set closed at three members, the
 relation total over all nine ordered pairs with no fallback arm, a witness per transition that only an
 observation produces, and composition as the type equation above. It is owed by
-[Phase 51](../../DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md) as a library dependency of the host-ensure
+[Phase 11](../../DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md) as a library dependency of the host-ensure
 kernel; the live observation that produces a witness is owned by the hardware phases from
-[Phase 52](../../DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md) onward. Status lives only in the
+[Phase 12](../../DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md) onward. Status lives only in the
 [tracker](../../DEVELOPMENT_PLAN/README.md).
 
 ---

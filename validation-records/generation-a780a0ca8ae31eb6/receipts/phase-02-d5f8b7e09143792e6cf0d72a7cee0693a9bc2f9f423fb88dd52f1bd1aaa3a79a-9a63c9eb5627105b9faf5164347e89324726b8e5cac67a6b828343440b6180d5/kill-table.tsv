@@ -1,0 +1,41 @@
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:69	constant-flip	9283fc10ed51->bfe739edb7c7	killed@path-set,finding-set,tool-source.tracked-python-gate.positive
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:125	branch-swap	ab336a928a84->1a3b6d692648	killed@finding-set,compiler-instance-external-contract-control,compiler-derived-class-member-control
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:46	constant-flip	4f7b716ad3c2->69049941969e	killed@finding-set,bootstrap-call-sites,bootstrap-effect-sites
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:105	constant-flip	1dccba5c5007->c11b47a52f47	survived
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:1202	constant-flip	325e8fa988f8->36e549cd6db0	killed@case:graph.alias-external-interface
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:35	list-truncation	7c70bbdb4ab3->207af0f190f2	stillborn:compiler refusal at src/internal-source-text/Amoebius/Internal/SourceText/Lexica
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:190	constant-flip	9283fc10ed51->2b2d3a1e896c	killed@runtime-identity.stale-ordinal.negative,runtime-identity.copied-ordinal.negative,runtime-identity.phase-named-runtime.negative
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:269	constant-flip	ab336a928a84->f70fddda40ec	survived
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:81	constant-flip	4f7b716ad3c2->8dcb6d04d669	killed@bootstrap-source.control.inventory
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:112	constant-flip	1dccba5c5007->9220b2ac26aa	killed@ignore-context.product-examples
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:2147	constant-flip	325e8fa988f8->eeef276294f1	killed@finding-set,consumer-rows,challenge-finding:syntax
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:127	constant-flip	7c70bbdb4ab3->cd6a7701222e	killed@lexical.discovery,lexical.duplicate.native.source,lexical.duplicate.native.queries
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:235	constant-flip	9283fc10ed51->3bb0a49ae422	killed@ignore-context.control.inventory
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:284	branch-swap	ab336a928a84->356b004ffed9	survived
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:113	branch-swap	4f7b716ad3c2->cbf434d3f624	killed@bootstrap-call-sites,bootstrap-effect-sites,bootstrap-source.bootstrap-byte-changed.positive
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:115	constant-flip	1dccba5c5007->58e631422d9b	killed@challenge-finding:ordinal
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:2225	constant-flip	325e8fa988f8->9776a71e9080	survived
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:164	list-truncation	7c70bbdb4ab3->070e8aa76623	killed@finding-set,compiler-parsed-source-set,compiler-import-control
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:249	branch-swap	9283fc10ed51->eea85ecf3130	killed@ignore-context.control.inventory
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:430	constant-flip	ab336a928a84->f649383940d0	survived
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:214	constant-flip	4f7b716ad3c2->6bd61f29638e	survived
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:200	constant-flip	1dccba5c5007->f074d4fcbdd0	killed@path-set,finding-set,compiler-parsed-source-set
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:2345	constant-flip	325e8fa988f8->7d6b233fed67	survived
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:259	list-truncation	7c70bbdb4ab3->f495fd63e49e	stillborn:compiler refusal at src/internal-source-text/Amoebius/Internal/SourceText/Lexica
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:302	constant-flip	9283fc10ed51->87e4a531756a	killed@runtime-identity.stale-ordinal.negative
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:513	constant-flip	ab336a928a84->118f9bc28819	killed@finding-set,compiler-instance-external-contract-control,compiler-derived-class-member-control
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:253	constant-flip	4f7b716ad3c2->28d427d19c97	killed@finding-set,bootstrap-call-sites,bootstrap-effect-sites
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:221	constant-flip	1dccba5c5007->a9f052fdc7ee	killed@source-graph.control.inventory
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:2809	branch-swap	325e8fa988f8->8c5bfe485841	survived
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:331	constant-flip	7c70bbdb4ab3->0c9ec515f3fe	killed@finding-set,static-text.literal.observations,static-text.append.observations
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:327	list-truncation	9283fc10ed51->0ce48eb4b01c	killed@case:positive.archive,case:positive.void
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:676	branch-swap	ab336a928a84->944da2131100	killed@compiler-instance-external-contract-control,compiler-derived-class-member-control,compiler-standalone-deriving-member-control
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:269	constant-flip	4f7b716ad3c2->fc8613ad5744	killed@finding-set,bootstrap-call-sites,bootstrap-effect-sites
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:226	constant-flip	1dccba5c5007->85919d69b684	killed@source-graph.mode-changed.negative
+Amoebius.Layout.SourceGraph	src/Amoebius/Layout/SourceGraph.hs:3052	list-truncation	325e8fa988f8->a1427cb99407	killed@compiler-quotation-controls
+Amoebius.Internal.SourceText.Lexical	src/internal-source-text/Amoebius/Internal/SourceText/Lexical.hs:334	list-truncation	7c70bbdb4ab3->36db53c6b9fa	stillborn:compiler refusal at src/internal-source-text/Amoebius/Internal/SourceText/Lexica
+Amoebius.Layout.Classify	src/Amoebius/Layout/Classify.hs:350	constant-flip	9283fc10ed51->850bd12d7117	killed@case:positive.archive
+Amoebius.Layout.PackageMap	src/Amoebius/Layout/PackageMap.hs:686	constant-flip	ab336a928a84->de8cc2792d51	killed@finding-set,compiler-instance-external-contract-control,compiler-derived-class-member-control
+Amoebius.Layout.PbGrammar	src/Amoebius/Layout/PbGrammar.hs:357	constant-flip	4f7b716ad3c2->050e842b8de7	survived
+Amoebius.Layout.Report	src/Amoebius/Layout/Report.hs:234	constant-flip	1dccba5c5007->a487ddfee58c	killed@source-graph.path-omitted.positive,source-graph.path-omitted.negative,source-graph.mode-changed.positive
+summary	killed=28	viable=37	stillborn=3

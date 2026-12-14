@@ -24,7 +24,7 @@ bakeCatalog recipe = BakeCatalog
   { architectureConcurrency = 1, stageConcurrency = 1
   , scratchBacking = "base-image-registry-build-scratch", scratchCapacityBytes = 34359738368
   , cacheBacking = "base-image-registry-build-cache", cacheCapacityBytes = 21474836480
-  , baseImage = "ubuntu:24.04", acquisitionTools = recipeAcquisitionTools
+  , baseImage = laneParent (V.LinuxCpuAt V.Amd64), acquisitionTools = recipeAcquisitionTools
   , runtimeEnvironment = recipeRuntimeEnvironment, stages = recipeStages recipe
   , forbiddenPayloads = recipeForbiddenPayloads
   }

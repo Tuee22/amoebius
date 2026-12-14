@@ -1,0 +1,6 @@
+green	True
+spec-digest	15fd0952a1b0e7660586c9f63764be0710c56279ef74683862f9fd4746ea9301
+chain	6014d1e44cea69e1432be6649c5608837a368ec6966e0a14604973f5bd18c9ff
+reproducible-core	8eceb85a1a2739fc0b44f51d2e9f361a9899127e08c1ab3e913bb9dfcca3296b
+capability	typed_spine
+claim	From one operator-authored Dhall specification the shipped render-examples, compile, and apply commands freeze, decode, lower, plan, provision, render, chain, dry-run, and apply it through a separate fake kubectl process image. The runner rewrites the rendered example after the run starts, planting a nonce in the authored names and changing the replica count, and recovers the nonce from every stage artefact. The independent oracle judges every stage artefact of the corpus examples and of that run from literals, the fake's per-step stdin bytes concatenate to the compile output, and every refusal is observed at its exact tag and stage. Witness-driven rendering, capacity over application workloads beyond fit, substrates other than kind on one host, extensions, children, and the UI language are excluded.

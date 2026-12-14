@@ -63,7 +63,7 @@ and other entry-specific residues remain with their delivery owners. Status and 
 
 ### 3.91 An unauthenticated route whose scope comes from the request
 
-**Delivery-owner:** `Phase 70`
+**Delivery-owner:** `Phase 30`
 
 **Case-family:** `security`
 
@@ -262,7 +262,7 @@ accept a caller-supplied key, and share one idempotency table across scopes with
 
 ### 3.96 A scope column that admits null
 
-**Delivery-owner:** `Phase-66`
+**Delivery-owner:** `Phase-26`
 
 **Case-family:** `security`
 

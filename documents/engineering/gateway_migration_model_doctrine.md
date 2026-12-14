@@ -14,7 +14,7 @@ model-as-data machinery it is expressed in, owned by
 
 **Status**: Authoritative source
 **Supersedes**: documents/engineering/gateway_migration_model_doctrine.md
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gateway_migration_doctrine.md, documents/engineering/testing_doctrine.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_techniques.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/chaos_failover_worked_examples.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gateway_migration_doctrine.md, documents/engineering/testing_doctrine.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_techniques.md
 **Generated sections**: none
 
 </details>
@@ -150,7 +150,7 @@ Both instruments read the **same** `Model`:
 
 - **Simulate (io-sim).** The lifted pure decision core is driven by `io-classes`/`IOSimPOR`'s deterministic,
   partial-order-reduced scheduler against adversarial interleavings, asserting the same safety predicates the
-  invariants name. This is the design-schedule check for both branches. The Phase 75 gate must bound schedule
+  invariants name. This is the design-schedule check for both branches. The Phase 35 gate must bound schedule
   exploration at 20 and check the correct model plus all five invariant mutants; this targets tested-for-design strength,
   not the later Register-2.5 daemon simulation.
 - **Prove (TLC).** `emitTLA` renders the `Model` to a spec TLC model-checks exhaustively at a bounded scope,
@@ -165,8 +165,8 @@ Both are Register-1, in-process, needing no cluster ([gate_runner_doctrine.md](.
 A validated model is green in both, and both go red under a seeded mutation (a transition that drops the fence,
 or decommissions before drain-complete).
 
-**Phase 75 target instance — NOT VALIDATED.** The
-[Phase 75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md) must make explorer and TLC agree on
+**Phase 35 target instance — NOT VALIDATED.** The
+[Phase 35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md) must make explorer and TLC agree on
 the exact 53-state set; the five safety invariants and three liveness properties must hold, every fairness
 removal must be red, and each named safety mutant must violate exactly its expected invariant. Generated
 TLA+/CFG bytes remain transient; a twelve-row semantic renderer oracle and two meaning-changing renderer
@@ -275,9 +275,9 @@ Per [documentation_standards.md §6](../documentation_standards.md#6-honesty-the
   Register 3 is owned by the later live-drill phase. Until those gates pass, runtime fidelity is
   **UNVERIFIED**: qualified explorer/TLC/IOSimPOR agreement would establish only its bounded model and tested
   correspondence claims. It would not show
-  that a local authoritative DNS server is Route53 or that a single-host pause reproduces WAN physics. Owed by [Phase 75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md).
+  that a local authoritative DNS server is Route53 or that a single-host pause reproduces WAN physics. Owed by [Phase 35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md).
 
-**Target source boundary.** Phase 75's production model is to be `Amoebius.Formal.GatewayMigration`; its
+**Target source boundary.** Phase 35's production model is to be `Amoebius.Formal.GatewayMigration`; its
 per-spec cutoff `Amoebius.Multicluster.StructuralFit`. A separately authored Haskell oracle fixes constants,
 actions, obligations, renderer facts, cutoff cases, and cutoff-deletion expectations. The gate runner invokes
 Cabal serially and offline, supplies version-compatible Java and TLA+ tools as explicit read-only inputs,
@@ -285,14 +285,14 @@ records their versions and observations without toolchain byte-pin admission, an
 TLA/CFG/DOT/log/result product to a fresh run root beneath `.build/runs/**`; generated mutants change
 production ownership, cutoff, and fairness loci. Tracked Python gates and serialized behavioral expectations
 are not part of this boundary. Owed by [Phase
-75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md).
+35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md).
 
 ---
 
 ## 7. Planning ownership
 
-This document is normative model doctrine only. Phase 75 owns the target `Model`, io-sim harness, and
-`emitTLA` model-check. Phase 75 owns the trace validator, full modeled-action coverage, and live
+This document is normative model doctrine only. Phase 35 owns the target `Model`, io-sim harness, and
+`emitTLA` model-check. Phase 35 owns the trace validator, full modeled-action coverage, and live
 Planned/Failover drills. Its external journal must show zero Planned loss under positive lag and a fenced
 Failover inside the declared RTO. The data-loss bound remains assumed-and-monitored; Route53, real WAN, and physically independent
 child brokers remain UNVERIFIED. Phase order, status, and gates live only in

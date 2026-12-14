@@ -12,7 +12,7 @@ This slice owns the phase model. [`README.md`](README.md) is the sole current-st
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/phase_51_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_52_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_54_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_57_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_62_platform_backbone.md, DEVELOPMENT_PLAN/phase_63_platform_services_2.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_69_content_store_workflow.md, DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_72_ui_program_release.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_77_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_81_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_83_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_84_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_90_test_topology_live.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_92_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_94_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_95_webapp_rederivation.md, DEVELOPMENT_PLAN/substrates.md, documents/decision_log.md, documents/engineering/formal_model_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/phase_11_host_ensure_kernel.md, DEVELOPMENT_PLAN/phase_12_linux_engine_bringup.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_14_windows_engine_bringup.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_17_complementary_arch_child.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_22_platform_backbone.md, DEVELOPMENT_PLAN/phase_23_platform_services_2.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_29_content_store_workflow.md, DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_32_ui_program_release.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_37_provider_child_bringup.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_41_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_43_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_44_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_50_test_topology_live.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_52_infernix_ui_rederivation.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/phase_54_jitml_ui_rederivation.md, DEVELOPMENT_PLAN/phase_55_webapp_rederivation.md, DEVELOPMENT_PLAN/substrates.md, documents/decision_log.md, documents/engineering/formal_model_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md
 **Generated sections**: none
 
 </details>
@@ -48,8 +48,8 @@ prerequisites belong in prose, not additional status categories.
 The generation-2 reset
 ([DL-0007](../documents/decision_log.md#dl-0007--certification-generation-2-replaces-the-validation-kernel),
 [DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice)) withdraws all
-generation-1 certifications. Phase 0 becomes Active; Phases 1–9 and 50–95 become Blocked; ordinals 10–49 are a
-reserved gap. Phases 50–95 keep their ordinals and implementation remains available for repair. The
+generation-1 certifications. Phase 0 becomes Active; every later phase becomes Blocked, and implementation
+remains available for repair. The
 generation-2 authority must be enforced by Haskell as specified in
 [gate integrity §M.0](development_plan_gate_integrity.md#m0-accepted-baseline-and-certification-generation).
 This documentation reset does not implement that authority or establish a gate pass.
@@ -93,7 +93,7 @@ The recorded status surface is one contiguous frontier in table order. Before ca
 phase before N in the tracker is Done, Phase N is Active — NOT VALIDATED, and every later phase is Blocked —
 NOT VALIDATED. Every sprint of a Done phase is Done; Sprint N.1 is Active at the frontier and its later sprints
 are Blocked. A Phase-N pass advances the frontier one row: Phase N and all of its sprints become Done, while
-the next row and its first sprint become Active when a successor exists; the reserved gap is not a row. At the
+the next row and its first sprint become Active when a successor exists. At the
 upper bound every phase and sprint is Done. A missing Done predecessor, two Active phases, a Done gap, or
 tracker/phase/sprint disagreement refuses validation.
 The same projection rules apply after reopening an affected claim. Compatible historical receipts may
@@ -104,12 +104,13 @@ applicability.
 
 ## E. One canonical phase model
 
-- The current numbered plan is the closed domain `0..9 ∪ 50..95`. Ordinals `10..49` are reserved: no file,
-  no tracker row, no receipt. Fractional identifiers and identifiers above 95 are prohibited, and the reserved
-  gap is occupiable only by a new decision-log entry and a new certification generation
-  ([DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice)).
+- The current numbered plan is the closed, contiguous domain `0..55`. Fractional identifiers and identifiers
+  above 55 are prohibited, and extending the domain takes a new decision-log entry and a new certification
+  generation ([DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice)).
+  Earlier entries cite the numbers in force when they were written; [DL-0052](../documents/decision_log.md#dl-0052--the-plan-ordinals-become-sequential)
+  records the map from the former hardware-phase numbers 50 through 95 to 10 through 55.
 - The gates are considered strictly in table order. Except Phase 0, each candidate binds the gate-pass result
-  of the previous tracker row, so Phase 50's predecessor is Phase 9. A phase may rely on additional earlier
+  of the previous tracker row, so Phase 10's predecessor is Phase 9. A phase may rely on additional earlier
   capabilities, but those belong in its typed contract or explanatory prose; the structural `Depends on` field
   contains only the exact immediate predecessor and may not skip or append another dependency.
 - A sprint belongs to exactly one phase and names only earlier-or-same-phase blockers.
@@ -142,9 +143,9 @@ GenesisTrust (non-numbered root)
   → Phase 3 the typed spine: one spec to fake-applied bytes
   → Phases 4–8 breadth over the same growing corpus
   → DSL_BARRIER (Phase 9): the union corpus through the shipped binary
-  → BOOTSTRAP_HANDOFF (Phase 50): bounded pb handoff
-  → HOST_ENSURE (Phase 51): fake-boundary Haskell host ensure
-  → FIRST_HARDWARE (Phase 52): first hardware bring-up
+  → BOOTSTRAP_HANDOFF (Phase 10): bounded pb handoff
+  → HOST_ENSURE (Phase 11): fake-boundary Haskell host ensure
+  → FIRST_HARDWARE (Phase 12): first hardware bring-up
   → live platform and domain instances
 ```
 
@@ -155,7 +156,7 @@ The DSL barrier is not satisfied by replaying earlier exit codes or by a hand-bu
 `SpineFact`: an operator-authored specification, rewritten by the runner after the run starts, reaches
 fake-applied bytes through the shipped `amoebius` binary, and the applied digest equals the render digest.
 Each production stage consumes the preceding stage's typed output, and Phase N's corpus contains Phase N−1's.
-Phase 50 and every later phase remain blocked until that barrier gate passes, and every hardware gate binds
+Phase 10 and every later phase remain blocked until that barrier gate passes, and every hardware gate binds
 the barrier receipt and runs a corpus example through its own subject. This ordering prevents a working
 container engine, GPU, cluster, or cloud resource from being used as proxy evidence that the DSL is sound.
 
@@ -163,12 +164,12 @@ container engine, GPU, cluster, or cloud resource from being used as proxy evide
 Phase-2-owned `LTD-SRC-008`, to be zero. Phase 0 first requires a scoped `SourcePb` zero for its captured
 bootstrap source without retiring that binding. The sole remaining non-Haskell behavioral source is the `pb/**`
 Python pinned by its SHA-256 as minimal platform discrimination, contained toolchain establishment,
-source-bound build, and opaque exec handoff. Phase 50 validates that already-bounded runtime behavior and owns
-no source-migration binding. Phase 51 validates the Haskell host-ensure kernel against fake boundaries with
-`Substrate: none`; it performs no hardware-specific or live validation. Phase 52 is the first hardware-bearing
+source-bound build, and opaque exec handoff. Phase 10 validates that already-bounded runtime behavior and owns
+no source-migration binding. Phase 11 validates the Haskell host-ensure kernel against fake boundaries with
+`Substrate: none`; it performs no hardware-specific or live validation. Phase 12 is the first hardware-bearing
 validation phase. These roles are fixed and resolve through the compiled phase-identity table under
 [DL-0008](../documents/decision_log.md#dl-0008--plan-re-sequence-into-a-vertical-slice): `DSL_BARRIER` is
-Phase 9, `BOOTSTRAP_HANDOFF` is Phase 50, `HOST_ENSURE` is Phase 51, and `FIRST_HARDWARE` is Phase 52.
+Phase 9, `BOOTSTRAP_HANDOFF` is Phase 10, `HOST_ENSURE` is Phase 11, and `FIRST_HARDWARE` is Phase 12.
 
 ---
 
@@ -227,11 +228,11 @@ Unknown impact fails closed under [gate integrity §M.6](development_plan_gate_i
 ## L. One-substrate discipline
 
 `Substrate: none` means the claim is decidable without hardware-specific or live infrastructure. It does not
-mean “validated inside a container.” Before the Phase-50 gate passes, a pure candidate invokes the exact
+mean “validated inside a container.” Before the Phase-10 gate passes, a pure candidate invokes the exact
 source-bound Haskell binary directly. Phase 0 assumes the semantic correctness of version-compatible native GHCup and GHC. Phase 1 checks
 those versions and retained probes; neither requires toolchain byte pins, archive/signature files, a fixed
 OS or CPU architecture, devices, or privileged host facilities
-([DL-0025](../documents/decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier)). After the Phase-50 gate passes, later pure work may use that bounded handoff.
+([DL-0025](../documents/decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier)). After the Phase-10 gate passes, later pure work may use that bounded handoff.
 Either route precedes every image, container-engine, registry, cluster, GPU, or cloud phase.
 
 A phase that requires a real substrate declares exactly one of `apple`, `linux-cpu`, `linux-cuda`, or
@@ -245,10 +246,10 @@ architecture as an observation and the managed resources under its Resource-prov
 
 The sequencing rules are strict:
 
-1. Phase 0 declares no behavioural register; Phases 1 through 51 use Register 1 or 2 and `Substrate: none`.
-   No phase through Phase 51 may perform hardware-specific or live validation. Phase 52 is the first phase
+1. Phase 0 declares no behavioural register; Phases 1 through 11 use Register 1 or 2 and `Substrate: none`.
+   No phase through Phase 11 may perform hardware-specific or live validation. Phase 12 is the first phase
    permitted to do so.
-2. The full DSL pipeline passes its gate before the Phase-51 fake-host takeover or Phase-52 hardware
+2. The full DSL pipeline passes its gate before the Phase-11 fake-host takeover or Phase-12 hardware
    bring-up can be validation work.
 3. Hardware-specific checks begin only in their numerically owned phase after all predecessor gates pass.
 4. A live phase may run supporting pure, fake, or simulated checks, but its final claim remains Register 3 on
@@ -286,8 +287,11 @@ or an explicit `reset` before later gates may advance
    phase; the frontier moves no higher than that owning phase, and a reset with no product gap is refused
    while any `LTD-DSL-*` row is open.
 
-Reopening, qualification, and previewing are agent work within accepted scope and need no intermediate
-confirmation. The reset itself, and every status transition it or a pass implies, is written only by the
+Reopening, qualification, the
+[failure-driven diagnostic iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop) that
+follows a red gate, and the gate runs themselves are agent work within accepted scope and need no intermediate
+confirmation ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
+The reset itself, and every status transition it or a pass implies, is written only by the
 verifier's `reset` or `accept`, whose receipts must reproduce under `replay`
 ([DL-0013](../documents/decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible))).
 Baseline revision cannot authorize a candidate to discard the requirement that made its own gate fail.
@@ -332,8 +336,14 @@ change no status and cannot substitute for the complete candidate run or parent-
 `Substrate: none` sprint may likewise be prepared ahead of the gate frontier after its exact typed contract and
 independent oracle exist. It may perform only hardware-free implementation and component diagnostics: no later
 gate, candidate evidence, predecessor consumption, pre-handoff `pb` transport, or live-resource interaction is
-admissible. Once a complete phase candidate passes under `preview`, the agent runs `accept`, which applies the
-emitted narrow status patch and records the reproducible receipt digest, one phase per accept.
+admissible.
+
+A complete phase candidate runs as `accept`, the single full run of an attempt: when every row is green, it
+applies the emitted narrow status patch and records the reproducible receipt digest, one phase per accept. A
+red candidate is reworked under the
+[failure-driven iteration slice](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration)
+before the next full run. `preview` runs the same gate and mints nothing; it is optional and never a required
+step ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)).
 
 A large file is not automatically a large phase, and many files are not automatically several phases. The
 unit is the falsifiable seam and its final register.
@@ -353,6 +363,7 @@ unit is the falsifiable seam and its final register.
 | Complete repository tree and file classification | [`repository_layout_doctrine.md`](../documents/engineering/repository_layout_doctrine.md) |
 | Test registers and runtime test topology | [`testing_doctrine.md`](../documents/engineering/testing_doctrine.md) |
 | Spoof-resistance threat model | [`testing_spoof_resistance.md`](../documents/engineering/testing_spoof_resistance.md) |
+| Failure-driven iteration: diagnostic reruns of failed and unreached units, `ready-for-gate`, and gate-instructed full runs | [`testing_failure_iteration.md`](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) ([DL-0047](../documents/decision_log.md#dl-0047--the-plan-rulebooks-adopt-failure-driven-iteration)) |
 | The gate runner, its specification vocabulary, refusals, and commands | [`gate_runner_doctrine.md`](../documents/engineering/gate_runner_doctrine.md) |
 | One transition per `accept`, written only by the verifier and reproducible by `replay` | [DL-0013](../documents/decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible) and [`AGENTS.md`](../AGENTS.md#validation-outcome-and-ordering) |
 | Reproducibility: no signature, no `sudo`, no issuer key; a receipt that does not re-derive is void | [DL-0013](../documents/decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible) and [`AGENTS.md`](../AGENTS.md#reproducibility) |

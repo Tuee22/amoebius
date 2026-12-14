@@ -14,7 +14,7 @@ The complete language pipeline belongs to
 
 **Status**: Authoritative source
 **Supersedes**: the image-first validation-frame rule previously carried by this file
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, README.md, documents/engineering/README.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/glossary.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, README.md, documents/engineering/README.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/glossary.md
 **Generated sections**: none
 
 </details>
@@ -110,7 +110,7 @@ The source-admission hash still bounds the one non-Haskell behavioural exception
 pin and does not establish that an effect or exec occurred.
 
 Every phase through the DSL barrier (Phase 9) invokes the
-verifier directly; the Phase-50 candidate has the runner's `ProcessObserver` launch `pb` as the observed
+verifier directly; the Phase-10 candidate has the runner's `ProcessObserver` launch `pb` as the observed
 child ([`gate_runner_doctrine.md` §3](./gate_runner_doctrine.md#3-the-runner)) and records the adapter plus
 ensure/build/executable-identity/unchanged-argv/exec runtime handoff. The future public spelling cannot
 supervise itself. A keyword scan or command listing cannot establish semantic scope. Any new `pb/**`
@@ -119,7 +119,7 @@ extension remains `.py`.
 
 ### 2.3 The handoff supervisor is resource-bounded
 
-Phase 50 applies the general [fresh-observation resource rule](./testing_spoof_resistance.md#125-fresh-external-observation)
+Phase 10 applies the general [fresh-observation resource rule](./testing_spoof_resistance.md#125-fresh-external-observation)
 to the Haskell process that supervises `pb`. The challenge is exactly 32 unpredictable bytes obtained by a
 fixed-count cryptographic entropy operation. The supervisor refuses any other length before publishing the
 run-owned challenge and never performs a strict whole-stream read from `/dev/urandom` or another
@@ -127,14 +127,14 @@ non-terminating source.
 
 The complete handoff must run beneath an outer Haskell-owned containment envelope. Its typed budget binds
 memory, swap, monotonic deadline, process-tree identity, termination classification, and marker-scoped cleanup.
-The exact limits belong to the [Phase-50 contract](../../DEVELOPMENT_PLAN/phase_50_host_assert_cli.md), rather
+The exact limits belong to the [Phase-10 contract](../../DEVELOPMENT_PLAN/phase_10_host_assert_cli.md), rather
 than a second numerical table in doctrine.
 
 Missing enforcement, memory exhaustion, deadline, signal, orphan, or unexplained termination produces the
 assigned red observation. A clean run exceeding its bound does not automatically widen it from host resources.
 Changing the bound changes the contract and invalidates affected evidence.
 
-The independent Phase-50 oracle owns exact positive and negative expectations. It requires the 32-byte
+The independent Phase-10 oracle owns exact positive and negative expectations. It requires the 32-byte
 challenge, acknowledgement, bounded peak-memory observation, and completion within the declared deadline. It
 also rejects the former strict-read-then-truncate expression, wrong-length entropy, an endless entropy source,
 omitted containment, and retained processes or files after forced termination. The limits are independently
@@ -215,6 +215,19 @@ read-only: version-checked native toolchain and integrity-checked package inputs
 required predecessor bundle from `validation-records/**`. Their presence is part of the acquisition contract; unlisted ignored artifacts
 or ambient caches are unavailable. Version reports do not prove compiler correctness or publisher identity. Production `.data/**` is inaccessible and must never be deleted for validation.
 
+Each concurrent unit of the [bounded cold-unit matrix](./gate_runner_doctrine.md#3-the-runner) begins with its
+own absent namespace beneath the gate's run leaf `.build/runs/<phase>/<run-id>/**`. The matrix's resource
+admission reads processor count, available memory, and free disk only to schedule units; it is the one host read
+excepted from the supplied observations of [§1](#1-native-haskell-is-the-validation-environment) and supplies no
+verdict, digest input, or substrate claim
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+That admission is soft scheduling, not containment: enforced process-tree ceilings remain owed by
+[Phase 10](../../DEVELOPMENT_PLAN/phase_10_host_assert_cli.md) and its
+[resource-bounded supervisor](#23-the-handoff-supervisor-is-resource-bounded), recorded under `LTD-VAL-007`.
+Warm diagnostic trees beneath the [diagnostic root](./repository_layout_doctrine.md#1-classification-rule)
+`.build/diagnostics/<phase>/**` are never candidate inputs, and no gate reads them
+([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)).
+
 Phase 0 retains its bounded `GenesisTrust` exception and one uniquely owned qualification leaf. It records
 only its declared input closure and verifies its own leaf cleanup. Universal cleanroom and adversarial
 input-closure qualification remain assigned to the DSL barrier. All deliberate output goes beneath `.build/**`,
@@ -232,10 +245,12 @@ executable replacement, expectation edits, fabricated process identities, and mi
 
 Every candidate gate leaves tracked files unchanged. After a qualified success, the verifier emits the exact
 status-only patch beneath the run root. `accept` applies it after checking its bound preimage and publishes
-the immutable archive bundle against the resulting status postimage. `replay` exact-reads status after each
-Done-phase refresh and publishes a new bundle without advancing status. Both outputs form one reviewable
-worktree change that the human commits; each phase transition remains one `accept`
-([DL-0016](../decision_log.md#dl-0016--acceptance-and-replay-publish-the-archive-with-the-status-projection)).
+the immutable archive bundle against the resulting status postimage. `replay` runs its gates on unchanged source,
+then exact-reads status before each Done-phase refresh it publishes after the fold, and publishes each new bundle
+without advancing status. Both outputs form one reviewable worktree change that the human commits; each phase
+transition remains one `accept`
+([DL-0016](../decision_log.md#dl-0016--acceptance-and-replay-publish-the-archive-with-the-status-projection),
+[DL-0048](../decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
 
 **What it forecloses.** A current source digest cannot compensate for an untrusted tool or a candidate-owned
 oracle. File containment cannot compensate for missing privilege separation. Even an enforced boundary still

@@ -1,0 +1,6 @@
+green	True
+spec-digest	fddcf0e7070fcad3d2c802838bd2fde4d3cc2cda0a54b9788238c6caa2c293c8
+chain	086917ed8219dd791fc088e8e37aa0db5f4e04e4c8dc89c61a45045ef2912b19
+reproducible-core	41a1c3b24698cd30a6ddb54f4186803629e3111ce778e9ee9d5609d9034de3a4
+capability	documentation_suite
+claim	For one snapshot, the standalone documentation checker reports zero findings on the governed corpus and the named finding on each rendered negative; the three bootstrap predicate mutants are judged by the independent driver; the custody probes pass; the hygiene row is green at the recorded cap; the generation-2 seed is content-addressed and agent-recorded with an immutable accepted bundle.

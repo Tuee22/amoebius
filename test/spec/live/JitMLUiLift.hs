@@ -73,7 +73,7 @@ instance FromJSON Prerequisite where
 main :: IO ()
 main = do
   root <- projectRoot
-  let path = root </> "DEVELOPMENT_PLAN/evidence/phase_52/jitml-ui-live.json"
+  let path = root </> "DEVELOPMENT_PLAN/evidence/phase_12/jitml-ui-live.json"
   bytes <- ByteString.readFile path
   evidence <- either die pure (eitherDecodeStrict' bytes)
   validate evidence

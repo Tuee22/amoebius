@@ -1,19 +1,20 @@
 # Phase 1: Haskell toolchain and probe-source closure
 
-> **Purpose**: Check native GHCup/GHC versions, exercise the retained decoder, simulator, codegen, dependency and provenance probes, and report observations through the shipped binary without requiring toolchain byte pins or a particular OS/CPU architecture.
+> **Purpose**: Check native GHCup/GHC versions, exercise the retained decoder, simulator, codegen, dependency and provenance probes, and report observations through the shipped binary without requiring toolchain byte pins or a particular OS/CPU architecture, mutating the toolchain subjects in the verifier's first bounded cold-unit matrix.
 > **Read this if**: Phase 1 is next in the queue, or a later phase depends on what its gate establishes.
 
-Phase 1 specifies native tool-version admission and the retained probe-source boundary. Two fresh
-observations select compatible installed GHCup/GHC tools, and the shipped `amoebius` binary reports their
-versions and the probe results. No toolchain archive or executable pin is required. Its predecessor is
-[Phase 0](phase_00_documentation_suite.md).
+Phase 1 specifies native tool-version admission, the retained probe-source boundary, and the bounded
+cold-unit matrix that its gate is the first to run over its subjects. Two fresh observations select
+compatible installed GHCup/GHC tools, and the shipped `amoebius` binary reports their versions and the probe
+results. No toolchain archive or executable pin is required. The reusable runner helpers that the matrix uses
+belong to this phase's predecessor, [Phase 0](phase_00_documentation_suite.md).
 
 <details>
 <summary>Link-graph metadata</summary>
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, documents/decision_log.md, documents/engineering/content_addressing_determinism.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/pulsar_client_doctrine.md
+**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/content_addressing_determinism.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/pulsar_client_doctrine.md
 **Generated sections**: none
 
 </details>
@@ -34,13 +35,25 @@ versions and the probe results. No toolchain archive or executable pin is requir
 - [Sprint 1.6: Pure discovery/ensure planning over injected inputs](#sprint-16-pure-discoveryensure-planning-over-injected-inputs-)
 - [Sprint 1.7: Remove top-level vendor source and own the Haskell fork](#sprint-17-remove-top-level-vendor-source-and-own-the-haskell-fork-)
 - [Sprint 1.8: jit-build resolver deps + `purescript-bridge` + consolidated probe gate](#sprint-18-jit-build-resolver-deps--purescript-bridge--consolidated-probe-gate-)
+- [Sprint 1.9: Bounded parallel cold matrix and failure-driven diagnostics](#sprint-19-bounded-parallel-cold-matrix-and-failure-driven-diagnostics-)
 - [Documentation Requirements](#documentation-requirements)
 - [Related Documents](#related-documents)
 
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 84cf31fc6b2d5feaa6c086f59a616e188cec82ee77725396beb108093709c235
+**Receipt**: ccf47f4e3cbab79946b49713390d7ccb2f99c315d9133bd897aa876987bb4545
+
+**Reopening on 2026-11-27 — DL-0045.**
+[DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)
+reopens Phase 0 for iteration custody and records this phase's bounded cold-unit matrix as the
+Phase-1-owned identity `LTD-VAL-009`. The receipt-bearing reset that names the entry moves the frontier to
+Phase 0, so this phase cannot advance until Phase 0's reopened gate passes. Sprint 1.9 then runs this gate's
+generated-mutant matrix as a bounded cold-unit matrix and adds the non-minting `diagnose` rework path.
+Earlier receipts described below remain historical observations of their own inputs. The requirements
+recorded below to run a fresh preview before each acceptance are historical as well; under
+[DL-0046](../documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate),
+`preview` is never a required step.
 
 **Historical predecessor repair — DL-0042.** The complete repaired Phase-0 preview passed,
 and its separate acceptance issued the [owning receipt](phase_00_documentation_suite.md#phase-status)
@@ -187,7 +200,7 @@ acceptance's authority. DL-0037's same-context control rule remains normative.
 Native version admission requires no toolchain byte pin, particular host architecture or hardware.
 Compiler correctness and publisher identity remain assumptions. The finite predecessor's captured
 bootstrap scope does not close the whole-snapshot bootstrap query; its binding remains active and the
-runtime handoff belongs to Phase 50. Complete source closure, maintained-fork compilation in Phase 67,
+runtime handoff belongs to Phase 10. Complete source closure, maintained-fork compilation in Phase 27,
 the DSL spine and live hardware retain their later owners. The exact-source predecessor handle under
 [DL-0035](../documents/decision_log.md#dl-0035--retired-legacy-checks-inherit-an-exact-source-predecessor-pass)
 remains required. The numerical replay required by the DL-0038 lifecycle/governance amendment completed
@@ -210,7 +223,18 @@ Every build remains serial. Planner platform values are supplied fixtures, not d
 Compiler correctness and publisher identity remain assumptions. Source/dependency integrity and receipt
 hashes retain their separate purpose under [DL-0025](../documents/decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier).
 
-**Phase scope:** One cohesive claim — native version admission and the retained toolchain probes are judged through the shipped report and independent oracle, with exact version/refusal boundaries and no physical substrate requirement.
+This gate is the first to run its generated-mutant matrix as a bounded cold-unit matrix
+([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+The unmodified control and each mutant are units, each built cold and single-job in its own tree beneath the
+run leaf, and every outcome is recorded in selection order whatever the completion order. The verifier
+derives the width from host capacity under a compiled cap; that resource admission is the gate's one host
+read and supplies no verdict, digest input or substrate claim. A red run persists its unit outcomes beneath
+the diagnostic root, and the non-minting `diagnose` command reruns chosen units in warm trees under
+[failure-driven iteration](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration).
+The reusable executor and iteration helpers belong to [Phase 0](phase_00_documentation_suite.md); this
+phase integrates them.
+
+**Phase scope:** One cohesive claim — native version admission and the retained toolchain probes are judged through the shipped report and independent oracle, with exact version/refusal boundaries and no physical substrate requirement, and the subjects' generated mutants run as the first bounded cold-unit matrix.
 **Substrate:** `none`
 **Lane:** `none`
 **Register:** 2
@@ -274,7 +298,7 @@ positive: case:report.cli.plan-a | input=public acquisition report first plan | 
 positive: case:report.cli.plan-b | input=public acquisition report second plan | expected=actual JSON units, compatible packages and digest match report
 positive: case:report.cli.plans-agree | input=public acquisition report repeated plans | expected=observed complete plans agree
 positive: case:report.cli.source | input=public report source inspection | expected=no tracked resolution findings
-mutants: stages=Amoebius.Toolchain.Versions,Amoebius.Toolchain.Acquire,Amoebius.Toolchain.Probe,Amoebius.Toolchain.Resolve,Amoebius.Toolchain.Provenance,Amoebius.Toolchain.Report per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Toolchain.Versions:version.,Amoebius.Toolchain.Versions:versions.,Amoebius.Toolchain.Versions:case:planner.paired-remedies,Amoebius.Toolchain.Versions:negative.MalformedVersion,Amoebius.Toolchain.Versions:negative.UnsupportedVersion,Amoebius.Toolchain.Versions:negative.UnsupportedGhcupVersion,Amoebius.Toolchain.Acquire:admission.,Amoebius.Toolchain.Acquire:child.,Amoebius.Toolchain.Acquire:second.,Amoebius.Toolchain.Acquire:versions.,Amoebius.Toolchain.Acquire:case:build.fixed-serial-arguments,Amoebius.Toolchain.Acquire:negative.MissingTool,Amoebius.Toolchain.Acquire:negative.FailedVersionCommand,Amoebius.Toolchain.Acquire:negative.MalformedVersion,Amoebius.Toolchain.Acquire:negative.UnsupportedVersion,Amoebius.Toolchain.Acquire:negative.UnsupportedGhcupVersion,Amoebius.Toolchain.Probe:probe.,Amoebius.Toolchain.Probe:report.probe.,Amoebius.Toolchain.Probe:probe-source.,Amoebius.Toolchain.Probe:case:simulation.terminal-pair,Amoebius.Toolchain.Probe:negative.TrackedProbeInput,Amoebius.Toolchain.Probe:negative.MissingDependency,Amoebius.Toolchain.Resolve:plan.,Amoebius.Toolchain.Resolve:report.plan.,Amoebius.Toolchain.Resolve:report.resolution.,Amoebius.Toolchain.Resolve:case:resolution.,Amoebius.Toolchain.Resolve:case:report.cli.plan-,Amoebius.Toolchain.Resolve:case:planner.paired-remedies,Amoebius.Toolchain.Resolve:negative.TrackedResolutionOutput,Amoebius.Toolchain.Resolve:negative.MissingDependency,Amoebius.Toolchain.Provenance:fork.,Amoebius.Toolchain.Provenance:upstream.,Amoebius.Toolchain.Provenance:vendor-source.,Amoebius.Toolchain.Provenance:report.provenance.,Amoebius.Toolchain.Provenance:case:upstream.,Amoebius.Toolchain.Provenance:layout.problems,Amoebius.Toolchain.Provenance:negative.MutableIdentity,Amoebius.Toolchain.Provenance:negative.TopLevelVendor,Amoebius.Toolchain.Provenance:negative.UpstreamDigestMismatch,Amoebius.Toolchain.Report:report.,Amoebius.Toolchain.Report:case:report.cli.,Amoebius.Toolchain.Report:negative.ReportUnknownArgument
+mutants: stages=Amoebius.Toolchain.Versions,Amoebius.Toolchain.Acquire,Amoebius.Toolchain.Probe,Amoebius.Toolchain.Resolve,Amoebius.Toolchain.Provenance,Amoebius.Toolchain.Report per-module=8 cap=40 kill-ratio=3/5 artefacts=Amoebius.Toolchain.Versions:version.,Amoebius.Toolchain.Versions:versions.,Amoebius.Toolchain.Versions:case:planner.paired-remedies,Amoebius.Toolchain.Versions:negative.MalformedVersion,Amoebius.Toolchain.Versions:negative.UnsupportedVersion,Amoebius.Toolchain.Versions:negative.UnsupportedGhcupVersion,Amoebius.Toolchain.Acquire:admission.,Amoebius.Toolchain.Acquire:child.,Amoebius.Toolchain.Acquire:second.,Amoebius.Toolchain.Acquire:versions.,Amoebius.Toolchain.Acquire:case:build.fixed-serial-arguments,Amoebius.Toolchain.Acquire:negative.MissingTool,Amoebius.Toolchain.Acquire:negative.FailedVersionCommand,Amoebius.Toolchain.Acquire:negative.MalformedVersion,Amoebius.Toolchain.Acquire:negative.UnsupportedVersion,Amoebius.Toolchain.Acquire:negative.UnsupportedGhcupVersion,Amoebius.Toolchain.Probe:probe.,Amoebius.Toolchain.Probe:report.probe.,Amoebius.Toolchain.Probe:probe-source.,Amoebius.Toolchain.Probe:case:simulation.terminal-pair,Amoebius.Toolchain.Probe:negative.TrackedProbeInput,Amoebius.Toolchain.Probe:negative.MissingDependency,Amoebius.Toolchain.Resolve:plan.,Amoebius.Toolchain.Resolve:report.plan.,Amoebius.Toolchain.Resolve:report.resolution.,Amoebius.Toolchain.Resolve:case:resolution.,Amoebius.Toolchain.Resolve:case:report.cli.plan-,Amoebius.Toolchain.Resolve:case:report.cli.plans-agree,Amoebius.Toolchain.Resolve:case:planner.paired-remedies,Amoebius.Toolchain.Resolve:negative.TrackedResolutionOutput,Amoebius.Toolchain.Resolve:negative.MissingDependency,Amoebius.Toolchain.Provenance:fork.,Amoebius.Toolchain.Provenance:upstream.,Amoebius.Toolchain.Provenance:vendor-source.,Amoebius.Toolchain.Provenance:report.provenance.,Amoebius.Toolchain.Provenance:case:upstream.,Amoebius.Toolchain.Provenance:layout.problems,Amoebius.Toolchain.Provenance:negative.MutableIdentity,Amoebius.Toolchain.Provenance:negative.TopLevelVendor,Amoebius.Toolchain.Provenance:negative.UpstreamDigestMismatch,Amoebius.Toolchain.Report:report.,Amoebius.Toolchain.Report:case:report.cli.,Amoebius.Toolchain.Report:negative.ReportUnknownArgument
 binary-fact: command=toolchain-report --request {input} --output {run}/toolchain-report.tsv --probe-root {run}/probe | input=toolchain-request.tsv | perturbation=staged(pre=toolchain-report --write-request {input} post= then=sentinel-to-nonce(0b5e17e11a0c0ffee0de1e9a7e5ba5ed),rewrite(ghc.requested-version	9.12.4 => ghc.requested-version	9.10.1)) | outputs={run}/toolchain-report.tsv
 substrate: none
 ```
@@ -309,40 +333,56 @@ observations. The suite now retains that exception at the observation boundary. 
 all 135 independent toolchain rows, and the changed-source case completed the same inventory with six upstream
 rows red. These paired component observations are not a complete matrix or a phase-gate pass.
 
+The first complete acceptance under the bounded matrix and hash-rank selection returned red for Mutants,
+Qualification and Pass criterion: 21 attributed kills from 39 viable rows, below the threshold, and one
+incomplete unit. Four Resolve kills were unattributed because the plan-agreement row
+`case:report.cli.plans-agree` was absent from Resolve's family, which now declares it. A Probe constant flip
+made the codegen probe throw before the suite published its ledger; the suite now retains that exception at
+the codegen observation boundary. Neither repair changes a stage module, so the selection is unchanged. The
+rework follows [failure-driven iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop),
+and no diagnostic outcome is a pass. The first warm rerun refused every unit before building, because the
+diagnostic root was relative and each captured input then read as a symbolic link; `diagnose` now resolves the
+live root first. The rerun of the five failed units then recorded the control green and all five killed with
+attribution, and reported `ready-for-gate`. After the instructed Phase-0 replay, the next complete acceptance
+was green with 26 attributed kills from 39 viable mutations; its receipt is recorded in
+[Phase Status](#phase-status).
+
 | Key | Contract |
 |---|---|
 | `Claim` | The shipped report checks native GHCup/GHC versions and retained probes. Supplied version boundaries and actual missing, malformed, unsupported, and failed tools are judged independently. Compiler correctness remains assumed; no toolchain byte pins or specific host are required. |
 | `Subject` | The six stage modules named in the gate specification and the `toolchain-report` subcommand in `app/amoebius/Main.hs`; the maintained fork modules beneath `src/vendor/**` are verified present by `Amoebius.Toolchain.Provenance`, and their own compilation is owed to the Pulsar-client phase. Every subject is inside the closure of `executable amoebius`. |
-| `Command` | Future public spelling is `pb validate phase 01`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate preview phase 01`; then `amoebius-validate accept --phase 01` records the receipt and applies one phase's status patch. The runner spawns the shipped `amoebius` binary for an ordinary `toolchain-report` without `--acquire`; the separate suite calls `acquireTwice` and elaborates two plans. Every Cabal child the suite starts carries `--offline` and `--jobs=1`. |
+| `Command` | Future public spelling is `pb validate phase 01`, inadmissible before `BOOTSTRAP_HANDOFF`. The agent runs `amoebius-validate accept --phase 01`, which runs the complete gate and, when every row is green, records the receipt and applies one phase's status patch. `amoebius-validate preview phase 01` runs the same gate and mints nothing; it is never a required step. A red run is reworked under [failure-driven iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop) through the non-minting `amoebius-validate diagnose phase 01` before the next full run ([DL-0046](../documents/decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)). The runner spawns the shipped `amoebius` binary for an ordinary `toolchain-report` without `--acquire`; the separate suite calls `acquireTwice` and elaborates two plans. Every Cabal child the suite starts carries `--offline` and `--jobs=1`. |
 | `Oracle` | `test/oracle/toolchain/Main.hs` restates native version requirements, the expected probe outputs, and the refusal loci from literals; it depends on no `amoebius` library. |
 | `Positive controls` | Compatible native versions, a second observation agreeing on versions, each admitted range boundary, decoder/simulation/codegen probes, dependency elaboration, maintained upstream provenance, and supplied ensure-planner inputs. |
 | `Paired negatives` | MissingTool, MalformedVersion, UnsupportedVersion, and FailedVersionCommand refuse at versions. Retained dependency, provenance, malformed-decode, simulation, tracked-output and pure-planning negatives keep their exact tags and stages. |
-| `Mutants` | Runner-generated from the fixed operator catalogue over the six stage modules, eight per module, at most forty per gate, kill ratio at least 0.6; a mutant in `Amoebius.Toolchain.Versions` is killed by the oracle's version comparison. No authored mutant seam exists in any subject. |
+| `Mutants` | Runner-generated from the fixed operator catalogue over the six stage modules, eight per module, at most forty per gate, kill ratio at least 0.6; a mutant in `Amoebius.Toolchain.Versions` is killed by the oracle's version comparison. The matrix is a bounded cold-unit matrix: the unmodified control and each mutant are units, each built cold in its own tree with every build single-job. At most the verifier-derived width of units run at once, and every outcome is recorded in selection order whatever the completion order ([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)). An infrastructure stop in one unit drains its siblings and then refuses the run; it supplies no kill. No authored mutant seam exists in any subject. |
 | `Discovery` | The package description's stanza module map is compared two-way with the subjects; the probe entry points the report exercises equal the oracle's set; empty discovery refuses. |
 | `Challenge` | The runner renders a request, replaces its label sentinel with a nonce, and changes the requested compiler version from 9.12.4 to unsupported 9.10.1. The shipped report must carry the nonce and report ToolVersionMismatch for that request while observing native tool versions. |
-| `Observer` | Separate child processes capture native version commands and retained build/codegen tools. Every compiler-bearing command is serial. Host/substrate/provider inputs are supplied fixtures; no hardware discovery occurs. |
+| `Observer` | Separate child processes capture native version commands and retained build/codegen tools. Each matrix unit records into its own observation scope, and the scopes merge in selection order under a post-merge configuration check. Every build is single-job. The one host read is the matrix's non-evidential resource admission — processor count, available memory, and free disk — which bounds unit concurrency and supplies no verdict, digest input, or substrate claim. Other host/substrate/provider inputs are supplied fixtures; no hardware discovery occurs. |
 | `Authority/bypass` | The oracle imports no product library. Version commands must succeed, parse unambiguously, and satisfy the declared range. Source identity, independent expectations, changed-subject mutants, and receipt custody remain required. Version output is not a proof of compiler semantics. |
 | `Freshness` | A unique run root; both acquisition roots absent at acquisition; the verifier digest equals the seed's; opening and closing source identities are equal; no prior candidate can satisfy the nonce. |
-| `Qualification` | The runner-generated mutant matrix over the six stage modules — eight per module, at most forty, kill ratio at least 0.6 — precedes the clean candidate in the same run. |
-| `Cleanroom` | Fresh run-owned outputs beneath `.build/**`; native installed tools are declared read-only inputs. No seven-file bootstrap directory or fixed toolchain archive is required. Source, dependency-source and receipt hashes retain their distinct custody purpose. |
-| `Legacy closure` | `LTD-BOOT-001`, `LTD-SRC-007`, and `LTD-SRC-009` close here through the compiled inventory; the due-count for every other identifier is zero. |
+| `Qualification` | The runner-generated mutant matrix over the six stage modules — eight per module, at most forty, kill ratio at least 0.6 — precedes the clean candidate in the same run, and its kill table is recorded in selection order. The `LTD-VAL-009` matrix-iteration qualification runs before that matrix and protects the bounded executor at its first use. |
+| `Cleanroom` | Fresh run-owned outputs beneath the run leaf `.build/runs/phase-01/<run-id>/**`, which is absent afterward; each matrix unit starts from absent products in its own tree there. A matrix gate may leave declared diagnostic residue beneath `.build/diagnostics/phase-01/**` — after a red or stopped run, its persisted unit outcomes and the trees of its failed units — which no gate reads and no candidate admits ([DL-0049](../documents/decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)). Native installed tools are declared read-only inputs. No seven-file bootstrap directory or fixed toolchain archive is required. Source, dependency-source and receipt hashes retain their distinct custody purpose. |
+| `Legacy closure` | `LTD-BOOT-001`, `LTD-SRC-007`, and `LTD-SRC-009` close here through the compiled inventory, and `LTD-VAL-009` closes here through its behavioral `matrix-iteration` qualification ([DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)); the due-count for every other identifier is zero. |
 | `Predecessor` | The Phase-0 receipt in certification generation 2, chained by the digest of Phase 0's product closure plus the verifier and governance digests. |
-| `Residue` | Compiler correctness, honest version reports, and publisher identity remain assumptions. Toolchain byte identity and cross-host identical build output are not acceptance claims. Phase-2 source closure, the complete DSL barrier, and all live hardware claims retain their separate owners. |
-| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one serial run for the exact current source, and `accept` records it. |
+| `Residue` | Compiler correctness, honest version reports, and publisher identity remain assumptions. Toolchain byte identity and cross-host identical build output are not acceptance claims. The matrix's memory admission is soft scheduling rather than containment; enforced process-tree ceilings remain owed by Phase 10 under `LTD-VAL-007`. Phase-2 source closure, the complete DSL barrier, and all live hardware claims retain their separate owners. |
+| `Pass criterion` | `qualified-gate-pass` — every row succeeds in one complete qualified run for the exact current source, and `accept` records it. |
 
 ## Resource provision
 
-- **Owner marker:** the source snapshot, the Phase-0 receipt, the unique Phase-1 run root, and the two acquisition-root identities.
+- **Owner marker:** the source snapshot, the Phase-0 receipt, the unique Phase-1 run root, and the two acquisition-root identities; a `diagnose` run of this phase's units is owned by its slot identities beneath the declared diagnostic root `.build/diagnostics/phase-01/**`, which this contract also covers.
 - **Preflight:** a fresh run root, native GHCup/GHC versions meeting the declared requirements, and available build/probe dependencies; no fixed host or archive inputs.
-- **Allowed mutations:** compiler products, rendered probe cases, and observations beneath `.build/runs/phase-01/**`; installed native tool paths are read-only inputs.
-- **Forbidden mutations:** network, host package managers, ambient `PATH`, authored source, and any path outside the owner root.
+- **Allowed mutations:** compiler products, rendered probe cases, and observations beneath `.build/runs/phase-01/**`; persisted unit outcomes, adopted failed-unit trees and `diagnose` warm trees beneath `.build/diagnostics/phase-01/**`; installed native tool paths are read-only inputs.
+- **Forbidden mutations:** network, host package managers, ambient `PATH`, authored source, and any path outside the owner root and the declared diagnostic root.
 - **External observer:** the runner's `ProcessObserver` records every child executable, argv, exit, and transcript digest.
-- **Scoped cleanup:** the owner root is removed on every exit path; Cabal's user store is neither created nor removed as evidence.
-- **Zero-owned-residue:** the owner root is absent afterward and no authored path changed.
+- **Scoped cleanup:** the owner root is removed on every exit path; `diagnose` removes every warm tree that names no currently selected unit; Cabal's user store is neither created nor removed as evidence.
+- **Zero-owned-residue:** the owner root is absent afterward and no authored path changed; the declared diagnostic root is the only retained resource, and no gate reads it or admits it as a candidate input.
 
 ## Doctrine adopted
 
 - [`gate_runner_doctrine.md` §2 — the gate-specification vocabulary](../documents/engineering/gate_runner_doctrine.md#2-the-gate-specification-vocabulary) — the `BinaryFact` this phase carries.
+- [`gate_runner_doctrine.md` §3 — the runner](../documents/engineering/gate_runner_doctrine.md#3-the-runner) — the bounded cold-unit matrix this gate is the first to run.
+- [`testing_failure_iteration.md` §15 — failure-driven iteration](../documents/engineering/testing_failure_iteration.md#15-failure-driven-iteration) — the rework of a red run: failed units, then unreached units, then one full cold `accept`.
 - [`validation_frame_doctrine.md` §2.1 — `GenesisTrust` is an irreducible root](../documents/engineering/validation_frame_doctrine.md#21-genesistrust-is-an-irreducible-root) — the assumption this phase reproduces from but never proves.
 - [`dsl_doctrine.md` §9 — toolchain note](../documents/engineering/dsl_doctrine.md#9-toolchain-note) — the in-process decoder dependency the probe set carries.
 - [`gateway_migration_model_doctrine.md` §4 — simulate and prove](../documents/engineering/gateway_migration_model_doctrine.md#4-simulate-and-prove) — the deterministic-simulation dependency; no model-checking result is claimed.
@@ -464,7 +504,7 @@ The gate must independently judge deterministic terminal values and the successf
 
 De-risk the native Pulsar client's immutable upstream identity and codegen with compatible native tools
 before the Pulsar-client phase promises runtime integration. Maintained-fork compilation remains owned by
-Phase 67; this sprint qualifies the retained runtime token, generated bindings and provenance boundary.
+Phase 27; this sprint qualifies the retained runtime token, generated bindings and provenance boundary.
 
 ### Deliverables
 
@@ -481,7 +521,7 @@ Preserve the [current evidence boundary](#phase-status) and this sprint's indepe
 The sprint closes only through this phase's complete current acceptance after its predecessor has been
 reproduced. Component diagnostics and historical receipts do not close it.
 
-The gate must join the actual offline executable install, runtime token, codegen child, schema and complete generated bytes to the absent-identity twins. Maintained-fork compilation remains Phase 67's claim.
+The gate must join the actual offline executable install, runtime token, codegen child, schema and complete generated bytes to the absent-identity twins. Maintained-fork compilation remains Phase 27's claim.
 
 ## Sprint 1.5: Dynamic resolution and generated-output migration ✅
 
@@ -531,7 +571,7 @@ The gate must retain both actual resolutions and independently decoded plans, ph
 
 Model [`substrate_doctrine.md` §3 — the no-environment / no-`PATH` lazy tool-ensure contract](../documents/engineering/substrate_doctrine.md#3-the-no-environment--no-path-lazy-tool-ensure-contract)
 as a pure plan over injected inventories, ahead of the boundary-with-fakes interpreter
-[Phase 51](phase_51_host_ensure_kernel.md) owns.
+[Phase 11](phase_11_host_ensure_kernel.md) owns.
 
 ### Deliverables
 
@@ -584,7 +624,7 @@ Preserve the [current evidence boundary](#phase-status) and this sprint's indepe
 The sprint closes only through this phase's complete current acceptance after its predecessor has been
 reproduced. Component diagnostics and historical receipts do not close it.
 
-The gate must join cache-only extraction, both public renderers, source/archive/tree/action observations, the wrong-release unsafe-archive/no-output twin and the thirteen-row vendor-source qualification. Publisher identity remains an assumption; maintained-fork compilation remains Phase 67's claim.
+The gate must join cache-only extraction, both public renderers, source/archive/tree/action observations, the wrong-release unsafe-archive/no-output twin and the thirteen-row vendor-source qualification. Publisher identity remains an assumption; maintained-fork compilation remains Phase 27's claim.
 
 ## Sprint 1.8: jit-build resolver deps + `purescript-bridge` + consolidated probe gate ✅
 
@@ -610,8 +650,9 @@ is the only run over the final source.
 
 ### Validation
 
-Run `preview phase 01` and require every row green; require `accept` to record exactly one
-phase's patch.
+Run `accept --phase 01` and require every row green before it records exactly one phase's patch. A red
+run is reworked under [failure-driven iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop)
+before the next full run, and `preview` is never a required step.
 
 ### Remaining Work
 
@@ -621,14 +662,118 @@ reproduced. Component diagnostics and historical receipts do not close it.
 
 The gate must bind the shipped report challenge, both public plan observations, dropped compatibility allowance, complete discovery and the exact compiled specification. It requires the 135-row unmodified matrix control, forty sampled production loci and the separate 139-row clean candidate; component diagnostics do not supply that qualification.
 
+## Sprint 1.9: Bounded parallel cold matrix and failure-driven diagnostics ✅
+
+**Status**: Done
+**Implementation**: `src/validation-kernel/Amoebius/Validation/Authority/Core.hs`, `app/amoebius-validate/Main.hs`, `amoebius.cabal`, `test/runner/Main.hs`, `test/runner/LegacyAudit.hs`, `test/oracle/runner/Main.hs`, and `test/oracle/runner/LegacyAudit.hs`
+**Blocked by**: Sprint 1.8
+**Independent Validation**: In this phase's own gate, the `LTD-VAL-009` matrix-iteration qualification drives the real generated-mutant matrix over its fixture in `test/runner/Main.hs` at width two, and the clean bounded matrix is its positive control. Each of the eight reintroductions is an exact weakening of the kernel or verifier source and must refuse at its own locus. They are serial traversal, shared unit scope, completion-ordered results, unchecked result keys, a width from an argument, environment variable or gate-specification field, a minting diagnostic, a warm or pre-existing gate unit tree, and a gate reading the diagnostic root. The candidate records `matrix.width` no larger than `matrix.cap`, unit keys equal to the selection, and the kill table in selection order. A `diagnose` run leaves `validation-records/**`, `.build/certification/**` and every status line byte-identical. Memory admission is soft scheduling, never containment, and remains explicit residue.
+**Oracle**: `test/oracle/runner/Main.hs` — the independent runner oracle's matrix-iteration judge states the expected rows, refusal loci and selection order from literals; `test/oracle/runner/LegacyAudit.hs` lists the reintroductions due here. Neither depends on an `amoebius` library.
+**Legacy IDs**: `LTD-VAL-009` — serial matrix and full-rerun iteration
+**Docs to update**: `documents/engineering/gate_runner_doctrine.md`, `documents/engineering/testing_failure_iteration.md`, `documents/engineering/repository_layout_doctrine.md`
+
+### Objective
+
+Run this phase's generated-mutant matrix as the bounded cold-unit matrix of
+[DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix),
+so independent units build side by side while every recorded result stays independent of the width and the
+completion order. Give a red run the non-minting rework path that
+[failure-driven iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop) requires.
+The reusable executor, iteration ledger and warm-tree sync belong to
+[Phase 0](phase_00_documentation_suite.md); this sprint integrates them into the matrix and the verifier's
+commands.
+
+### Deliverables
+
+- `mutantMatrix` dispatches the unmodified control and every selected mutant through the Phase-0 bounded
+  executor at the verifier-derived width. The control still runs first, and the matrix still precedes the
+  clean suite.
+- Each unit records into its own observation scope. The scopes merge in selection order, which reproduces
+  the serial evidence bytes of a green run, and a post-merge `NativeConfigurationChanged` check refuses a
+  unit whose observed configuration disagrees.
+- The result keys must equal the selected unit keys before the matrix counts as applied; a missing, extra,
+  or reordered key refuses.
+- An exception in one unit never cancels its siblings. Every in-flight unit drains, every outcome
+  persists, and the lowest-index infrastructure stop is rethrown afterward with the merged scope as an
+  infrastructure refusal, never a verdict or a kill.
+- A unit whose run raises is recorded as `errored` in the iteration ledger. It never enters the kill table,
+  never counts as a kill, and always marks a failed unit.
+- Retained native compiler-journal bytes are held strictly as digests when recorded, with their rendered
+  evidence unchanged. Only the decoded return record of each unit's head call keeps its bytes, and
+  mutant-ledger images reduce to digests once the suite-image change is bound.
+- A unit's tree is removed once its outcome is recorded, except the trees that a red or stopped run hands
+  to the diagnostic root.
+- From the scheduler, the candidate archives only `matrix.width` and `matrix.cap`. The width basis,
+  per-unit timings and measured per-unit peak memory go only to the diagnostic root, so no reproducible
+  digest input depends on the width.
+- `executable amoebius-validate` links the threaded runtime, so concurrent unit processes do not block one
+  another's waits.
+- A matrix gate persists every unit outcome — key, outcome, red rows and stop cause — in the append-only
+  iteration ledger `.build/diagnostics/phase-01/ledger.tsv`, which each matrix gate truncates when it
+  starts. A gate that ends red or stops on an infrastructure refusal then moves up to the width of failed or
+  errored unit trees, plus the control tree, to warm trees keyed by unit beneath
+  `.build/diagnostics/phase-01/units/`, so the first rerun of a failed unit is incremental. The seed gate
+  persists nothing, and no gate reads the diagnostic root.
+- `amoebius-validate diagnose phase NN --units <selector>` reruns chosen units without minting:
+  - the selector is `failed`, `unreached`, `pending`, `list` for the current selection keys, or a
+    comma-separated list of unit keys, and `all` runs only at the user's request;
+  - units run in at most the width of warm trees keyed by unit plus one control tree, synced from the
+    captured source and rebuilt incrementally with `--jobs=1` and `-j1` through the same bounded executor;
+    a unit without its own tree takes over an idle one, so its rebuild stays incremental;
+  - the control precedes every mutant and the binary fact precedes the clean suite, while legacy units
+    stay cold through `legacy-qualify`;
+  - every warm tree that names no currently selected unit is removed.
+- The `diagnose` output is labelled `component-diagnostic / no-phase-evidence` and ends with
+  `ready-for-gate` or the remaining unit keys. It never enters a generation and never writes
+  `.build/certification/**`, `validation-records/**`, a status line, a receipt, a void marker or a pass.
+  It refuses the seed gate, the operator demonstration, every hardware-bearing unit, and every
+  resource-provisioning unit whose phase contract does not cover diagnostics; this phase's
+  [Resource provision](#resource-provision) covers them.
+- The `LTD-VAL-009` analyzer `matrix-iteration` registers as a behavioral legacy qualification with the
+  canonical case `serial-matrix` and the cases `shared-unit-scope`, `completion-ordered-results`,
+  `unchecked-unit-keys`, `width-override`, `minting-diagnostic`, `warm-gate-unit` and
+  `gate-reads-diagnostics`. `runner-suite --matrix-iteration` drives the real matrix integration over its
+  fixture in `test/runner/Main.hs` at width two, `oracle-runner --matrix-iteration` judges it, and the reintroductions run through
+  the existing weakened-source loop before the matrix in this phase's own gate.
+
+### Validation
+
+1. Run `amoebius-validate legacy-qualify --phase 01 --analyzer matrix-iteration` as a component
+   diagnostic; require the clean bounded matrix green and each of the eight reintroductions red at its own
+   locus.
+2. Run `amoebius-validate diagnose phase 01 --units list` and require keys equal to the selection. Require
+   every `diagnose` run to leave `validation-records/**`, `.build/certification/**` and every status line
+   byte-identical.
+3. Run `amoebius-validate accept --phase 01`. Its candidate must record `matrix.width` no larger than
+   `matrix.cap`, unit keys equal to the selection and the kill table in selection order, with the Mutants
+   and Qualification rows green.
+4. Rework a red run under
+   [failure-driven iteration](../documents/engineering/testing_failure_iteration.md#153-the-loop) and run the
+   next `accept` only when `diagnose` reports `ready-for-gate`.
+
+### Remaining Work
+
+None. The complete acceptance on 2026-11-28 reproduced Phase 0 and issued receipt
+`0c6ff7a78475696cb4914764e687bb39f5d05a41a1bc2e60fad8219c95e29326` after a 108-minute gate. Its matrix ran
+the 40 units at width 8 under the cap of 8, with 26 attributed kills from 39 viable mutations and every row
+green. [DL-0051](../documents/decision_log.md#dl-0051--a-qualified-phase-1-pass-retires-the-bounded-matrix-binding)
+then retired `LTD-VAL-009`; its changed governance makes the verifier instruct a replay through Phase 1
+before the Phase-2 gate. After this acceptance, a Phase-2 component run measured the layout oracle at a
+7.64 GiB peak, so the per-unit memory budget rose from 4 to 8 GiB and the width-table expectation changed
+with it; that replay re-derives this phase under the new budget. Memory admission is soft scheduling rather than containment: its available-memory
+reading does not observe cgroup limits, and enforced process-tree ceilings remain owed by Phase 10 under
+`LTD-VAL-007`.
+
 ## Documentation Requirements
 
 **Engineering docs to update (after the complete gate passes, never before):**
 
 - `documents/engineering/validation_frame_doctrine.md` — only if the `GenesisTrust` boundary or the acquisition contract changes.
-- `documents/engineering/repository_layout_doctrine.md` — only if the dependency-resolution or vendor-provenance rule changes.
+- `documents/engineering/repository_layout_doctrine.md` — only if the dependency-resolution or vendor-provenance rule, or the placement of matrix unit trees and the diagnostic root, changes.
 - `documents/engineering/dsl_doctrine.md` — only if the toolchain note's decoder dependency changes.
 - `documents/engineering/pulsar_client_doctrine.md` — only if the maintained fork's identity or split changes.
+- `documents/engineering/gate_runner_doctrine.md` — only if the bounded cold-unit matrix, its resource admission, unit-outcome persistence, or the `diagnose` command differs from what this gate accepts.
+- `documents/engineering/testing_failure_iteration.md` — only if the unit keys, the failed and unreached sets, or readiness differ from what this gate accepts.
 
 **Cross-references to add:**
 
@@ -642,6 +787,7 @@ The gate must bind the shipped report challenge, both public plan observations, 
 - [Phase 9](phase_09_dsl_barrier.md) — re-runs this gate through the shipped binary
 - [Reader-facing legacy register](legacy_tracking_for_deletion.md)
 - [Gate-runner doctrine](../documents/engineering/gate_runner_doctrine.md)
+- [Testing failure iteration](../documents/engineering/testing_failure_iteration.md) — the rework loop for a red run of this gate
 - [Validation-frame doctrine](../documents/engineering/validation_frame_doctrine.md)
 - [DSL doctrine](../documents/engineering/dsl_doctrine.md)
 - [Gateway migration model doctrine](../documents/engineering/gateway_migration_model_doctrine.md)

@@ -2,7 +2,7 @@
 
 -- | The pure, typed Apple engine bring-up contract.
 --
--- Live interpretation belongs to the Phase-53 supervisor.  This module makes
+-- Live interpretation belongs to the Phase-13 supervisor.  This module makes
 -- the decisions that must precede effects independently checkable: the
 -- operator-owned floor, workload-sensitive provider, checked frame carve,
 -- lifecycle, unchanged lifted Linux plan, and native arm64 admission.
@@ -195,7 +195,7 @@ liftLinuxSteps
 liftLinuxSteps entry versions steps =
   either (Left . show) Right (liftPlan (InFrame LimaGuest entry) (const Nothing) versions steps)
 
--- | Bind the generic Phase-51 frame prefix to Colima's concrete SSH protocol.
+-- | Bind the generic Phase-11 frame prefix to Colima's concrete SSH protocol.
 -- The nested tail is preserved byte-for-byte; only the provider-owned envelope is
 -- introduced here.
 colimaSshArgv :: AbsExe -> String -> [String] -> Either AppleEngineError [String]

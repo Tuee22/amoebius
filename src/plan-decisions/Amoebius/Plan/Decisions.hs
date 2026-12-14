@@ -66,6 +66,33 @@ data DecisionId
   | DL0041
   | DL0042
   | DL0043
+  | DL0044
+  | DL0045
+  | DL0046
+  | DL0047
+  | DL0048
+  | DL0049
+  | DL0050
+  | DL0051
+  | DL0052
+  | DL0053
+  | DL0054
+  | DL0055
+  | DL0056
+  | DL0057
+  | DL0058
+  | DL0059
+  | DL0060
+  | DL0061
+  | DL0062
+  | DL0063
+  | DL0064
+  | DL0065
+  | DL0066
+  | DL0067
+  | DL0068
+  | DL0069
+  | DL0070
   deriving (Bounded, Enum, Eq, Ord, Show)
 
 allDecisionIds :: [DecisionId]
@@ -116,6 +143,33 @@ renderDecisionId identifier = case identifier of
   DL0041 -> "DL-0041"
   DL0042 -> "DL-0042"
   DL0043 -> "DL-0043"
+  DL0044 -> "DL-0044"
+  DL0045 -> "DL-0045"
+  DL0046 -> "DL-0046"
+  DL0047 -> "DL-0047"
+  DL0048 -> "DL-0048"
+  DL0049 -> "DL-0049"
+  DL0050 -> "DL-0050"
+  DL0051 -> "DL-0051"
+  DL0052 -> "DL-0052"
+  DL0053 -> "DL-0053"
+  DL0054 -> "DL-0054"
+  DL0055 -> "DL-0055"
+  DL0056 -> "DL-0056"
+  DL0057 -> "DL-0057"
+  DL0058 -> "DL-0058"
+  DL0059 -> "DL-0059"
+  DL0060 -> "DL-0060"
+  DL0061 -> "DL-0061"
+  DL0062 -> "DL-0062"
+  DL0063 -> "DL-0063"
+  DL0064 -> "DL-0064"
+  DL0065 -> "DL-0065"
+  DL0066 -> "DL-0066"
+  DL0067 -> "DL-0067"
+  DL0068 -> "DL-0068"
+  DL0069 -> "DL-0069"
+  DL0070 -> "DL-0070"
 
 parseDecisionId :: Text -> Maybe DecisionId
 parseDecisionId rendered =
@@ -142,96 +196,97 @@ frozenPaths = map frozenPath frozenBaseline
 frozenBaseline :: [FrozenRow]
 frozenBaseline =
   [ FrozenRow "documents/README.md" "52457a50a9e279d1190bf63ac5d6ff0097a4f4f4cdc1fb6f6a5d535333c0a32a" DL0006
-  , FrozenRow "documents/documentation_standards.md" "a4106423d4b91b09e0c7d06ccd77e11ac3d803df225ef5f975d7aa34b77581f6" DL0025
-  , FrozenRow "documents/engineering/README.md" "cab4b86e5865d899685dc8c897d745b641c4f8ad49e3f791998dfbfc67b5b910" DL0013
-  , FrozenRow "documents/engineering/app_vs_deployment_doctrine.md" "2dc44dae95dd21e1a2f4fbde0116bd2fa2d26ee19e4791afc96266fbeb192c78" DL0003
-  , FrozenRow "documents/engineering/apple_metal_headless_builds.md" "b4522cdecff7d4e6dcfcec9989c9460ec39609ae3dfd6f08449c534ae3d4c282" DL0006
-  , FrozenRow "documents/engineering/backup_recovery_doctrine.md" "eb228a7896f527a243d43783cb205e71f605f0de99fc76af45204cd9e2341252" DL0006
+  , FrozenRow "documents/documentation_standards.md" "895dec75ab230dc3e60759479dbfb78b812c184d934df79dacbee32d30a78ed7" DL0047
+  , FrozenRow "documents/engineering/README.md" "698c7a2e4aaeeccc0a0e8d0893071842d40fc50e68c5eeb3bc31917eaf71c7da" DL0052
+  , FrozenRow "documents/engineering/app_vs_deployment_doctrine.md" "e6b32e6f71f16338c4132458bd610ba849a755146b009e79479ee856da6fcb06" DL0053
+  , FrozenRow "documents/engineering/apple_metal_headless_builds.md" "1a96df99c759ab44f0667b5c1d92003ca4cdd6da400311814721fa6ae638475f" DL0053
+  , FrozenRow "documents/engineering/backup_recovery_doctrine.md" "b1fd686764bbdb672db5299707105b6772b98bfbf8f86db7089e7ec19d8440f6" DL0053
   , FrozenRow "documents/engineering/behavioural_verification_doctrine.md" "80054d24afbc2642a08023841a9a1e9abd29019ebff06d86957603ad0f78507b" DL0006
-  , FrozenRow "documents/engineering/bootstrap_sequence_doctrine.md" "a07528ecbc9da5abce0791325a14e58d279817540932267675ef89bf68bb6bae" DL0006
+  , FrozenRow "documents/engineering/bootstrap_sequence_doctrine.md" "b6785cb93ad84b11fa8b871c606fb00cc9d86fc7ebf25ed5d4f9ade7781a46fe" DL0053
   , FrozenRow "documents/engineering/browser_offline_runtime_doctrine.md" "7af404f6c058114d2839e36dc6d6b2809b3c5ccbcb4c869ae83794b39c985202" DL0006
-  , FrozenRow "documents/engineering/capability_extension_doctrine.md" "b49391608c652002512a1e96e16d8c851d3ea9c5ee74649184d55a8bc048cb4f" DL0030
-  , FrozenRow "documents/engineering/chaos_failover_doctrine.md" "d777db9849af25cf38e04672cdb2dd71026447c6e82f00deea4d0c015838fb36" DL0006
-  , FrozenRow "documents/engineering/chaos_failover_second_axis.md" "9f19f6261ca370b2ca4e5099805cc4b8c91c7a13ea39dcb3d242ec2d171ec128" DL0006
-  , FrozenRow "documents/engineering/chaos_failover_worked_examples.md" "7fb041f3444bf05698a477f8403525dc4f1a109c57b0b234cab07afaf4d273b6" DL0006
-  , FrozenRow "documents/engineering/cluster_lifecycle_doctrine.md" "6e720934dac98d9b93d6ae24d7855f7ea50268fefdbd9ff30eae091e8b281e77" DL0006
-  , FrozenRow "documents/engineering/cluster_topology_doctrine.md" "8bd3a30192bb5c5a503d2d83810d76643e4d00b2e4499bf7e090b810165b3a76" DL0032
+  , FrozenRow "documents/engineering/capability_extension_doctrine.md" "07fd7a9ebfe84831461bb0d0f144589482d65fdfa7104265433410cf47081aeb" DL0053
+  , FrozenRow "documents/engineering/chaos_failover_doctrine.md" "a456bbf335dd32568e724b58e45fbf9725753aac27f66eb1c9b6ae07db92eadd" DL0054
+  , FrozenRow "documents/engineering/chaos_failover_second_axis.md" "24872c91a23322fa8b55143849c86371669cf4e2e82ebacd1a90668ae2b93080" DL0054
+  , FrozenRow "documents/engineering/chaos_failover_worked_examples.md" "e949b90ff2f0571d03e35d1076b05b6f2f5b5f99d592854fed5f175dc43b0549" DL0054
+  , FrozenRow "documents/engineering/cluster_lifecycle_doctrine.md" "3dba356a100a6b1c07279e2c3d816c44935380addd6611e78a8e945d2c7f1290" DL0054
+  , FrozenRow "documents/engineering/cluster_topology_doctrine.md" "419dceb051712132a0f2fcb28c91481a612d1544db56164cb7d8bd12c708b4eb" DL0068
   , FrozenRow "documents/engineering/conformance_harness_doctrine.md" "b9c0044ae6cd81b00a31edb803504c3f0c8e33aba0258d4f25612099e6e94b9d" DL0007
   , FrozenRow "documents/engineering/consistency_pacelc_doctrine.md" "18afce4ff586ee57ba39b4f74ad003dbec4bb3ff6ea67086a21937d312ad0ae7" DL0006
-  , FrozenRow "documents/engineering/content_addressing_determinism.md" "bcd3a10f73e21c58f5d4606b23875bede84da37190932158e1aaf0013450779b" DL0006
-  , FrozenRow "documents/engineering/content_addressing_doctrine.md" "61ff22afb49b86804028ef8532ff891e80ac3df5e8cabb1514dd37e790d84180" DL0006
-  , FrozenRow "documents/engineering/daemon_topology_doctrine.md" "13c2cf54a879f863194250491113c2a609199dd79b35bea2f687786c35c982de" DL0006
-  , FrozenRow "documents/engineering/deterministic_simulation_doctrine.md" "c2b6fdafb4ca897d7c5b6e560576e7acbfac3666fcaa0e795f2cb3644a7dde16" DL0006
+  , FrozenRow "documents/engineering/content_addressing_determinism.md" "3d36501fc1613beb80906268176aec70acb02f53f8a96217a8a0bcc0af6aa77e" DL0055
+  , FrozenRow "documents/engineering/content_addressing_doctrine.md" "b347ea9e583833a6568acff3a4c19bb33d5ab41663a29c756fea31ec10ef2ada" DL0055
+  , FrozenRow "documents/engineering/daemon_topology_doctrine.md" "8c8f8ce67d87d66fc5c94a961c1ec28d5efc23ab7b8e2f62014767bedfe06137" DL0055
+  , FrozenRow "documents/engineering/deterministic_simulation_doctrine.md" "ab1be2a0659454c0372388b39d2a2fa8ae7d58ef157957da2a13295b79e5fc62" DL0055
   , FrozenRow "documents/engineering/diagram_conventions.md" "ad8b81272a04ad13a89bfb9c9b50bae8189929daa7725e2f4ef97a9f9a16137f" DL0006
-  , FrozenRow "documents/engineering/dsl_doctrine.md" "04a07eb05059211cee20e41124b57a4d142a6c17d5f72ba1475680dee60ba897" DL0033
+  , FrozenRow "documents/engineering/dsl_doctrine.md" "bc9deb1bb66a0b178dcca8913d4bc01539b0d36ac3381cf858f78bde3143dcaa" DL0068
   , FrozenRow "documents/engineering/evidence_calculus_doctrine.md" "cacbe3ead801e4096d86381c2af4d9fe72e7606733cc70e04b388cec29132f83" DL0006
   , FrozenRow "documents/engineering/extension_conformance_doctrine.md" "fff6ab90d9326aa71bf9a2132f1b45de1c573fe2975a9796b37cf000bd807980" DL0030
   , FrozenRow "documents/engineering/extension_conformance_laws.md" "338f3b6d363ddbd7fd23f1ce6d472a7153f99d6e64c5325fdd0d85d171685ff5" DL0006
   , FrozenRow "documents/engineering/extension_conformance_security.md" "fd89f3716a43409bd4f7e2042929c83c79f1c4ada2d8a7bdb81c86e5ec389521" DL0006
   , FrozenRow "documents/engineering/extension_conformance_transactions.md" "2f8290034758aaee3ded83ee09b2bcbd4d8696fe5915de57e20ac1eb92321f81" DL0006
-  , FrozenRow "documents/engineering/formal_model_doctrine.md" "dc1126d19eeda6837fc1e6ef97ef1c47c80d86590f206aa1560c15ce49c5c38b" DL0006
-  , FrozenRow "documents/engineering/gate_runner_doctrine.md" "f678fabdf99b0dc289ae1303c9eca80d45a5a14f4073ad13c57f7bdf4fd74771" DL0041
-  , FrozenRow "documents/engineering/gateway_migration_doctrine.md" "d329295176510e255086fe24fc42715ec515e47be6b47a25d6bd1474c80b31df" DL0006
-  , FrozenRow "documents/engineering/gateway_migration_model_doctrine.md" "e631499a6a16cbf4e410ba0aa766163356fbc5fc922dca5a8d37f896e74489a6" DL0027
-  , FrozenRow "documents/engineering/generated_artifacts_doctrine.md" "5dfae009252ba074136652107c465097eb9ef06dbbaaf7b768f4fdd2109ee763" DL0020
-  , FrozenRow "documents/engineering/host_cluster_comms_doctrine.md" "2aa99bf9fd6c6234589496105096ad7a821f75956d05b374d7f1033e6e400582" DL0006
-  , FrozenRow "documents/engineering/image_build_doctrine.md" "1fbdd374a3c78146aef8486ce31f4026356b3d8856c67e9281e072683bdc92ca" DL0033
-  , FrozenRow "documents/engineering/inforcespec_migration_doctrine.md" "a99310c06828c8dff9e0a40f4a599a198e4d2a243a95f09570475a9fadadb431" DL0006
+  , FrozenRow "documents/engineering/formal_model_doctrine.md" "fef5d866d41cb5c497167c4ca6750979fa5a97a84956ba2271bf30145f7f8a88" DL0056
+  , FrozenRow "documents/engineering/gate_runner_doctrine.md" "1280d6ed252d6a0ebd858d1943524d07fa530b309a7c5998c9f80f8244369922" DL0056
+  , FrozenRow "documents/engineering/gateway_migration_doctrine.md" "1e57394281d1cd8c3d0468a799eb8f24eb5c65d630258073af2ce894bfd798a0" DL0056
+  , FrozenRow "documents/engineering/gateway_migration_model_doctrine.md" "92cea3e74cf975d0a0ff104bcbb26aee0af624c1dfede0a3bf3d6825a27331ee" DL0056
+  , FrozenRow "documents/engineering/generated_artifacts_doctrine.md" "ed884beacc690c0c66bd5c5b310f7b611a969a1aa3ea628e70b3c732a30a94fa" DL0056
+  , FrozenRow "documents/engineering/host_cluster_comms_doctrine.md" "344d1a7d284df123a9b92b292c0b1244cada60803e000f4437d3197e8b0164ca" DL0057
+  , FrozenRow "documents/engineering/image_build_doctrine.md" "f2064b12bb91a4cca92389b79f0ebde183590ca759cbdaf47e9f0c2930f024eb" DL0070
+  , FrozenRow "documents/engineering/inforcespec_migration_doctrine.md" "a7dfa2e79cc807d127d9ef5788fb731103a2c1db0932582ece54a294a122368b" DL0057
   , FrozenRow "documents/engineering/jit_artifact_doctrine.md" "6c07a4517944625ac92a1fdd1d311175927b68aa1b0970b29f9be52671aee07c" DL0006
   , FrozenRow "documents/engineering/jit_budget_doctrine.md" "b02911d3c3b6c6ea1d6567c4c0d67ae6a75bef585524b081c24f2dfd26d5e9f4" DL0006
-  , FrozenRow "documents/engineering/lift_and_compose_doctrine.md" "4461699d02c0debd0de7804bd73cea73364d24673ca21274f3fac550c4eceaf4" DL0006
-  , FrozenRow "documents/engineering/low_code_ui_runtime_doctrine.md" "6091bf6be1407e7e6e70e251150fb3d6317b670488b3f12d2f46f1ef121ffd95" DL0006
-  , FrozenRow "documents/engineering/low_code_ui_workflow_lifting.md" "13b92a2b661a96f83b2399c7feec0f5153626dbdcd003af9f12591c0e98fb49d" DL0006
+  , FrozenRow "documents/engineering/lift_and_compose_doctrine.md" "14bf5f574d70c85e463156a317588674b86edf32218f0123c79f4c78520eacdf" DL0057
+  , FrozenRow "documents/engineering/low_code_ui_runtime_doctrine.md" "3ba0d6471b57634eb4eacce77fa82d2b9a7b64db435dc4400c693964bd24dbf0" DL0057
+  , FrozenRow "documents/engineering/low_code_ui_workflow_lifting.md" "85dd4256b07932a4476e50abc9e4f8a341138ee5cddc842c37777300230c71bd" DL0058
   , FrozenRow "documents/engineering/manifest_generation_doctrine.md" "9c6222f20d067109709edb17f6a92b26feb797c5999d8274aefd3e546e348de8" DL0011
-  , FrozenRow "documents/engineering/migration_doctrine.md" "1aa7f54ab24f7e93a2babe9c1133c951b70fbd54b6de75f261907ff6bf0b8bb8" DL0013
-  , FrozenRow "documents/engineering/monitoring_doctrine.md" "ed707b6a8cf3a331961e799f9bf3ed8d632250a7b35293b3b9ed448299bed08c" DL0002
-  , FrozenRow "documents/engineering/namespace_layout_doctrine.md" "28a97e1a8ade560e0a114875ceb6ffd2d1090619c0186bc8e50208f80045ccdb" DL0006
-  , FrozenRow "documents/engineering/network_fabric_doctrine.md" "6d85e667d3a5d1353df3be32c291e60c01ad52135ef9e741cf6f9497df17b228" DL0006
-  , FrozenRow "documents/engineering/platform_services_doctrine.md" "ee086d10d7680c860ac0f73984098cbd78a79ad9e0889de478828c8c1819e929" DL0006
+  , FrozenRow "documents/engineering/migration_doctrine.md" "d788f15cd5c1595e512b227b4be575492ce2cda9acc9630ce50e4ae5389faeb7" DL0058
+  , FrozenRow "documents/engineering/monitoring_doctrine.md" "58dd53c4ce5c3b6544872c3625808f08769b7e3321839e9183a6d333121cef77" DL0058
+  , FrozenRow "documents/engineering/namespace_layout_doctrine.md" "05f4bc3d9c035266e9beef8f93a6e21401309e20bf8d3f0eb175406c8534bb8b" DL0058
+  , FrozenRow "documents/engineering/network_fabric_doctrine.md" "d736c1c6093feaf6cf51cd8c942c19686b215781ed045d555f253fa35e65e9cf" DL0058
+  , FrozenRow "documents/engineering/platform_services_doctrine.md" "6af93e6ecc94c3fca9550f263da4836e1aa2dd6a808174b5d35c97067414adb1" DL0059
   , FrozenRow "documents/engineering/preflight_validation_doctrine.md" "978279404051b3747d73e4e49ec738e809749796819af5f23b00635a27ee1a2a" DL0006
-  , FrozenRow "documents/engineering/pulsar_client_doctrine.md" "7df3fa9da711045ccaf3ce49515e33f69f2c8b18cdcac0732e764d9ba774cf3f" DL0006
+  , FrozenRow "documents/engineering/pulsar_client_doctrine.md" "b8a2e4d59032f813de33a640d920079b5328e741867eb18c6ebfc7fa9f4a41a5" DL0059
   , FrozenRow "documents/engineering/pulumi_ebs_credential_model.md" "430e63f62e24e5cd2476a7e0c061b3807a370cbfef370d1a093972e2c966c7eb" DL0006
-  , FrozenRow "documents/engineering/pulumi_iac_doctrine.md" "03887129e8d058a9c11796afb6802d123d67f23e9e027f861911146e47a0710b" DL0032
-  , FrozenRow "documents/engineering/readiness_ordering_doctrine.md" "121debe68a372d858c4d6aeead55d23e2c44b0187dc68df01ba714d2e71e3b82" DL0006
-  , FrozenRow "documents/engineering/release_lifecycle_doctrine.md" "efddb925672f5086f77e91e3bc70acd701985aec9690989effd704dc3aa87775" DL0028
-  , FrozenRow "documents/engineering/repository_layout_doctrine.md" "2e5cdd0506c42722463fa3727d1ac2e6ec57a01bb3c41563f18d4495b1b73e4a" DL0033
-  , FrozenRow "documents/engineering/resource_capacity_construction.md" "2ff08a1fee00539da22df63ddee66d886de5f12024b13d13992a53788832be9c" DL0006
-  , FrozenRow "documents/engineering/resource_capacity_doctrine.md" "9da1a36d04e71eeb62ed8d19eaafa51f45f1e64e574169272132730557affc26" DL0032
-  , FrozenRow "documents/engineering/resource_capacity_folds.md" "0005bdd4b9cba4c4077666d270dee20cf62b4373ad31548718d32ffa49de9674" DL0032
+  , FrozenRow "documents/engineering/pulumi_iac_doctrine.md" "a1e8d28ffee34d49beb1664d8cbba495005a20de858bc9d20b418bca60749a25" DL0069
+  , FrozenRow "documents/engineering/readiness_ordering_doctrine.md" "b02574bf8835fd8aa9c5d3bfd731d1ae863d1e552ace0abdcb5514c818ae689f" DL0059
+  , FrozenRow "documents/engineering/release_lifecycle_doctrine.md" "5906f3405841ce73a5472daa0b8ca2ef0a09026170f0d940b70fe59354460ae8" DL0059
+  , FrozenRow "documents/engineering/repository_layout_doctrine.md" "34d141a7ae7b006522b0af7469807344eec1d7d402cc11507f07d82b045d1ffe" DL0060
+  , FrozenRow "documents/engineering/resource_capacity_construction.md" "674b1ebd497cd0382b38b0a04fcdb5a8a4a90d453d9bb8ad29ffe8b25c8c0f89" DL0060
+  , FrozenRow "documents/engineering/resource_capacity_doctrine.md" "b5f5497fdc6f9aee18723d04076b36faaeae8e03ee01935048309d0104b7ac2f" DL0068
+  , FrozenRow "documents/engineering/resource_capacity_folds.md" "f3df27eca82927dbdb57c5bc681748d1121c9bc797427ae61f0115b1149a5287" DL0068
   , FrozenRow "documents/engineering/resource_capacity_schema.md" "e07bcc3a766265773fb7885815ddf753937c1e8b94aa67674ad46aad695a65e6" DL0006
-  , FrozenRow "documents/engineering/resource_capacity_sources.md" "709c3a925b2af2fa8c6263dc2ce555e7cd487e246db1f25e1493ecf0721289c4" DL0006
-  , FrozenRow "documents/engineering/resource_capacity_storage.md" "c18679c19980c809ecfe0e3e41d13925ffc62286192e12245c614f6146dd24d2" DL0006
-  , FrozenRow "documents/engineering/resource_capacity_types.md" "3826154e5823c172d60a2bac22349030f052572bedbde54a7d636b4bb57345da" DL0006
-  , FrozenRow "documents/engineering/service_capability_doctrine.md" "b1e5f1e55ade47e3c9ff2b15fb40df78b470878943313e6f8326050f5900607b" DL0032
-  , FrozenRow "documents/engineering/single_logical_data_plane_doctrine.md" "80b7f51d35de20a3799c8a49edeab29139b27757ea70ec08a5f6bd316c3ee792" DL0006
-  , FrozenRow "documents/engineering/storage_lifecycle_doctrine.md" "735104f10f59ea24ada4b608722268f90f9ae103cf47ff32dbb85e5db2a6d0a9" DL0028
-  , FrozenRow "documents/engineering/substrate_doctrine.md" "221379f80a2634c0c95b32577ed30263648ab5aca50edad9ee6cedcf16e99423" DL0043
+  , FrozenRow "documents/engineering/resource_capacity_sources.md" "86ed60c9e47659782c1207a119d9a8d54fa13a2e69fbfb32e9f9fc18ea27035c" DL0060
+  , FrozenRow "documents/engineering/resource_capacity_storage.md" "2f8196603a45b3a454179bbace9737bbce0a8fb2c2381b1db3be7dc0133a9c55" DL0061
+  , FrozenRow "documents/engineering/resource_capacity_types.md" "1b9bae6cccc06701cf85325c02dae96b948c93b233c8983a31069f2722d7591f" DL0061
+  , FrozenRow "documents/engineering/service_capability_doctrine.md" "c92c2c2bacc460e4c8c81be823bb079aa342fb5a78889b9f3004095ea19e5a05" DL0067
+  , FrozenRow "documents/engineering/single_logical_data_plane_doctrine.md" "063d3ad25d55970c90c705545aedf30d49fe0e586951ed24112bf6abf97a338f" DL0061
+  , FrozenRow "documents/engineering/storage_lifecycle_doctrine.md" "3fc96dae95e111340de0b3d63f4353b40c891b90f543e83fe8422750285cf7da" DL0061
+  , FrozenRow "documents/engineering/substrate_doctrine.md" "08a84054e0adf457f8174ca30e5f87f9023cc9007260a4d07be88996a4c6fd31" DL0062
   , FrozenRow "documents/engineering/substrate_node_inventory.md" "1ad803874233ddb00b712d199293e9662f26404cdf44f1f4629de736fabfc4e1" DL0006
-  , FrozenRow "documents/engineering/tenancy_doctrine.md" "282b5959061365be51af5844a7a019aadc11f084eaa27119ab13df042e8bf49e" DL0006
+  , FrozenRow "documents/engineering/tenancy_doctrine.md" "b4186531aab2dadb727e08ae629a8225db9fb69007ccc1e4c6a0bf28f8148bf4" DL0062
   , FrozenRow "documents/engineering/test_derivation_analysis.md" "a1e66c2df7273a5b180a2b8fa79c89e68cc9a04a539070bcd76a1a05f7338583" DL0006
-  , FrozenRow "documents/engineering/testing_doctrine.md" "9cb5839096e92d787c67cbcf6fa0183c148c2203275dccf0e2a9a5f86002ee61" DL0031
-  , FrozenRow "documents/engineering/testing_spoof_resistance.md" "c163e53389da71a20c30b5fd44a4641968b598381fe00625e24ae7c6cffe8f14" DL0027
-  , FrozenRow "documents/engineering/ui_realtime_coordination_doctrine.md" "e7cae4b084e066ecb1c11a86f1a4084a0f4e43f17fef157fbac2d534af13000d" DL0028
-  , FrozenRow "documents/engineering/validation_frame_doctrine.md" "7d8db0a1730a300d5a6b57fdd8c0d9c3b17d9e7323fd8edbc6f108dac691ca91" DL0025
-  , FrozenRow "documents/engineering/vault_pki_doctrine.md" "27e3e5b8ca512fcaf13dc1642397747a6a9a3cc5aedd58552ba034b146c03614" DL0006
+  , FrozenRow "documents/engineering/testing_doctrine.md" "0961188bf6d7ddf0c27491d42d326fc1139acb03e1378b10018c66570a95615e" DL0067
+  , FrozenRow "documents/engineering/testing_failure_iteration.md" "7ffb6c73b06d5782d9cb728391512278ee438a5c6be0a426aafc815fdfbcba0f" DL0046
+  , FrozenRow "documents/engineering/testing_spoof_resistance.md" "66eb1e6ddb37911043564e187cd003868572d1580f9276206d5c1bbc1fbe18b8" DL0062
+  , FrozenRow "documents/engineering/ui_realtime_coordination_doctrine.md" "9fecf485ec7498ac6f5cec168c4832e03380f3ef036cfc7076c3c845accdfc1a" DL0062
+  , FrozenRow "documents/engineering/validation_frame_doctrine.md" "f9c277ead8e661ddd396e91c55abe809a6669e0dff8c8f442192e46c57cd64f8" DL0062
+  , FrozenRow "documents/engineering/vault_pki_doctrine.md" "68f754230ec2c14ae9a259387c24b69fb3a55a7c4685f54ee67ecb96707ad2f8" DL0063
   , FrozenRow "documents/engineering/workflow_calculus_doctrine.md" "c39af56f17e3f7372817b0c2cbc0d044cd9f5cc7ac1a6d6c5a5c9768bbcd5cca" DL0030
-  , FrozenRow "documents/glossary.md" "af8fadd52a7c96c7b9c52e772305a20ec6dc936d3a133730f4799a4ff194afa4" DL0013
+  , FrozenRow "documents/glossary.md" "a7f8575f3920ae1cf54af0eba42dfce7e7b600fdac6351fa545fa31840f6742f" DL0046
   , FrozenRow "documents/illegal_state/README.md" "b3bd7f21b077e7d549f8e2bb749648b77de1323e769908949571de2a95d900bc" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_capability_messaging.md" "7f6b2f02e12415719327f4f23c060ecbb3a94897a10df8c01345e38a73bb5370" DL0006
+  , FrozenRow "documents/illegal_state/illegal_state_capability_messaging.md" "dc2556a741a3e265676e262cbb64736102838a9fe569603ae8fca1d62d4c0e7c" DL0063
   , FrozenRow "documents/illegal_state/illegal_state_capacity.md" "0b783412648e4fe93615bbc8f836832c323ce2b7718eae69d0b2d1cd984159a2" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_catalog.md" "f71a574cb1d0a0072b682c014a54f27a09b4c556fe315d792e1ddcfaaf35fbfe" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_lifecycle.md" "415dc6a76ed763017f7893240b5e3b684914108d73ff42778acb12349d3eeb84" DL0028
-  , FrozenRow "documents/illegal_state/illegal_state_ml_asset.md" "23c8dff8b614c98123eb6cceffb46ee44cf147519fe0b63a111a087da1494548" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_multicluster.md" "26c46b90c8b30bd389440ffe450367a3a7b4b0aff35b688f4831f407ef2ff94a" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_security.md" "3ab6f99f05c1b8603b699fd8871b5a82d3b0f212d0d46b84a51a1f8daecd9703" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_storage.md" "92368fe49232649a57cb27b1617863bd5ddb766ce4180037780b931eea558e31" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_techniques.md" "a59bc7cad7a3b66da0932762c97fa9aba897bdae59e7b3c8bfcfe403aec19692" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_tenancy.md" "e94e2f42ac06f13843eee3d0834d7a7e7d73aa0d9a5a7b11638a0db74fb390bb" DL0006
-  , FrozenRow "documents/illegal_state/illegal_state_topology.md" "a4d7f93855c0939b21ff44d777fef73ee496ba710445c807acc825ade9835120" DL0006
-  , FrozenRow "documents/reading_order.md" "730ff7a80452cb90f0d6352702424be39b0e8d23b0a0154dae15ef2f8c5f0567" DL0013
-  , FrozenRow "AGENTS.md" "7be90c67243b16190ea0e617001abffcbc1bfc2b4e964a009237a8a9ea497e4a" DL0025
-  , FrozenRow "DEVELOPMENT_PLAN/development_plan_standards.md" "4c9e6cd0a1807fd567d016c957b4e1ab89a007a2dcd8e5fa8b9a25274da9d540" DL0026
-  , FrozenRow "DEVELOPMENT_PLAN/development_plan_phase_model.md" "1136bf4ed4c58706bbf1b6b56be94fc53ac3f92c9ccdc0d23541818cb6029da4" DL0026
-  , FrozenRow "DEVELOPMENT_PLAN/development_plan_gate_integrity.md" "03201238d406769001c68811d5f0e68f72ea73b2c745a621869b71bddfb12b19" DL0043
-  , FrozenRow "DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md" "d0ac8b12e284a73c6169e2f4b17c61dcc0a6af7e81bc910e70076bd04591fa13" DL0042
+  , FrozenRow "documents/illegal_state/illegal_state_catalog.md" "cab1abb0247b81fa72e2c34e8b98388675948f9f981ffa1f4b8bfce663f0c4e8" DL0063
+  , FrozenRow "documents/illegal_state/illegal_state_lifecycle.md" "2cb53c5041c3b28c3cc41cd2bf5c4ef714261fe6ef979f95a5af9bcc3073de11" DL0063
+  , FrozenRow "documents/illegal_state/illegal_state_ml_asset.md" "d5717c12cd062e79c740a0b003ece410ce4bdce55c7e8b75b7aa58aca30a5529" DL0063
+  , FrozenRow "documents/illegal_state/illegal_state_multicluster.md" "7978ca6085926861dd61d86648b14e9941a1f1467a34de9f21ea659402f7f885" DL0064
+  , FrozenRow "documents/illegal_state/illegal_state_security.md" "aae8629293fbf7de938f940e84c8f9b732aa1b18ef51d5b60c2969c1c15ceb77" DL0064
+  , FrozenRow "documents/illegal_state/illegal_state_storage.md" "a98c44bdf8734d150c672c277671e380af962351e876646ab3bc751d59ed7c56" DL0064
+  , FrozenRow "documents/illegal_state/illegal_state_techniques.md" "718ea31432d1aa94bdd2d1372d9f998ec5b86a91276add101c67fc5ee740610c" DL0064
+  , FrozenRow "documents/illegal_state/illegal_state_tenancy.md" "735f3ef6ddc7946352d0c38a5cafd1b97395942f75d5d18b37d6df93e27c1718" DL0064
+  , FrozenRow "documents/illegal_state/illegal_state_topology.md" "7b43fd498396d8a563a939ab47f6ad1328c4922a70ccadf02099a0c5fd41c2e6" DL0065
+  , FrozenRow "documents/reading_order.md" "2f78e6adafebcb9e79ae0de2f0ba0521499fb245635ee5690ded1255763a1b31" DL0047
+  , FrozenRow "AGENTS.md" "e99694d4dcf379c16fedd4181d7c8155aa7b5447895fca173d4aae34f3fe7e6b" DL0048
+  , FrozenRow "DEVELOPMENT_PLAN/development_plan_standards.md" "2aa02cd63cf474cf8820b8b103d5d7f553ee544bac0b4ff6c20246c6cb71d7a4" DL0052
+  , FrozenRow "DEVELOPMENT_PLAN/development_plan_phase_model.md" "5b0f960f8a7a684195e335a5e46b2a0ecf41ec18a23c41c3bcedd166d83297cb" DL0052
+  , FrozenRow "DEVELOPMENT_PLAN/development_plan_gate_integrity.md" "7f4d8acf3ee10d61abc61195c8e0b2f284cfeedc73bf2dce021d6e9b1bcd14b3" DL0052
+  , FrozenRow "DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md" "9db7deb26974e7ca1e6ba60e1d4bc009074e77c7e105deb5c24e7d5148c3d56e" DL0068
   ]

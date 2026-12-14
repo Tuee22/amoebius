@@ -72,18 +72,14 @@ flowchart TD
   classDef runtime  fill:#e4e4e7,stroke:#71717a,color:#2f2f35,stroke-width:1px
 ```
 
-*Implemented fold and honesty boundary. Phase 4 owns Register-1 validation of the base subset; the physical
-residue that the kernel and kubelet honour the caps remains runtime-checked. Gate status remains owned by the
-development-plan tracker.*
-
-**Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
-Qualification is owed by [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md) for
-`Amoebius.Capacity.Vector`, `Amoebius.Capacity.Fits` and `Amoebius.Placement.Witness` through the total
-three-valued fit table, fixed-placement corpus, resource envelopes, exact-fit twins and generated
-production mutants. The complete engine/environment relation, elastic growth, CSI accounting, finite CPU
-policy and eligibility extensions must remain outside that bounded claim. The storage, execution/runtime,
-accelerator and provider-root extensions described below remain **UNVERIFIED** until their own gate
-observations exist. Pure observations must not establish live enforcement.
+Observed implementation: The [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md)
+gate checks `Amoebius.Capacity.Vector`, `Amoebius.Capacity.Fits`, and `Amoebius.Placement.Witness` with the
+total three-valued fit table, fixed placement, resource envelopes, exact-fit twins, and generated production
+mutants [GateSpec:witness_manifests_capacity_storage]. The engine/environment relation, elastic growth,
+CSI accounting, finite CPU policy and eligibility extensions retain their own qualification boundaries.
+Live enforcement and the storage, execution/runtime, accelerator and provider-root extensions require their
+own observations. [DL-0068](../decision_log.md#dl-0068--a-qualified-phase-4-pass-retires-the-witness-rendering-binding)
+records the witness-rendering closure.
 
 ### The four total functions
 
@@ -722,7 +718,7 @@ Success returns a `Placement` — a **witness** that a feasible schedule exists;
    real pod→node witness. Unplaced workloads continue into the candidate cover.
 2. **Derive effective candidate capacity, then construct a class-count cover.** For each candidate class,
    subtract every topology-expanded per-node execution unit required on that class — CNI/device-plugin and
-   other DaemonSet-like services, the Phase-80 cache owner, and an accelerator owner where applicable — from
+   other DaemonSet-like services, the Phase-40 cache owner, and an accelerator owner where applicable — from
    declared allocatable CPU/memory/ephemeral/device/storage capacity. This is one subtraction per selected
    node, not hidden overhead. Each remaining atomic pod must `podFits` one such effective instance across CPU
    request and finite CPU-limit budget, memory, ephemeral storage, storage locality/zone, accelerator

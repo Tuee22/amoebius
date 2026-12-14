@@ -21,7 +21,7 @@ and provisioning enaction are owned elsewhere and named in
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_59_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_60_retained_storage.md, DEVELOPMENT_PLAN/phase_61_vault_pki.md, DEVELOPMENT_PLAN/phase_64_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_65_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_74_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_76_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_78_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_86_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_89_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_laws.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_budget_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/resource_capacity_construction.md, documents/engineering/resource_capacity_folds.md, documents/engineering/resource_capacity_schema.md, documents/engineering/resource_capacity_sources.md, documents/engineering/resource_capacity_storage.md, documents/engineering/resource_capacity_types.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/substrate_node_inventory.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_security.md, documents/illegal_state/illegal_state_storage.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_19_capacity_scheduler.md, DEVELOPMENT_PLAN/phase_20_retained_storage.md, DEVELOPMENT_PLAN/phase_21_vault_pki.md, DEVELOPMENT_PLAN/phase_24_keycloak_ingress.md, DEVELOPMENT_PLAN/phase_25_live_dsl_deploy.md, DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md, DEVELOPMENT_PLAN/phase_34_multicluster_spawn_georepl.md, DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md, DEVELOPMENT_PLAN/phase_36_provider_deploy_checkpoint.md, DEVELOPMENT_PLAN/phase_38_provider_ebs_credential.md, DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md, DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_46_offline_blobs_isolation.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_49_apple_metal_host_daemon.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/substrates.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/app_vs_deployment_doctrine.md, documents/engineering/backup_recovery_doctrine.md, documents/engineering/cluster_lifecycle_doctrine.md, documents/engineering/cluster_topology_doctrine.md, documents/engineering/consistency_pacelc_doctrine.md, documents/engineering/content_addressing_determinism.md, documents/engineering/content_addressing_doctrine.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_laws.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_budget_doctrine.md, documents/engineering/manifest_generation_doctrine.md, documents/engineering/monitoring_doctrine.md, documents/engineering/namespace_layout_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/preflight_validation_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/pulumi_iac_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/resource_capacity_construction.md, documents/engineering/resource_capacity_folds.md, documents/engineering/resource_capacity_schema.md, documents/engineering/resource_capacity_sources.md, documents/engineering/resource_capacity_storage.md, documents/engineering/resource_capacity_types.md, documents/engineering/service_capability_doctrine.md, documents/engineering/single_logical_data_plane_doctrine.md, documents/engineering/storage_lifecycle_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/substrate_node_inventory.md, documents/engineering/ui_realtime_coordination_doctrine.md, documents/illegal_state/illegal_state_capacity.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_multicluster.md, documents/illegal_state/illegal_state_security.md, documents/illegal_state/illegal_state_storage.md, documents/illegal_state/illegal_state_techniques.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -89,16 +89,13 @@ illegal and the technique that forecloses them is
 [illegal_state_catalog.md §3.17-§3.21 / §4.6](../illegal_state/illegal_state_capacity.md#317-an-over-committed-deploy-or-workload-host--vm--cluster-capacity-exceeded); this doc is the normative home of
 the model that catalog names.
 
-**Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
-Qualification is owed by [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md) for unit-tagged
-vectors, the total three-valued fit table, fixed placement, authored resource envelopes, exact-fit and
-one-short/over-capacity twins, volume identities, and witness-driven claims and manifests through its
-bounded corpus. Its shipped subjects must include `Amoebius.Capacity.Vector`, `Amoebius.Capacity.Fits`,
-`Amoebius.Placement.Witness` and `Amoebius.Storage.Witness`. Linking modules must not establish the full
-engine/environment matrix, elastic growth, physical storage geometry, object inventories, runtime/image
-accounting, provider-root arithmetic or accelerator residency. Those broader folds must remain outside
-the witness claim. Live storage mutation, device attachment, observed inventory and physical enforcement
-remain **UNVERIFIED** until their own qualified observations exist.
+Observed implementation: The [Phase 4](../../DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md)
+gate checks unit-tagged vectors, the total three-valued fit table, fixed placement, authored resource
+envelopes, exact-fit and one-short/over-capacity twins, and witness-driven manifests and claims
+[GateSpec:witness_manifests_capacity_storage]. `Amoebius.Capacity.Vector`, `Amoebius.Capacity.Fits`,
+`Amoebius.Placement.Witness`, and `Amoebius.Storage.Witness` are shipped subjects. The broader folds
+retain their own qualification boundaries. Live storage mutation, device attachment, observed inventory,
+and physical enforcement remain **UNVERIFIED** until their own qualified observations exist.
 
 **Specification** ([DL-0032](../decision_log.md#dl-0032--pure-dsl-claims-retain-their-validation-owners)).
 Qualification is owed by [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md) for the pure post-bind pipeline in its
@@ -249,17 +246,17 @@ are carried by
 
 ---
 
-### Phase-61 target Vault capacity validation — NOT VALIDATED
+### Phase-21 target Vault capacity validation — NOT VALIDATED
 
-Phase 61 must validate the bounded Vault source-population fold and its live projection. The target resident
+Phase 21 must validate the bounded Vault source-population fold and its live projection. The target resident
 population is 425,984 bytes, the derived usable Raft peak is 2,023,424 bytes, and the fixed raw backing is
 134,217,728 bytes; rotated audit requires at least 4,194,304 usable bytes and a 67,108,864-byte raw backing.
 One-byte-under cases must be rejected, while forced snapshot/history and audit rotation must stay inside the
 externally observed ext4 usable capacities.
 
-### Phase-63 target service-capacity validation — NOT VALIDATED
+### Phase-23 target service-capacity validation — NOT VALIDATED
 
-Phase 63 must add private provisions for the Grafana Patroni members/operator/webhook/gateway/pgAdmin,
+Phase 23 must add private provisions for the Grafana Patroni members/operator/webhook/gateway/pgAdmin,
 Prometheus/query proxy/Grafana, and Redis/Sentinel. Pure checks must reject one-byte-under Prometheus backing
 and fixed-budget mutation; live readback must require complete CPU, memory, and ephemeral-storage request/limit fields
 on all sixteen execution units. Three 256 MiB ext4 Postgres member backings and one 128 MiB Prometheus backing
@@ -267,16 +264,16 @@ must be mounted through the retained-storage contract, while Redis remains delib
 lane is universal `linux-cpu`; pristine Linux routing is Incus for Linux/Linux-CUDA, Lima for
 Apple, and WSL2 for Windows.
 
-### Phase-69 target content-store/workflow validation — NOT VALIDATED
+### Phase-29 target content-store/workflow validation — NOT VALIDATED
 
-Phase 69 must validate the `ObjectStoreDemand` logical peak with committed, concurrent, full
+Phase 29 must validate the `ObjectStoreDemand` logical peak with committed, concurrent, full
 failed-write-window, and observed-orphan terms. Exact-fit and every one-short boundary must reject before
 mutation; orphan credit must be withheld until both the finite horizon and an externally observed deletion.
-The live store must consume the Phase-62 four-drive MinIO raw/usable witness, and the six-source workflow
+The live store must consume the Phase-22 four-drive MinIO raw/usable witness, and the six-source workflow
 provision must cover the orchestrator,
 three Failover workers, content gateway, and completion collector with no accelerator term.
 
-[Phase 73](../../DEVELOPMENT_PLAN/phase_73_network_fabric_wireguard.md) owns the target live
+[Phase 33](../../DEVELOPMENT_PLAN/phase_33_network_fabric_wireguard.md) owns the target live
 `NetworkFabricSystemDemand` producer/consumer instance. The exact two-node peer graph must expand finite
 packet-rate, packet-size, queue-byte, rotated-log, CPU/memory reservation and ceiling,
 nodefs, listener, and host-process operands into one private row per node. Every one-unit-short capacity and a
@@ -289,40 +286,40 @@ targets the declared envelope on `linux-cpu`; it cannot prove every kernel, queu
 This document is normative capacity doctrine only. Delivery sequencing, completion status, and validation
 gates are owned by [../../DEVELOPMENT_PLAN/README.md](../../DEVELOPMENT_PLAN/README.md): the capacity/topology
 type discipline is assigned to **Phases 25 and 9** (the negative `.dhall` gate and the capacity/topology fold), with
-runtime realization of kubelet layout/image-store and engine/etcd transitions in **Phase 55**, host build and
-registry admission in **Phase 56**, presentation-rounded retained/uniform claims in **Phase 60**, Vault
-Raft/audit storage in **Phase 61**, BookKeeper/MinIO geometry in **Phase 62**, monitoring-work binding in
-**Phase 3** and TSDB live projection in **Phase 63**, failed-write orphan/GC admission in **Phase 69**, kernel
-fabric demand in **Phase 73**, the host/VM presentation cross-check in **Phase 89**, and the `ScalingPolicy`
-enaction in **Phase 79**, realtime Redis/WebSocket demand in **Phases 63 and 81–66**, and offline replay,
-upload, compatibility, and multi-zone fault demand in **Phases 67–70**. This doc never maintains a competing status ledger; it states the target shape and
+runtime realization of kubelet layout/image-store and engine/etcd transitions in **Phase 15**, host build and
+registry admission in **Phase 16**, presentation-rounded retained/uniform claims in **Phase 20**, Vault
+Raft/audit storage in **Phase 21**, BookKeeper/MinIO geometry in **Phase 22**, monitoring-work binding in
+**Phase 3** and TSDB live projection in **Phase 23**, failed-write orphan/GC admission in **Phase 29**, kernel
+fabric demand in **Phase 33**, the host/VM presentation cross-check in **Phase 49**, and the `ScalingPolicy`
+enaction in **Phase 39**, realtime Redis/WebSocket demand in **Phases 23 and 41–26**, and offline replay,
+upload, compatibility, and multi-zone fault demand in **Phases 27–30**. This doc never maintains a competing status ledger; it states the target shape and
 links back for status, per [documentation_standards.md §6](../documentation_standards.md#6-honesty-the-proventestedassumed-discipline).
 
 A bounded reservation implementation against the `Amoebius.Capacity.Scheduler` algebra is owed by
-[Phase 75](../../DEVELOPMENT_PLAN/phase_75_gateway_migration_drills.md). Two concurrent modeled-store attempts must create exactly one `Reserved`
+[Phase 35](../../DEVELOPMENT_PLAN/phase_35_gateway_migration_drills.md). Two concurrent modeled-store attempts must create exactly one `Reserved`
 row; `beginBinding`, `confirmBound`, and `ledgerOnlyAbsentRecovery` then retain one complete-resource debit and
 reach `Bound` across crashes at `Reserved`, `BindingInFlight`, and `Bound`. A changed-production crash-drop
 mutation must fail at the direct debit observation. This targets Register-2 evidence
 over three authored cuts, linked to Phase 4's `OneDebitPerReservation` invariant name. It cannot prove
-model-to-code refinement nor replaces Phase 59's live scheduler observations; modeled-store fidelity is
+model-to-code refinement nor replaces Phase 19's live scheduler observations; modeled-store fidelity is
 ASSUMED and live runtime fidelity is UNVERIFIED here.
 
-Phase 89's scoped contract must independently rederive 32 GiB of Lima guest-usable carves, apply the pinned
+Phase 49's scoped contract must independently rederive 32 GiB of Lima guest-usable carves, apply the pinned
 filesystem and sparse-image overhead plus 40 GiB minimum/4 GiB quantum, and exposes only a private 40 GiB
 `ProvisionedVmDiskCarve`. It must charge that witness once beside 64 GiB durable and 16 GiB cache pools, and fold
 the worst Metal coexistence epoch into a 19 GiB unified-memory debit; one-short and six semantic mutants must
 turn red. Physical Apple supply, Lima raw/allocated image bytes, guest mount/fs-type, and Metal allocation
 readbacks remain UNVERIFIED.
 
-**Phase-55 target capacity boundary — NOT VALIDATED.** The contract must retain a complete pristine-Incus
+**Phase-15 target capacity boundary — NOT VALIDATED.** The contract must retain a complete pristine-Incus
 observed inventory and effective etcd/kubelet configuration readback. Its live challenge must boundary-fill
 finite `Unified` and distinct `SplitRuntime` ext4 identities and observe the next allocation fail with
 `ENOSPC`; `SplitImage` must reject before create. Independent observers must cover the
 etcd/audit/kubelet transition-high-water bounds, node/host/bootstrap coordinator/per-process cgroup envelopes,
-and complete CNI/CSI/OCI/backing-pool inventory. This target uses the Phase-55 `linux-cpu` lane; every hardware
+and complete CNI/CSI/OCI/backing-pool inventory. This target uses the Phase-15 `linux-cpu` lane; every hardware
 substrate can run that lane, using Incus on Linux, Lima on Apple, or WSL2 on Windows for a pristine Linux host.
 
-**Phase-56 target capacity boundary — NOT VALIDATED.** The gate must apply the same
+**Phase-16 target capacity boundary — NOT VALIDATED.** The gate must apply the same
 declared/provisioned/observed discipline to the host build and bootstrap registry: the build must be admitted
 against the catalog's own 32 GiB scratch and
 16 GiB cache provisions — sized for the plain-Ubuntu monocontainer, where the retired 96/64 GiB pair was sized
@@ -330,19 +327,19 @@ for a CUDA devel base and exceeded the substrate's free space. Independent obser
 CPU throttling, child OOM kill, and bounded scratch/cache `ENOSPC`. Registry admission must deduplicate the
 exact digest/object inventory against observed residents, charge upload workspaces and failed-upload residue,
 reject conflicting metadata and one-byte under-provision before mutation, and place the finite registry/proxy
-execution and storage demand on the Phase-55 node. Phase 62 owns the MinIO-backed rehome and backbone
+execution and storage demand on the Phase-15 node. Phase 22 owns the MinIO-backed rehome and backbone
 resource-projection challenge.
 
-**Phase-58 target capacity boundary — NOT VALIDATED.** One coherent authenticated live snapshot must be normalized
+**Phase-18 target capacity boundary — NOT VALIDATED.** One coherent authenticated live snapshot must be normalized
 before mutation, unknown commitments or an over-bound CR child fail closed, and a snapshot-bound typed target
 must be consumed once. The Register-3 corpus must independently observe exact child requests/limits/storage,
 a one-Pod quota admitting only one of two simultaneous child submissions with zero over-allocation, and a
-byte-stable immediate rerun. Phase 59 owns the scheduler-allocation challenge: the reservation CRD must reach
+byte-stable immediate rerun. Phase 19 owns the scheduler-allocation challenge: the reservation CRD must reach
 `Reserved` and `BindingInFlight` before the Kubernetes Binding, two simultaneous candidates must contend on
 one aggregate root resourceVersion with exactly one winner and zero over-allocation, and both same-UID records
 must remain single-debit and byte-stable on immediate rerun.
 
-**Phase-60 target capacity boundary — NOT VALIDATED.** Before materialization, the independent fold must
+**Phase-20 target capacity boundary — NOT VALIDATED.** Before materialization, the independent fold must
 establish a total raw allocation of `402653184` bytes within the named `536870912`-byte durable backing, with
 the two witness images fixed at 256 MiB and 128 MiB and cache/node-ephemeral identities excluded. The live
 observer must match raw image length, ext4 presentation, and required usable capacity, then reach `ENOSPC` at
@@ -352,14 +349,14 @@ post-rounding debit and verified-migration high-water/cleanup boundaries. No cur
 available on every hardware substrate; use Incus on native Linux/Linux-CUDA, Lima on Apple, or WSL2 on
 Windows when a pristine Linux host is required.
 
-**Phase-62 target capacity boundary — NOT VALIDATED.** The pure corpus must cover six-arm MinIO producer
+**Phase-22 target capacity boundary — NOT VALIDATED.** The pure corpus must cover six-arm MinIO producer
 geometry, erasure healing, failed-write orphans, uniform four-drive claim debit, BookKeeper quorum/recovery,
 and exact-fit/one-byte-over boundaries. Live readback must match complete CPU, memory, and ephemeral-storage
 fields plus retained volumes for every execution unit; 53 SSA object projections and 11 Haskell renderer
 projections must be exact. Offload must produce 19 MinIO objects while observed hot-tier bytes remain under
 the 65,536-byte cap. No current Register-3 ledger is asserted here.
 
-**Phase-76 target capacity boundary — NOT VALIDATED.** `PulumiExecutionDemand` must account for both live
+**Phase-36 target capacity boundary — NOT VALIDATED.** `PulumiExecutionDemand` must account for both live
 executors at a `BoundedParallel 2` peak, including CPU, memory, pod-ephemeral, plugin-cache, and workspace
 bytes; each one-short case must refuse before continuation. `PulumiCheckpointObjectDemand` must derive a six-object,
 393,216-byte peak with a named budget, serial overlap, retained revisions, failed-partial exposure, GC horizon,
@@ -369,7 +366,7 @@ Vault/MinIO observers must challenge the executor and checkpoint arms. Actual pr
 EKS/node-root supply, and managed-node allocatable/CRI/filesystem enforcement remain UNVERIFIED because AWS
 authority was invalid.
 
-**Phase-78 target capacity boundary — NOT VALIDATED.** The pure storage side of `CreateProviderCapacity` must
+**Phase-38 target capacity boundary — NOT VALIDATED.** The pure storage side of `CreateProviderCapacity` must
 have an exact action domain of one volume
 create plus one durable-checkpoint write, gated by the fresh snapshot fingerprint and a single-use batch. The
 migration witness simultaneously admits old+new rounded bytes, two provider volume slots, workspace, copy CPU/
@@ -377,25 +374,25 @@ memory/pod-ephemeral/pod slot, and two distinct CSI attachments; eight one-short
 retained-storage drill may validate only an analogue and checkpoint-class accounting. Provider quota observation, actual
 EBS creation/migration, and receipt-bound cloud readback remain UNVERIFIED.
 
-**Phase-79 target capacity boundary — NOT VALIDATED.** Phase 79 must implement the node side of the
+**Phase-39 target capacity boundary — NOT VALIDATED.** Phase 39 must implement the node side of the
 `ScalingPolicy` arm in `Amoebius.Cluster.NodeProvisioner`.
 Workflow-completion and load signals derive a finite target; the worst-case instance, vCPU, node-root EBS,
 CPU, memory, pod-ephemeral, pod-slot, CNI, CSI-attachment, and capability obligations refuse before provider
 permission when any ceiling is short. Repeated attachment to one PVC must be deduplicated while distinct
 old/new PVCs during replacement must not be. The gate must challenge pure contracts and a retained-Kubernetes
 signal analogue; live provider
-quota, node supply, root-EBS geometry, and scheduler admission remain UNVERIFIED. Owed by [Phase 79](../../DEVELOPMENT_PLAN/phase_79_provider_dynamic_nodes.md).
+quota, node supply, root-EBS geometry, and scheduler admission remain UNVERIFIED. Owed by [Phase 39](../../DEVELOPMENT_PLAN/phase_39_provider_dynamic_nodes.md).
 
-**Phase-80 target capacity boundary — NOT VALIDATED.** Phase 80 must add the Tier-1 cache-capacity
+**Phase-40 target capacity boundary — NOT VALIDATED.** Phase 40 must add the Tier-1 cache-capacity
 specialization in `Amoebius.Jit.CacheBudget`. Admission must deduplicate
 equal digests, rejects conflicting sizes, keeps observed-present bytes charged even when deletion is proposed,
 must account for the largest finite concurrent temporary overlap, and must require both the owner `emptyDir`
 and pod ephemeral-storage request to cover the provisioned demand. The retained owner/client drill must
 observe a 121 MiB high-water mark within a 160 MiB cache budget, prune an unpinned entry, preserve a pinned
 entry, and leave no temporary residue. This cannot validate cross-node reuse, Tier-2 model capacity, Tier-3 CUDA cache
-capacity, or every substrate's physical limits. Owed by [Phase 80](../../DEVELOPMENT_PLAN/phase_80_determinism_jitcache.md).
+capacity, or every substrate's physical limits. Owed by [Phase 40](../../DEVELOPMENT_PLAN/phase_40_determinism_jitcache.md).
 
-**Phase-93 target capacity boundary — NOT VALIDATED.** Phase 93 must add a scoped CUDA admission
+**Phase-53 target capacity boundary — NOT VALIDATED.** Phase 53 must add a scoped CUDA admission
 specialization. The pure adapter must reject a CPU target, fewer than 200
 steps, fewer than ten million parameters, non-whole-device count, inconsistent reserve/net geometry, a net-
 allocatable one-short, and a current-free one-short before modeled effects; the raw-VRAM mutant must turn red.

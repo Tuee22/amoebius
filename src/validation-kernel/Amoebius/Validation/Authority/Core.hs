@@ -3,7 +3,7 @@
 -- | Shared generic runner and retained custody implementation.
 -- Public runner and custody modules expose only their intended API subsets.
 module Amoebius.Validation.Authority.Core
-( SeedCase (..), SeedAttempt (..), SeedOutcome (..), SeedProtocol (..), defaultSeedProtocol, renderSeedOutcome, runSeedProtocol, runCapturedSeedProtocol, seedCases , seedGreen, attemptRuns, seedInterrupted   , closureDigest , CommandOutcome (..), CustodyConfig (..), defaultCustodyConfig, acceptPhase, demoFile, previewPhase, replayThrough, receiptPublicationBound, resetGeneration, runFresh, voidFromPhase, receiptCompatibility , StatusSurface (..), patchToFrontier, recordedFrontier, statusSurface, statusPrefixDigest, surfaceConsistent, surfaceDigest   , GenerationId, Receipt (..), SeedRecord (..), Store (..), archivedBundlePath, archivedKernelCap, auditArchivedInventory , digestShape, generationDirectory, governanceDigest, latestGeneration, latestWholePostimage, parseReceipt, parseSeed, readArchivedBundles, readArchivedBundlesWith, readCurrentArchivedBundles, readRecord, readSeed , renderReceipt, renderSeed, verifierDigest, writeArchivedReceipt, writeRecord, writeReplayVoid, writeSeed, rollbackOnLeft, withResult, withResults , GateOutcome (..), PassedGate, RunnerConfig (..), RunnerRefusal (..), compiledBlocks, defaultRunnerConfig, reproducibleCore, Ledger, parseLedger, ledgerGreen, ledgerDigest, suiteLedger, renderRefusal, roleFor, runGate, specDigest , BinaryOutcome (..), Nonce (..), SpineOutcome (..), freshNonce, perturbInput, runSpineFact, HygieneReport (..), CapturedSource, captureSource, capturedSourceDigest, capturedSourceFiles, capturedSourceBytes , capturedSourceRuns, parseSourceInventory, docCheckRoot, hygieneGreen, hygieneProblems, hygieneRow, kernelBudget, kernelRoots, isRunModule, phaseLiteral, haskellFilesUnder, materializeSource, verifySourceCopy , rewriteCapturedSource, runRootWithinFrame, renderHygiene, vocabularyTypes, TreePurpose (..), TreeNode (..), classifyTreeNode, walkFilesUnder, walkFilesUnderWith, sourceAttempt, readSourceBytes, readSourceText, LegacyFinding (..), LegacyObservation (..), LegacyReport (..) , legacyRequirementsAt, observeLegacy, observeLegacyMany, auditLegacyReports, renderLegacyReports, LegacyCollection, collectLegacy, inheritLegacyCollection, auditLegacyCollection, legacyCollectionRuns, legacyCollectionEvidence, legacyQualificationSupported , LegacyQualification, qualifyLegacy, qualifiedLegacyReports, auditQualifiedLegacyReports, runLegacyProbe, runAuthorityObservation, runSolverReintroductions, readImages, KillTable (..), Locus (..), MutantOutcome (..), Operator (..), SubjectChangeWitness (..), allOperators, applyLocus , renderMutantOutcome, enumerateLoci, isAttributed, truncateListLocus, killTable, renderKillTable, renderOperator, sampleLoci , ObservedRun (..), chainDigest, observe, observeNativeCabal, observedDigest, renderObserved, sha256Hex, ActualPreparedTuple, observeActualTuple, observeActualNativeCabal , NativeCabalRequest, prepareNativeCabalRequest, nativePlanWireTool, sha256Bytes, renderTsv, OracleTranscriptKind (..), inspectOracleTranscript , PackageGraph (..), SpecProblem (..), VerifiedSpec (..), executableClosure, libraryClosure, internalDependencies, loadPackageGraph, moduleSourcePath, parsePackageGraph, renderSpecProblem, verifySpec, verifySpecAgainst, verifyOracle, sourceTokens , sourceTree, sourceDirectives, resolveSpec, bindPhaseSpec, requiredSuiteRows) where
+( SeedCase (..), SeedAttempt (..), SeedOutcome (..), SeedProtocol (..), defaultSeedProtocol, renderSeedOutcome, runSeedProtocol, runCapturedSeedProtocol, seedCases , seedGreen, attemptRuns, seedInterrupted   , closureDigest , CommandOutcome (..), CustodyConfig (..), defaultCustodyConfig, acceptPhase, demoFile, diagnosePhase, runnerConfig, gateSelectorRefusal, ratchetAfterRaise, ratchetRaiseDecisions, mergeUnitScopes, unitKeysAligned, newNativeScope, recordScopeFact, scopeFactValues, NativeScope, custodyHelperControls, previewPhase, replayThrough, receiptPublicationBound, resetGeneration, runFresh, voidFromPhase, receiptCompatibility , StatusSurface (..), patchToFrontier, recordedFrontier, statusSurface, statusPrefixDigest, surfaceConsistent, surfaceDigest   , GenerationId, Receipt (..), SeedRecord (..), Store (..), archivedBundlePath, archivedKernelCap, auditArchivedInventory , digestShape, generationDirectory, governanceDigest, latestGeneration, latestWholePostimage, parseReceipt, parseSeed, readArchivedBundles, readArchivedBundlesWith, readCurrentArchivedBundles, readRecord, readSeed , renderReceipt, renderSeed, verifierDigest, writeArchivedReceipt, writeRecord, writeReplayVoid, writeSeed, rollbackOnLeft, withResult, withResults , GateOutcome (..), PassedGate, RunnerConfig (..), RunnerRefusal (..), compiledBlocks, defaultRunnerConfig, reproducibleCore, Ledger, parseLedger, ledgerGreen, ledgerDigest, suiteLedger, renderRefusal, roleFor, runGate, specDigest , BinaryOutcome (..), Nonce (..), SpineOutcome (..), freshNonce, perturbInput, runSpineFact, HygieneReport (..), CapturedSource, captureSource, capturedSourceDigest, capturedSourceFiles, capturedSourceBytes , capturedSourceRuns, parseSourceInventory, docCheckRoot, hygieneGreen, hygieneProblems, hygieneRow, kernelBudget, kernelRoots, isRunModule, phaseLiteral, haskellFilesUnder, materializeSource, verifySourceCopy , rewriteCapturedSource, runRootWithinFrame, renderHygiene, vocabularyTypes, TreePurpose (..), TreeNode (..), classifyTreeNode, walkFilesUnder, walkFilesUnderWith, sourceAttempt, readSourceBytes, readSourceText, LegacyFinding (..), LegacyObservation (..), LegacyReport (..) , legacyRequirementsAt, observeLegacy, observeLegacyMany, auditLegacyReports, renderLegacyReports, LegacyCollection, collectLegacy, inheritLegacyCollection, auditLegacyCollection, legacyCollectionRuns, legacyCollectionEvidence, legacyQualificationSupported , LegacyQualification, qualifyLegacy, qualifiedLegacyReports, auditQualifiedLegacyReports, runLegacyProbe, runAuthorityObservation, runSolverReintroductions, readImages, KillTable (..), Locus (..), MutantOutcome (..), Operator (..), SubjectChangeWitness (..), allOperators, applyLocus , renderMutantOutcome, enumerateLoci, isAttributed, truncateListLocus, killTable, renderKillTable, renderOperator, sampleLoci , ObservedRun (..), chainDigest, observe, observeNativeCabal, observedDigest, renderObserved, sha256Hex, ActualPreparedTuple, observeActualTuple, observeActualNativeCabal , NativeCabalRequest, prepareNativeCabalRequest, nativePlanWireTool, sha256Bytes, renderTsv, OracleTranscriptKind (..), inspectOracleTranscript , PackageGraph (..), SpecProblem (..), VerifiedSpec (..), executableClosure, libraryClosure, internalDependencies, loadPackageGraph, moduleSourcePath, parsePackageGraph, renderSpecProblem, verifySpec, verifySpecAgainst, verifyOracle, sourceTokens , sourceTree, sourceDirectives, resolveSpec, bindPhaseSpec, requiredSuiteRows) where
 import Control.Monad (forM, unless, when, foldM, join, filterM, void, forM_, guard)
 import Data.Either (isRight)
 import Data.Maybe (listToMaybe, fromMaybe, isJust, isNothing, mapMaybe, catMaybes)
@@ -18,7 +18,7 @@ import Amoebius.Plan.StatusFrontier qualified as Status
 import Amoebius.Validation.GateSpec
 import Distribution.PackageDescription ( hsSourceDirs, BuildInfo (..), Executable (..), GenericPackageDescription (..), Library (..) , LibraryName (..), PackageFlag (..), TestSuite (..), TestSuiteInterface (..), BuildType (Simple) , buildType, setupBuildInfo )
 import Distribution.Utils.Path (getSymbolicPath)
-import Data.List (nub, sort, isSuffixOf, transpose, intercalate, sortOn, isPrefixOf)
+import Data.List (nub, sort, isSuffixOf, transpose, intercalate, intersperse, sortOn, isPrefixOf, mapAccumL)
 import Data.Map.Strict qualified as Map
 import Data.Set qualified as Set
 import Amoebius.Toolchain.Acquire qualified as Tools
@@ -27,14 +27,19 @@ import Amoebius.Plan.Legacy qualified as Legacy
 import Amoebius.Validation.Custody.Preflight hiding (HardwareBeforeBarrier)
 import Amoebius.Validation.GateSpec.Registry (registeredSpecInputs)
 import Amoebius.Validation.Runner.Capture
-import Control.Exception (Exception, IOException, try, finally, bracket, catch, throwIO, onException)
+import Control.Exception (Exception, IOException, SomeException, fromException, try, finally, bracket, catch, evaluate, throwIO, onException)
+import Control.Concurrent.MVar (newMVar, withMVar)
+import Amoebius.Validation.Runner.Iteration qualified as Iteration
+import Amoebius.Validation.Runner.Matrix (hostAdmission, matrixHardCap, matrixWidth, probeHostCapacity, runUnits, serialWidth, widthValue)
+import Amoebius.Validation.Runner.WarmTree qualified as WarmTree
 import Data.Text.IO qualified as TextIO
-import Data.Time.Clock (getCurrentTime)
+import Data.Time.Clock (UTCTime, getCurrentTime)
 import Data.Char (isDigit, isAlphaNum, isUpper, toLower)
 import Amoebius.Plan.ValidationRecordPath (isValidationRecordPath, validationRecordRoot)
 import Data.ByteString qualified as ByteString
 import Data.ByteString.Base64 qualified as Base64
 import Data.ByteString.Lazy qualified as Lazy
+import Data.Binary qualified as Binary
 import Codec.Compression.GZip qualified as GZip
 import System.Environment (getExecutablePath)
 import System.IO.Error (isDoesNotExistError, tryIOError, ioeGetErrorString)
@@ -237,9 +242,9 @@ closureDigest root graph verified verifier governance = do
     pure [(path,maybe contents id (lookup path projection)) | (path,contents) <- corpus]
   digests <- mapM (\file -> (\contents -> Text.pack file <> "\t" <> sha256Hex contents) <$> readSourceText (root </> file)) files
   pure (sha256Hex (Text.unlines (digests <> ["document\t" <> Text.pack path <> "\t" <> sha256Hex contents | (path,contents) <- sort documents] <> ["verifier\t" <> verifier, "governance\t" <> governance, "subjects\t" <> Text.pack (show (gateSubjects spec))])))
-data CustodyConfig = CustodyConfig { custodyRoot :: FilePath, custodyStore :: Store, custodyDocCheckCap :: Int , custodyMutantLimit :: Maybe Int, custodyCabal :: Maybe FilePath, custodyCompiler :: Maybe FilePath } deriving (Eq, Show)
+data CustodyConfig = CustodyConfig { custodyRoot :: FilePath, custodyStore :: Store, custodyDocCheckCap :: Int , custodyCabal :: Maybe FilePath, custodyCompiler :: Maybe FilePath } deriving (Eq, Show)
 defaultCustodyConfig :: FilePath -> CustodyConfig
-defaultCustodyConfig root = CustodyConfig root (Store ".build/certification") 7000 Nothing Nothing Nothing
+defaultCustodyConfig root = CustodyConfig root (Store ".build/certification") 7000 Nothing Nothing
 archiveRoot :: CustodyConfig -> FilePath
 archiveRoot config = custodyRoot config </> "validation-records"
 data CommandOutcome = CommandOutcome { outcomeExit :: ExitCode, outcomeLines :: [Text] } deriving (Eq, Show)
@@ -251,7 +256,7 @@ runnerConfig :: CustodyConfig -> Int -> RunnerConfig
 runnerConfig config ordinal =
   (defaultRunnerConfig (custodyRoot config) ordinal)
     { runnerHygienePreflight = False, runnerDocCheckCap = custodyDocCheckCap config
-    , runnerMutantLimit = custodyMutantLimit config, runnerCabal = fromMaybe "cabal" (custodyCabal config)
+    , runnerMutantLimit = Nothing, runnerCabal = fromMaybe "cabal" (custodyCabal config)
     , runnerCompiler = custodyCompiler config }
 runFresh :: CustodyConfig -> Int -> GateSpec -> Maybe (Text, PassedGate) -> IO (Either RunnerRefusal GateOutcome)
 runFresh config ordinal spec predecessor = either (Left . SourceCaptureRefused) id <$> sourceAttempt (withResult (archivedKernelCap (custodyRoot config)) (pure . Left . KernelRatchetUnavailable) $ \cap -> do
@@ -263,7 +268,10 @@ runFresh config ordinal spec predecessor = either (Left . SourceCaptureRefused) 
         let native = config {custodyCompiler = Just (Tools.acquisitionCompiler selected), custodyCabal = Just (Tools.acquisitionPackageTool selected)}
             settings = (runnerConfig native ordinal) {runnerPredecessorDigest = fmap fst predecessor, runnerPredecessorGate = fmap snd predecessor, runnerLastAcceptedKernelLines = cap}
         now <- getCurrentTime
-        runGate settings {runnerRunRoot = runnerRunRoot settings </> Text.unpack (sha256Hex (Text.pack (show now)))} spec
+        maybe (runGate settings {runnerRunRoot = runnerRunRoot settings </> Text.unpack (sha256Hex (Text.pack (show now)))} spec) (pure . Left . SourceCaptureRefused) (gateSelectorRefusal settings)
+-- A gate command never carries a subset selector (DL-0045); only in-process fixtures set one.
+gateSelectorRefusal :: RunnerConfig -> Maybe Text
+gateSelectorRefusal settings = fmap (\limit -> "GATE-SUBSET-SELECTOR: a gate command carries the mutant limit " <> showText limit) (runnerMutantLimit settings)
 -- Reproduce the recorded immediate predecessor; metadata alone supplies no handle.
 -- Outer Nothing is metadata refusal; Just carries the admitted reproduction's possible pass.
 reproducePredecessor :: CustodyConfig -> Text -> StatusSurface -> [(Receipt, FilePath)] -> Int -> IO (Maybe (Maybe (Text, PassedGate)))
@@ -327,11 +335,7 @@ admitPredecessor config verifier surface bundles receipt path = case resolveSpec
         Right outcome | reproducibleDigest (candidateReproducibleCore (outcomeCandidate outcome)) closure verifier governanceDigest == receiptReproducible receipt -> outcomePassed outcome
         _ -> Nothing
 gatherFacts :: CustodyConfig -> Int -> GateSpec -> IO (Either Text (PreflightFacts, StatusSurface, Maybe SeedRecord, [Receipt], [(Receipt, FilePath)], Text, Maybe (Text, PassedGate)))
-gatherFacts config ordinal spec = withResults
-  (auditArchivedInventory (custodyRoot config)) (archivedKernelCap (custodyRoot config)) (pure . Left) $ \(digest, _) cap ->
-    gatherFactsChecked config ordinal spec digest cap
-gatherFactsChecked :: CustodyConfig -> Int -> GateSpec -> Text -> Maybe Int -> IO (Either Text (PreflightFacts, StatusSurface, Maybe SeedRecord, [Receipt], [(Receipt, FilePath)], Text, Maybe (Text, PassedGate)))
-gatherFactsChecked config ordinal spec archiveDigest cap = do
+gatherFacts config ordinal spec = withResult (archivedKernelRatchet (custodyRoot config)) (pure . Left) $ \(archiveDigest, cap) -> do
   let root = custodyRoot config
       store = custodyStore config
   withResult (statusSurface root) (pure . Left) $ \recorded -> do
@@ -339,18 +343,14 @@ gatherFactsChecked config ordinal spec archiveDigest cap = do
       seed <- latestGeneration store verifier
       withResult (readCurrentArchivedBundles (archiveRoot config) verifier) (pure . Left) $ \bundles ->
         withResult (pure (latestWholePostimage (map fst bundles))) (pure . Left) $ \latest -> do
-          let receipts = [receipt | (receipt, _) <- bundles, isNothing (receiptResetCause receipt)]
-          let barrier = any (\receipt -> Just (receiptPhase receipt) == PhaseIdentity.roleOrdinal PhaseIdentity.DslBarrier && lookup (receiptPhase receipt) (surfaceReceipts recorded) == Just (receiptReproducible receipt)) receipts
+          let receipts = filter (isNothing . receiptResetCause) (map fst bundles)
+              donePhases = [phase | Just frontier <- [recordedFrontier recorded], phase <- PhaseIdentity.phaseOrdinals, Status.phaseStatusAt frontier phase == Status.Done]
+              barrier = any (\receipt -> Just (receiptPhase receipt) == PhaseIdentity.roleOrdinal PhaseIdentity.DslBarrier && lookup (receiptPhase receipt) (surfaceReceipts recorded) == Just (receiptReproducible receipt)) receipts
           hygiene <- hygieneRow root cap (custodyDocCheckCap config)
           compatible <- mapM (\phase -> case resolveSpec registeredSpecInputs phase of
             Left _ -> pure (phase, Nothing)
-            Right (_, current) -> do
-              closure <- closureFor config current verifier
-              pure (phase, Just (closure, renderGateSpec current)))
-            [phase | Just f <- [recordedFrontier recorded], phase <- PhaseIdentity.phaseOrdinals, Status.phaseStatusAt f phase == Status.Done]
-          let frontier = recordedFrontier recorded
-              donePhases = [phase | Just f <- [frontier], phase <- PhaseIdentity.phaseOrdinals, Status.phaseStatusAt f phase == Status.Done]
-              doneWithout = [phase | phase <- donePhases, phase `notElem` map fst (surfaceReceipts recorded)]
+            Right (_, current) -> (\closure -> (phase, Just (closure, renderGateSpec current))) <$> closureFor config current verifier) donePhases
+          let doneWithout = [phase | phase <- donePhases, phase `notElem` map fst (surfaceReceipts recorded)]
               receiptMatches phase digest receipt = receiptCompatibility phase digest verifier governanceDigest (lookup phase compatible >>= id) receipt == Right ()
               notReproduced = [phase | phase <- donePhases
                 , Just digest <- [lookup phase (surfaceReceipts recorded)]
@@ -359,9 +359,8 @@ gatherFactsChecked config ordinal spec archiveDigest cap = do
           predecessor <- if null notReproduced && null doneWithout && (gateRole spec /= HardwareGate || barrier) then join <$> reproducePredecessor config verifier recorded bundles ordinal else pure Nothing
           let committed = if ordinal == PhaseIdentity.phaseDomainLowerOrdinal || not (null notReproduced && null doneWithout) then Nothing else Just (isJust predecessor)
           host <- if gateRole spec == HardwareGate && surfaceConsistent recorded && barrier && null notReproduced && null doneWithout && committed == Just True then hostFacts else pure (HostFacts [HardwareFree])
-          pure (Right (PreflightFacts spec (surfaceDigest recorded) acceptedPostimage (surfaceConsistent recorded) committed doneWithout notReproduced []
-            barrier
-            host (hygieneProblems hygiene) Nothing, recorded, seed, receipts, bundles, archiveDigest, predecessor))
+          let facts = PreflightFacts spec (surfaceDigest recorded) acceptedPostimage (surfaceConsistent recorded) committed doneWithout notReproduced [] barrier host (hygieneProblems hygiene) Nothing
+          pure (Right (facts, recorded, seed, receipts, bundles, archiveDigest, predecessor))
 archiveStable :: CustodyConfig -> [(Receipt, FilePath)] -> Either Text Text -> IO Bool
 archiveStable config before previous = (\audited current -> case (previous, audited) of (Right old, Right (now, _)) -> old == now && current == Right before; _ -> False)
   <$> auditArchivedInventory (custodyRoot config) <*> (verifierDigest >>= readCurrentArchivedBundles (archiveRoot config))
@@ -483,56 +482,57 @@ voidFromPhase config _ recorded phase reason failure = withResult (fmap (fmap sn
         [(receipt, path) | (receipt, path) <- bundles, receiptPhase receipt >= phase
           , lookup (receiptPhase receipt) (surfaceReceipts recorded) == Just (receiptReproducible receipt)]
 replayThrough :: CustodyConfig -> Maybe Int -> IO CommandOutcome
-replayThrough config through = withResult (auditArchivedInventory (custodyRoot config)) (pure . refuse . pure) (const (replayThroughChecked config through))
-replayThroughChecked :: CustodyConfig -> Maybe Int -> IO CommandOutcome
-replayThroughChecked config through = do
-  let root = custodyRoot config
-  withResult (statusSurface root) (pure . refuse . pure) $ \recorded -> case recordedFrontier recorded of
+replayThrough config through = withResult (auditArchivedInventory (custodyRoot config)) (pure . refuse . pure) $ \_ ->
+  withResult (statusSurface (custodyRoot config)) (pure . refuse . pure) $ \recorded -> case recordedFrontier recorded of
       Nothing -> pure (refuse ["the tracker does not record one frontier"])
       Just frontier -> do
         verifier <- verifierDigest
         let donePhases = [phase | phase <- PhaseIdentity.phaseOrdinals, Status.phaseStatusAt frontier phase == Status.Done, maybe True (phase <=) through]
-        withResult (ensureGeneration config verifier "replay" recorded) (pure . refuse . pure . ("generation not recorded: " <>)) $ \seed -> do
-            result <- foldM (replayOne config seed verifier) (Right []) donePhases
-            pure $ case result of
-              Left problem -> refuse problem
-              Right lines' -> CommandOutcome ExitSuccess ("replay complete for " <> Text.intercalate "," (map (Text.pack . show) donePhases) : reverse lines')
-replayOne :: CustodyConfig -> SeedRecord -> Text -> Either [Text] [Text] -> Int -> IO (Either [Text] [Text])
-replayOne _ _ _ (Left problem) _ = pure (Left problem)
-replayOne config seed verifier (Right done) phase = do
-  withResults (statusSurface (custodyRoot config)) (readCurrentArchivedBundles (archiveRoot config) verifier)
-    (\problem -> pure (Left (reverse done <> [problem]))) $ \recorded bundles -> case lookup phase (surfaceReceipts recorded) of
-      Nothing -> pure (Left (reverse done <> ["STATUS-WITHOUT-RECEIPT: phase " <> Text.pack (show phase) <> " is Done without a receipt line"]))
-      Just recordedDigest -> case (resolveSpec registeredSpecInputs phase, recordedFrontier recorded) of
-            (Left problems, _) -> pure (Left (reverse done <> problems))
-            (_, Nothing) -> pure (Left (reverse done <> ["the tracker does not record one frontier"]))
-            (Right (_, spec), Just frontier) -> do
-              snapshot <- fmap (fmap fst) (auditArchivedInventory (custodyRoot config))
-              reproduced <- if null done then pure Nothing else reproducePredecessor config verifier recorded bundles phase
-              if phase /= PhaseIdentity.phaseDomainLowerOrdinal && (null done || isNothing reproduced)
-                then pure (Left (reverse done <> ["PredecessorNotReproduced: no freshly replayed and exact-read immediate predecessor for phase " <> Text.pack (show phase)]))
-                else do
-                  runOutcome <- runFresh config phase spec (join reproduced)
-                  case runOutcome of
-                    Left refusal -> do
-                      voided <- voidFromPhase config verifier recorded phase "runner-refusal" (renderRefusal refusal)
-                      pure (Left (reverse done <> ["RUNNER: " <> renderRefusal refusal] <> either (\problem -> ["void record unavailable: " <> problem]) (const []) voided))
-                    Right outcome -> do
-                      closure <- closureFor config spec verifier
-                      let candidate = outcomeCandidate outcome
-                          reproducible = reproducibleDigest (candidateReproducibleCore candidate) closure verifier governanceDigest
-                      if not (candidateGreen candidate)
-                        then do
-                          voided <- voidFromPhase config verifier recorded phase "gate-red" (Text.unlines (renderRows candidate))
-                          pure (Left (reverse done <> ["PredecessorNotReproduced: phase " <> Text.pack (show phase) <> " recorded " <> recordedDigest <> " but its gate is red on the current tree:"] <> [line | line <- renderRows candidate, not ("\tgreen" `Text.isSuffixOf` line)] <> either (\problem -> ["void record unavailable: " <> problem]) (const []) voided))
-                        else do
-                          stable <- archiveStable config bundles snapshot
-                          if not stable then pure (Left (reverse done <> ["archive changed during the replay gate"])) else do
-                            (commit, issuedAt) <- issuanceStamp (custodyRoot config)
-                            let receipt = receiptFromGate seed spec outcome closure reproducible commit issuedAt []
-                            patch <- patchToFrontier (custodyRoot config) frontier (Map.insert phase reproducible (Map.fromList (surfaceReceipts recorded)))
-                            withResult (publishReceipt config spec outcome patch receipt) (pure . Left . (reverse done <>) . pure . ("receipt not recorded: " <>)) $ \_ ->
-                              pure (Right (("phase " <> Text.pack (show phase) <> if reproducible == recordedDigest then "\treproduced (new archive)" else "\trefreshed (" <> Text.take 16 recordedDigest <> " -> " <> Text.take 16 reproducible <> ")") : done))
+        withResult (ensureGeneration config verifier "replay" recorded) (pure . refuse . pure . ("generation not recorded: " <>)) $ \seed ->
+          withResult (readCurrentArchivedBundles (archiveRoot config) verifier) (pure . refuse . pure) $ \bundles -> do
+            snapshot <- fmap (fmap fst) (auditArchivedInventory (custodyRoot config))
+            -- Every gate runs on unchanged source; publication waits until the fold ends (DL-0048).
+            (green, stopped) <- replayFold config recorded Nothing [] donePhases
+            stable <- archiveStable config bundles snapshot
+            if not stable then pure (refuse ["archive changed during the replay gates"]) else do
+              published <- foldM (publishReplayed config seed frontier) (Right []) (reverse green)
+              case (published, stopped) of
+                (Left problem, _) -> pure (refuse problem)
+                (Right lines', Nothing) -> pure (CommandOutcome ExitSuccess ("replay complete for " <> Text.intercalate "," (map showText donePhases) : reverse lines'))
+                (Right lines', Just (phase, reason, detail)) -> withResult (statusSurface (custodyRoot config)) (pure . refuse . (reverse lines' <>) . pure) $ \current -> do
+                  voided <- if reason `elem` ["gate-red", "runner-refusal"] then voidFromPhase config verifier current phase reason detail else pure (Right [])
+                  pure (refuse (reverse lines' <> ["PredecessorNotReproduced: phase " <> showText phase <> " (" <> reason <> ")", detail] <> either (\problem -> ["void record unavailable: " <> problem]) (const []) voided))
+data ReplayRun = ReplayRun Int GateSpec GateOutcome Text Text Text
+-- Run each Done phase in table order, threading the previous green phase's exact-source pass.
+replayFold :: CustodyConfig -> StatusSurface -> Maybe (Text, PassedGate) -> [ReplayRun] -> [Int] -> IO ([ReplayRun], Maybe (Int, Text, Text))
+replayFold _ _ _ done [] = pure (done, Nothing)
+replayFold config recorded predecessor done (phase : rest) = case (lookup phase (surfaceReceipts recorded), resolveSpec registeredSpecInputs phase) of
+  (Nothing, _) -> pure (done, Just (phase, "status-without-receipt", "STATUS-WITHOUT-RECEIPT: phase " <> showText phase <> " is Done without a receipt line"))
+  (_, Left problems) -> pure (done, Just (phase, "specification", Text.intercalate "; " problems))
+  (Just recordedDigest, Right (_, spec))
+    | phase /= PhaseIdentity.phaseDomainLowerOrdinal && isNothing predecessor -> pure (done, Just (phase, "predecessor", "no freshly replayed immediate predecessor for phase " <> showText phase))
+    | otherwise -> do
+        runOutcome <- runFresh config phase spec predecessor
+        case runOutcome of
+          Left refusal -> pure (done, Just (phase, "runner-refusal", renderRefusal refusal))
+          Right outcome -> do
+            verifier <- verifierDigest
+            closure <- closureFor config spec verifier
+            let candidate = outcomeCandidate outcome
+                reproducible = reproducibleDigest (candidateReproducibleCore candidate) closure verifier governanceDigest
+            case outcomePassed outcome of
+              Just passed | candidateGreen candidate -> replayFold config recorded (Just (reproducible, passed)) (ReplayRun phase spec outcome closure reproducible recordedDigest : done) rest
+              _ -> pure (done, Just (phase, "gate-red", Text.intercalate "\n" [line | line <- renderRows candidate, not ("\tgreen" `Text.isSuffixOf` line)]))
+-- Publish one replayed phase against the current status surface, in table order.
+publishReplayed :: CustodyConfig -> SeedRecord -> Status.StatusFrontier -> Either [Text] [Text] -> ReplayRun -> IO (Either [Text] [Text])
+publishReplayed _ _ _ (Left problem) _ = pure (Left problem)
+publishReplayed config seed frontier (Right done) (ReplayRun phase spec outcome closure reproducible recordedDigest) =
+  withResult (statusSurface (custodyRoot config)) (\problem -> pure (Left (reverse done <> [problem]))) $ \recorded -> do
+    (commit, issuedAt) <- issuanceStamp (custodyRoot config)
+    let receipt = receiptFromGate seed spec outcome closure reproducible commit issuedAt []
+    patch <- patchToFrontier (custodyRoot config) frontier (Map.insert phase reproducible (Map.fromList (surfaceReceipts recorded)))
+    withResult (publishReceipt config spec outcome patch receipt) (pure . Left . (reverse done <>) . pure . ("receipt not recorded: " <>)) $ \_ ->
+      pure (Right (("phase " <> Text.pack (show phase) <> if reproducible == recordedDigest then "\treproduced (new archive)" else "\trefreshed (" <> Text.take 16 recordedDigest <> " -> " <> Text.take 16 reproducible <> ")") : done))
 resetGeneration :: CustodyConfig -> Text -> Text -> Text -> IO CommandOutcome
 resetGeneration config decision validatorGap productGap =
   if Text.null (Text.strip validatorGap) then pure (refuse ["VALIDATOR-GAP-ABSENT"]) else case (Decisions.parseDecisionId decision, Legacy.parseLegacyId productGap) of
@@ -567,6 +567,136 @@ resetGeneration config decision validatorGap productGap =
                       withResult (publishEvidenceReceipt config patch receipt evidence) (pure . refuse . pure . ("reset receipt not recorded: " <>)) $ \path ->
                         pure (CommandOutcome ExitSuccess ["reset recorded under " <> decision <> " naming " <> productGap <> " at frontier phase " <> Text.pack (show phase), "receipt\t" <> Text.pack path])
                     _ -> pure (refuse ["reset target has no phase identity"])
+-- The non-minting diagnostic (DL-0046): rerun chosen units of a matrix gate in warm
+-- trees beneath the diagnostic root. It enters no generation and writes no receipt,
+-- status, archive, void or pass handle; its outcomes are never evidence.
+diagnosePhase :: CustodyConfig -> Int -> Text -> IO CommandOutcome
+diagnosePhase config phase request = case resolveSpec registeredSpecInputs phase of
+  Left problems -> pure (refuse problems)
+  Right (_, spec)
+    | isJust (gateSeed spec) -> pure (refuse ["DIAGNOSE-SEED-GATE: the seed gate has no diagnostic units; rerun its units through doc-check, doc-negatives and legacy-qualify"])
+    | gateRole spec == HardwareGate -> pure (refuse ["DIAGNOSE-HARDWARE-UNIT: a hardware-bearing unit is never diagnosed alone"])
+    | otherwise -> withResult (Tools.selectToolchain root (Tools.ToolchainPaths Nothing (custodyCompiler config) (custodyCabal config))) (pure . refuse . map Tools.renderRefusal) $ \selected ->
+      withResult (captureSource root) (pure . refuse . pure) $ \source -> withResult (verifySpec root spec) (pure . refuse . map (Text.pack . show)) $ \vspec -> do
+        graph <- either (const Nothing) Just <$> loadPackageGraph root; live <- canonicalizePath root
+        let native = config {custodyCompiler = Just (Tools.acquisitionCompiler selected), custodyCabal = Just (Tools.acquisitionPackageTool selected)}
+            runner = runnerConfig native phase
+            diagnostics = diagnosticRoot live phase
+            units = diagnostics </> "units"
+            policy = Iteration.ReadinessPolicy (killRatio (gateMutants spec)) (map productionModuleName (stageModules (gateMutants spec)))
+        selection <- matrixSelection runner spec vspec graph
+        existing <- readUnitLedger diagnostics
+        let selectedUnits = [Iteration.SelectedUnit "control" Iteration.ControlUnit ""] <> [Iteration.SelectedUnit key Iteration.MutantUnit (locusModule locus) | (key, locus) <- selection] <> [Iteration.SelectedUnit "clean" Iteration.CleanUnit ""]
+            plan = Iteration.planRerun policy selectedUnits (Iteration.latestRecords existing)
+            chosen = case request of
+              "failed" -> Iteration.planFailed plan
+              "unreached" -> Iteration.planUnreached plan
+              "pending" -> Iteration.planFailed plan <> Iteration.planUnreached plan
+              "all" -> map Iteration.selectedKey selectedUnits
+              "list" -> []
+              keys -> Text.splitOn "," keys
+            unknown = [key | key <- chosen, key `notElem` map Iteration.selectedKey selectedUnits]
+            header = "component-diagnostic\tno-phase-evidence"
+        if request == "list" then pure (CommandOutcome ExitSuccess (header : [Iteration.renderUnitKind (Iteration.selectedKind unit) <> "\t" <> Iteration.selectedKey unit <> "\t" <> Iteration.selectedStage unit <> "\t" <> maybe "unreached" (Iteration.renderUnitOutcome . Iteration.recordOutcome) (Map.lookup (Iteration.selectedKey unit) (Iteration.latestRecords existing)) | unit <- selectedUnits]))
+        else if not (null unknown) then pure (refuse ["DIAGNOSE-UNIT-UNKNOWN: " <> Text.intercalate "," unknown])
+        else do
+          stamp <- getPOSIXTime
+          createDirectoryIfMissing True units
+          let runId = "diagnose-" <> showText (floor stamp :: Integer)
+              record kind key stage outcome detail = Iteration.UnitRecord key kind stage outcome detail "warm" (capturedSourceDigest source) runId
+              mutants = [(key, locus) | (key, locus) <- selection, key `elem` chosen]
+              newScope = NativeScope live source <$> newIORef [] <*> newIORef []
+          controlRun <- if "control" `notElem` chosen && null mutants then pure Nothing else do
+            scope <- newScope
+            attempted <- try (do { synced <- syncWarmTree source (units </> "control"); either (fail . Text.unpack) pure synced; (_, ledger) <- matrixSuite scope runner spec graph source (units </> "control"); copy <- verifySourceCopy source (units </> "control"); pure (ledger, copy) }) :: IO (Either SomeException (Ledger, Either Text ()))
+            let controlRecord = case attempted of
+                  Left problem -> record Iteration.ControlUnit "control" "" Iteration.UnitErrored (Text.pack (show problem))
+                  Right (ledger, copy) -> record Iteration.ControlUnit "control" "" (if ledgerGreen ledger && copy == Right () then Iteration.UnitGreen else Iteration.UnitRed) (Text.intercalate "," (ledgerRedRows ledger))
+            appendUnitLedger diagnostics [controlRecord]
+            pure (Just (controlRecord, either (const Nothing) (\(ledger, copy) -> if ledgerGreen ledger && copy == Right () then Just ledger else Nothing) attempted))
+          trees <- assignWarmTrees units (map fst mutants) (map (warmTreeName . fst) selection)
+          mutantRecords <- case controlRun of
+            Just (_, Just control) -> forM (zip mutants trees) $ \((key, locus), tree) -> do
+                attempted <- try (do { scope <- newScope; synced <- syncWarmTree source tree; either (fail . Text.unpack) pure synced; mutantUnit scope runner spec graph source control tree locus }) :: IO (Either SomeException ((Locus, Maybe SubjectChangeWitness, MutantOutcome), [ObservedRun], Bool, Text))
+                let unitRecord = case attempted of
+                      Left problem -> record Iteration.MutantUnit key (locusModule locus) Iteration.UnitErrored (Text.pack (show problem))
+                      Right ((_, _, outcome), _, complete, reason) -> record Iteration.MutantUnit key (locusModule locus) (diagnosticOutcome complete outcome) reason
+                appendUnitLedger diagnostics [unitRecord]
+                pure unitRecord
+            _ -> pure [record Iteration.MutantUnit key (locusModule locus) Iteration.UnitRed "control-not-green" | (key, locus) <- mutants]
+          cleanRecords <- if "clean" `notElem` chosen then pure [] else do
+            scope <- newScope
+            attempted <- try (cleanDiagnostic scope runner spec source (units </> "clean")) :: IO (Either SomeException (Bool, Text))
+            let cleanRecord = either (\problem -> record Iteration.CleanUnit "clean" "" Iteration.UnitErrored (Text.pack (show problem))) (\(green, detail) -> record Iteration.CleanUnit "clean" "" (if green then Iteration.UnitGreen else Iteration.UnitRed) detail) attempted
+            appendUnitLedger diagnostics [cleanRecord]
+            pure [cleanRecord]
+          pruneWarmTrees units (map (warmTreeName . fst) selection)
+          after <- readUnitLedger diagnostics
+          let ran = maybe [] (pure . fst) controlRun <> mutantRecords <> cleanRecords
+              finalPlan = Iteration.planRerun policy selectedUnits (Iteration.latestRecords after)
+              readiness = if Iteration.readyForGate policy selectedUnits (Iteration.latestRecords after) then "ready-for-gate" else "not-ready\tfailed=" <> Text.intercalate "," (Iteration.planFailed finalPlan) <> "\tunreached=" <> Text.intercalate "," (Iteration.planUnreached finalPlan)
+              failing = [unitRecord | unitRecord <- ran, Iteration.recordOutcome unitRecord `elem` [Iteration.UnitRed, Iteration.UnitErrored, Iteration.UnitStillbornOffLocus]]
+          pure (CommandOutcome (if null failing then ExitSuccess else ExitFailure 1) (header : ["unit\t" <> Iteration.recordKey unitRecord <> "\t" <> Iteration.renderUnitOutcome (Iteration.recordOutcome unitRecord) <> "\t" <> Iteration.recordDetail unitRecord | unitRecord <- ran] <> ["width\t" <> showText (widthValue serialWidth), readiness]))
+ where
+  root = custodyRoot config
+  diagnosticOutcome complete outcome = case outcome of
+    Killed _ -> Iteration.UnitKilled
+    Stillborn _ -> Iteration.UnitStillbornAtLocus
+    Survived | complete -> Iteration.UnitSurvived
+    _ -> Iteration.UnitRed
+readUnitLedger :: FilePath -> IO [Iteration.UnitRecord]
+readUnitLedger root = do
+  present <- doesFileExist (root </> "ledger.tsv")
+  if not present then pure [] else either (const []) id . Iteration.parseUnitRecords <$> TextIO.readFile (root </> "ledger.tsv")
+-- Give each chosen unit a warm tree: its own when present, otherwise an idle tree of a
+-- superseded or unchosen unit renamed to it, otherwise a fresh cold tree on first use.
+assignWarmTrees :: FilePath -> [Text] -> [Text] -> IO [FilePath]
+assignWarmTrees units chosen selectedNames = do
+  existing <- filter (`notElem` ["control", "clean"]) <$> listDirectory units
+  let targets = map (Text.unpack . warmTreeName) chosen
+      idle = [name | name <- existing, name `notElem` targets]
+      prefer = [name | name <- idle, Text.pack name `notElem` selectedNames] <> [name | name <- idle, Text.pack name `elem` selectedNames]
+      go _ [] = pure []
+      go spare (target : rest) = do
+        present <- doesDirectoryExist (units </> target)
+        case (present, spare) of
+          (False, candidate : others) -> renameDirectory (units </> candidate) (units </> target) >> ((units </> target) :) <$> go others rest
+          _ -> ((units </> target) :) <$> go spare rest
+  go prefer targets
+-- Remove warm trees that name no currently selected unit.
+pruneWarmTrees :: FilePath -> [Text] -> IO ()
+pruneWarmTrees units selectedNames = do
+  existing <- listDirectory units
+  forM_ [name | name <- existing, name `notElem` ["control", "clean"], Text.pack name `notElem` selectedNames] (removePathForcibly . (units </>))
+-- Sync a warm tree's entries outside .build to the captured source and clear its per-run state.
+syncWarmTree :: CapturedSource -> FilePath -> IO (Either Text ())
+syncWarmTree source@(CapturedSource _ entries _) tree = sourceAttempt $ do
+  present <- doesDirectoryExist tree
+  if not present then materializeSource source tree >>= either (fail . Text.unpack) (const (pure ())) else do
+    names <- walkFilesUnder tree VerifyCopy ""
+    current <- forM names $ \name -> do { mode <- executable <$> getPermissions (tree </> name); bytes <- ByteString.readFile (tree </> name); pure (name, mode, bytes) }
+    WarmTree.applySync tree (WarmTree.planSync [(file, mode, bytes) | (file, Just (mode, bytes)) <- entries, take 1 (splitDirectories file) /= [".build"]] current)
+  WarmTree.clearRunState tree
+-- The clean unit in a warm tree: the shipped binary's fact, the spine fact, then the clean suite.
+cleanDiagnostic :: NativeScope -> RunnerConfig -> GateSpec -> CapturedSource -> FilePath -> IO (Bool, Text)
+cleanDiagnostic scope config spec source tree = do
+  synced <- syncWarmTree source tree
+  either (fail . Text.unpack) pure synced
+  let runRoot = tree </> ".build" </> "candidate"; binaryRoot = runRoot </> "clean" </> "suite" </> "binary"
+  createDirectoryIfMissing True runRoot
+  nonce <- freshNonce runRoot (sha256Hex (specDigest spec <> "\n" <> Text.pack runRoot <> "\n" <> capturedSourceDigest source))
+  (_, built, _) <- case gateBinaryFact spec of
+    Nothing -> pure ([], Right Nothing, Nothing)
+    Just _ -> do
+      (preparation, ready) <- prepareNativeWireTool scope tree (runnerCabal config) (runnerCompiler config)
+      (runs, result) <- case ready of {Left problem -> pure ([], Left problem); Right _ -> buildNativeTargetWith "exe:amoebius" (ownedCabal scope tree (runnerCabal config) (runnerCompiler config))}
+      pure (preparation <> runs, fmap Just result, either (const Nothing) Just ready)
+  binary <- case (gateBinaryFact spec, built) of
+    (Just fact, Right (Just binaryPath)) -> Just <$> runBinaryFact scope (runnerCabal config) (runnerCompiler config) source tree binaryRoot binaryPath fact nonce
+    _ -> pure Nothing
+  _ <- traverse (runSpineFact binaryRoot) (gateSpineFact spec)
+  (_, clean) <- suiteAndOracle scope config source tree (gateSuite spec) (gateOracle spec) (isJust (gateBinaryFact spec)) (requiredSuiteRows spec) (runRoot </> "clean")
+  pure (isRight built && ledgerGreen clean, Text.intercalate "," (ledgerRedRows clean) <> maybe "" (const " binary-observed") binary)
 demoFile :: CustodyConfig -> FilePath -> IO CommandOutcome
 demoFile config path = do
   exists <- doesFileExist path
@@ -682,17 +812,12 @@ patchToFrontier root frontier receipts = do
             patched = withReceipt ordinal statusIndex (zipWith (patchPhaseLine ordinal statusIndex lines') [0 ..] lines')
             contents' = Text.unlines patched
         pure [(path, contents') | contents' /= contents]
-  withReceipt ordinal statusIndex lines' = case statusIndex of
-    Nothing -> lines'
-    Just index ->
-      let (before, rest) = splitAt (index + 1) lines'
-          (existing, after) = case rest of
-            (line : more) | receiptPrefix `Text.isPrefixOf` line -> ([line], more)
-            _ -> ([], rest)
-          wanted = case (Status.phaseStatusAt frontier ordinal, Map.lookup ordinal receipts) of
-            (Status.Done, Just digest) -> [receiptPrefix <> digest]
-            _ -> []
-       in existing `seq` before <> wanted <> after
+  withReceipt _ Nothing lines' = lines'
+  withReceipt ordinal (Just index) lines' = before <> wanted <> after
+   where
+    (before, rest) = splitAt (index + 1) lines'
+    after = case rest of { line : more | receiptPrefix `Text.isPrefixOf` line -> more; _ -> rest }
+    wanted = [receiptPrefix <> digest | Status.phaseStatusAt frontier ordinal == Status.Done, Just digest <- [Map.lookup ordinal receipts]]
   patchPhaseLine ordinal statusIndex lines' index line
     | Just index == statusIndex = Status.renderPhaseStatusLine (Status.phaseStatusAt frontier ordinal)
     | Just sprint <- sprintOrdinal ordinal line =
@@ -711,10 +836,7 @@ withResult :: IO (Either e a) -> (e -> IO b) -> (a -> IO b) -> IO b
 withResult action failed next = action >>= either failed next
 -- Run both observations before inspecting either result; the first failure wins.
 withResults :: IO (Either e a) -> IO (Either e b) -> (e -> IO c) -> (a -> b -> IO c) -> IO c
-withResults first second failed next = do
-  left <- first
-  right <- second
-  either failed (uncurry next) ((,) <$> left <*> right)
+withResults first second failed next = withResult (liftA2 (liftA2 (,)) first second) failed (uncurry next)
 attemptText :: Text -> IO a -> IO (Either Text a)
 attemptText prefix action = either (Left . (prefix <>) . Text.pack . show) Right <$> tryIOError action
 rollbackOnLeft :: IO () -> Either e a -> IO (Either e a)
@@ -857,12 +979,12 @@ writeArchivedReceipt root receipt evidence
           withResult (attemptText "archive staging unavailable: " (createDirectoryIfMissing True receiptsPath >> createDirectory staging)) (pure . Left) $ \() -> do
               receiptWritten <- writeRecord (staging </> "receipt.tsv") (renderReceipt receipt)
               evidenceWritten <- attemptText "archive evidence not written: " (mapM_ (\(name, payload) -> ByteString.writeFile (staging </> name) (E.encodeUtf8 payload)) evidence)
-              checked <- withResult (pure (receiptWritten >> evidenceWritten)) (pure . Left) $ \() -> do
+              published <- withResult (pure (receiptWritten >> evidenceWritten)) (pure . Left) $ \() -> do
                   savedReceipt <- readRecord (staging </> "receipt.tsv")
                   savedEvidence <- mapM (\(name, payload) -> fmap (fmap (== payload)) (readEvidence (staging </> name))) evidence
-                  pure $ if savedReceipt == Right (renderReceipt receipt) && sequence savedEvidence == Right (replicate (length evidence) True) then Right () else Left "archive staging verification failed"
-              published <- withResult (pure checked) (pure . Left) $ \() -> do
-                  fmap (fmap (const target)) (attemptText "" (renameDirectory staging target))
+                  if savedReceipt == Right (renderReceipt receipt) && all (== Right True) savedEvidence
+                    then fmap (const target) <$> attemptText "" (renameDirectory staging target)
+                    else pure (Left "archive staging verification failed")
               rollbackOnLeft (void (tryIOError (removePathForcibly staging))) published
 readBundleWith :: ([FilePath] -> IO Bool) -> FilePath -> GenerationId -> IO (Either Text (Receipt, [(FilePath, Text)]))
 readBundleWith queryLinks path generation = do
@@ -875,11 +997,8 @@ readBundleWith queryLinks path generation = do
           if linked then pure (Left "archive bundle contains a symbolic link") else do
             sizes <- try (mapM (getFileSize . (path </>)) names) :: IO (Either IOException [Integer])
             if either (const True) (any (> 16 * 1024 * 1024)) sizes then pure (Left "archive record is unreadable or exceeds 16 MiB") else do
-              receiptValue <- readRecord (path </> "receipt.tsv")
-              values <- mapM (\name -> fmap (fmap ((,) name)) (readEvidence (path </> name))) archiveEvidenceNames
-              pure $ do
-                raw <- receiptValue
-                evidence <- sequence values
+              let readMember name = fmap (fmap ((,) name)) (readEvidence (path </> name))
+              withResults (readRecord (path </> "receipt.tsv")) (sequence <$> mapM readMember archiveEvidenceNames) (pure . Left) $ \raw evidence -> pure $ do
                 receipt <- parseReceipt raw
                 if renderReceipt receipt /= raw || receiptGeneration receipt /= generation || receiptVerifierDigest receipt /= generation || not (digestShape generation && digestShape (receiptReproducible receipt) && digestShape (receiptStatusPostimage receipt)) || archiveName receipt evidence /= takeFileName path || not (isValidationRecordPath (archivedBundlePath validationRecordRoot receipt evidence </> "receipt.tsv"))
                   then Left ("archive receipt identity or canonical form is invalid: " <> Text.pack path)
@@ -966,11 +1085,13 @@ readReplayVoids root generation = do
   let directory = generationDirectory (Store root) generation </> "voids"
   linked <- hasSymlink [directory]
   exists <- doesDirectoryExist directory
-  if linked then pure (Left "void directory is a symbolic link") else if not exists then pure (Right []) else do
+  if linked then pure (Left "void directory is a symbolic link") else if not exists then pure (Right []) else
     withResult (attemptText "void directory unreadable: " (listDirectory directory)) (pure . Left) $ \files ->
       fmap sequence (mapM (readReplayVoid root . (directory </>)) files)
 auditArchivedInventory :: FilePath -> IO (Either Text (Text, [(Receipt, FilePath)]))
-auditArchivedInventory repository = do
+auditArchivedInventory = auditArchiveWith (\path receipt _ -> Right (receipt, path))
+auditArchiveWith :: (FilePath -> Receipt -> [(FilePath, Text)] -> Either Text a) -> FilePath -> IO (Either Text (Text, [a]))
+auditArchiveWith inspectBundle repository = do
   absolute <- makeAbsolute repository
   changed <- observe repository "git" ["-c", "safe.directory=" <> absolute, "diff", "--no-renames", "--name-only", "--diff-filter=MDRT", "HEAD", "--", validationRecordRoot]
   if runExit changed /= ExitSuccess then pure (Left "archive Git inventory unavailable") else
@@ -980,30 +1101,40 @@ auditArchivedInventory repository = do
       exists <- doesPathExist root
       if linked then pure (Left "archive root is a symbolic link")
       else if not exists then pure (Right (sha256Hex "", []))
-      else do
-        withResult (sourceAttempt (map (root </>) <$> walkFilesUnder root AuditArchive "")) (pure . Left) $ \files -> case filter (not . isValidationRecordPath) (map (makeRelative repository) files) of
+      else withResult (sourceAttempt (map (root </>) <$> walkFilesUnder root AuditArchive "")) (pure . Left) $ \files -> case filter (not . isValidationRecordPath) (map (makeRelative repository) files) of
             (bad : _) -> pure (Left ("archive path is not admitted: " <> Text.pack bad))
-            [] -> do
-              withResult (sequence <$> mapM checkBundle (nub (sort [takeDirectory file | file <- files, takeFileName (takeDirectory (takeDirectory file)) == "receipts"]))) (pure . Left) $ \checked ->
-                withResult (sequence <$> mapM (readReplayVoid root) [file | file <- files, takeFileName (takeDirectory file) == "voids"]) (pure . Left) $ \_ -> do
+            [] -> withResult (sequence <$> mapM checkBundle (nub (sort [takeDirectory file | file <- files, takeFileName (takeDirectory (takeDirectory file)) == "receipts"]))) (pure . Left) $ \checked ->
+                withResult (sequence <$> mapM (readReplayVoid root) [file | file <- files, takeFileName (takeDirectory file) == "voids"]) (pure . Left) $ \_ ->
                       fmap (fmap (\bodies -> (sha256Hex (Text.unlines (zipWith (\path body -> Text.pack (makeRelative repository path) <> "\t" <> sha256Bytes body) (sort files) bodies)), checked))) (attemptText "" (mapM readSourceBytes (sort files)))
  where
   checkBundle path = withResult ((>>= parseReceipt) <$> readRecord (path </> "receipt.tsv")) (pure . Left) $ \receipt ->
       if takeFileName (takeDirectory (takeDirectory path)) /= "generation-" <> Text.unpack (Text.take 16 (receiptGeneration receipt)) then pure (Left "archive generation directory and receipt disagree")
-      else fmap (fmap (\(accepted, _) -> (accepted, path))) (readBundleWith hasSymlink path (receiptGeneration receipt))
+      else fmap (>>= uncurry (inspectBundle path)) (readBundleWith hasSymlink path (receiptGeneration receipt))
 -- Accepted observations only tighten the ratchet, across generations, resets, and voids.
 archivedKernelCap :: FilePath -> IO (Either Text (Maybe Int))
-archivedKernelCap repository = withResult (auditArchivedInventory repository) (pure . Left) $ \(_, records) -> do
-      counts <- forM [(receipt, path) | (receipt, path) <- records, receiptResetCause receipt == Nothing, receiptDemonstration receipt == Nothing] $ \(receipt, path) -> do
-        checked <- readBundleWith hasSymlink path (receiptGeneration receipt)
-        pure $ do
-          (observed, evidence) <- checked
-          if observed /= receipt then Left "archive changed while deriving kernel ratchet" else Right ()
-          let candidate = evidenceValue "candidate.tsv" evidence
-          case [value | line <- Text.lines candidate, ["observation", "Legacy closure", "hygiene.kernel-lines", value] <- [Text.splitOn "\t" line]] of
-            [value] | [(count, "")] <- (reads (Text.unpack value) :: [(Integer, String)]), count > 0, count <= toInteger kernelBudget, Text.pack (show count) == value -> Right (fromInteger count)
-            _ -> Left "accepted kernel observation is absent, repeated, or invalid"
-      pure ((\values -> case values of [] -> Nothing; _ -> Just (minimum values)) <$> sequence counts)
+archivedKernelCap = fmap (fmap snd) . archivedKernelRatchet
+archivedKernelRatchet :: FilePath -> IO (Either Text (Text, Maybe Int))
+archivedKernelRatchet repository = fmap (fmap (fmap (ratchetAfterRaise . catMaybes))) (auditArchiveWith kernelCount repository)
+ where
+  kernelCount _ receipt evidence
+    | isJust (receiptResetCause receipt) = Right (Just (receiptIssuedAt receipt, Left (resetDecisionOf receipt)))
+    | isJust (receiptDemonstration receipt) = Right Nothing
+    | otherwise = case [value | line <- Text.lines (evidenceValue "candidate.tsv" evidence), ["observation", "Legacy closure", "hygiene.kernel-lines", value] <- [Text.splitOn "\t" line]] of
+        [value] | Just count <- readMaybe (Text.unpack value), count > 0, count <= kernelBudget, showText count == value -> Right (Just (receiptIssuedAt receipt, Right count))
+        _ -> Left "accepted kernel observation is absent, repeated, or invalid"
+-- The ratchet is the smallest count recorded after the latest reset naming an
+-- admitted raise decision (DL-0045); before any such receipt the cap is the budget.
+ratchetAfterRaise :: [(Text, Either (Maybe Text) Int)] -> Maybe Int
+ratchetAfterRaise entries = listToMaybe (sort [count | (issued, Right count) <- entries, maybe True (\anchor -> issuedTime issued > Just anchor) raised])
+ where
+  raised = case sort [time | (issued, Left (Just decision)) <- entries, decision `elem` ratchetRaiseDecisions, Just time <- [issuedTime issued]] of
+    [] -> Nothing
+    times -> Just (last times)
+  issuedTime value = readMaybe (Text.unpack value) :: Maybe UTCTime
+ratchetRaiseDecisions :: [Text]
+ratchetRaiseDecisions = [Decisions.renderDecisionId Decisions.DL0045]
+resetDecisionOf :: Receipt -> Maybe Text
+resetDecisionOf receipt = listToMaybe [Text.filter (/= '"') value | line <- Text.lines (receiptSpecRendered receipt), Just value <- [Text.stripPrefix "decision\t" line]]
 data RunnerConfig = RunnerConfig { runnerRoot :: FilePath, runnerRunRoot :: FilePath, runnerPhase :: Int, runnerCabal :: FilePath , runnerLastAcceptedKernelLines :: Maybe Int, runnerDocCheckCap :: Int , runnerHygienePreflight :: Bool, runnerPredecessorDigest :: Maybe Text, runnerMutantLimit :: Maybe Int , runnerCompiler :: Maybe FilePath, runnerPredecessorGate :: Maybe PassedGate } deriving (Eq, Show)
 defaultRunnerConfig :: FilePath -> Int -> RunnerConfig
 defaultRunnerConfig root phase = RunnerConfig { runnerRoot = root, runnerRunRoot = root </> ".build" </> "runs" </> ("phase-" <> pad phase) , runnerPhase = phase, runnerCabal = "cabal" , runnerLastAcceptedKernelLines = Nothing, runnerDocCheckCap = 7000, runnerHygienePreflight = True , runnerPredecessorDigest = Nothing, runnerMutantLimit = Nothing, runnerCompiler = Nothing, runnerPredecessorGate = Nothing }
@@ -1072,7 +1203,7 @@ executeCopy scope config spec vspec hygiene openingSource liveRoot = do
   graph <- either (const Nothing) Just <$> loadPackageGraph root
   own <- collectLegacy liveRoot (runRoot </> "legacy") (runnerPhase config) (Just (runnerCabal config)) (runnerCompiler config) openingSource
   let legacy = maybe own (\(PassedGate _ _ inherited) -> inheritLegacyCollection openingSource inherited own) (runnerPredecessorGate config)
-  (table, matrixControl, mutantRuns) <- maybe (mutantMatrix scope config spec vspec graph digest openingSource) (const (pure (killTable [], (parseLedger Nothing "", Right (), True), []))) (gateSeed spec)
+  (table, matrixControl, mutantRuns, (matrixWidthUsed, matrixCapUsed)) <- maybe (mutantMatrix scope config spec vspec graph openingSource liveRoot) (const (pure (killTable [], (parseLedger Nothing "", Right (), True), [], (0, 0)))) (gateSeed spec)
   seed <- traverse (const (runCapturedSeedProtocol ((defaultSeedProtocol root (runRoot </> "seed-protocol")) {protocolCompiler = runnerCompiler config}) openingSource challengeSeed)) (gateSeed spec)
   forM_ seed $ \stopped -> when (seedInterrupted stopped) (throwIO (SeedProtocolInterrupted root stopped (Left "not attempted")))
   documentation <- traverse (const (seedDocumentation root (runRoot </> "docs") (runRoot </> "clean" </> "suite"))) (gateSeed spec)
@@ -1090,6 +1221,7 @@ executeCopy scope config spec vspec hygiene openingSource liveRoot = do
     _ -> pure Nothing
   spine <- traverse (runSpineFact binaryRoot) (gateSpineFact spec)
   (cleanRuns, clean) <- suiteAndOracle scope config openingSource root (gateSuite spec) (gateOracle spec) (isJust (gateBinaryFact spec)) (requiredSuiteRows spec) (runRoot </> "clean")
+  when (isNothing (gateSeed spec)) (appendUnitLedger (diagnosticRoot liveRoot (runnerPhase config)) [Iteration.UnitRecord "clean" Iteration.CleanUnit "" (if ledgerGreen clean && isRight built then Iteration.UnitGreen else Iteration.UnitRed) (Text.intercalate "," (ledgerRedRows clean)) "cold" opening (Text.pack (takeFileName root))])
   forM_ wireOpening (verifyWireGenerated scope root "wire-closing")
   let ledger = if isNothing (gateSeed spec) then clean else mergeCompletionLedgers clean custody
   nativeEvidence <- nativeScopeEvidence scope
@@ -1104,7 +1236,8 @@ executeCopy scope config spec vspec hygiene openingSource liveRoot = do
           seedRuns = maybe [] (concatMap attemptRuns . seedAttempts) seed
           allRuns = capturedSourceRuns openingSource <> legacyCollectionRuns legacy <> seedRuns <> mutantRuns <> custodyRuns <> binaryBuilds <> maybe [] binaryRuns binary <> cleanRuns <> capturedSourceRuns source
           chain = foldl chainDigest challengeSeed allRuns
-          captured = capture config spec vspec hygiene digest nonceText chain (opening, closing) table matrixControl ledger binary spine allRuns seed documentation productClosure legacy openingSource nativeEvidence
+          gateRows = capture config spec vspec hygiene digest nonceText chain (opening, closing) table matrixControl ledger binary spine allRuns seed documentation productClosure legacy openingSource nativeEvidence
+          captured = if isJust (gateSeed spec) then gateRows else gateRows {candidateRows = [if rowCategory row == Mutants then row {rowObservations = rowObservations row <> [("matrix.width", showText matrixWidthUsed), ("matrix.cap", showText matrixCapUsed)]} else row | row <- candidateRows gateRows]}
           candidate = captured {candidateReproducibleCore = reproducibleCore digest captured ledger table}
       mapM_ (\(file, body) -> TextIO.writeFile (runRoot </> file) body) [("candidate.tsv", renderCandidate candidate), ("kill-table.tsv", Text.unlines (renderKillTable table)), ("outcome.tsv", Text.unlines ["green\t" <> Text.pack (show (candidateGreen candidate)), "spec-digest\t" <> digest, "chain\t" <> chain, "reproducible-core\t" <> candidateReproducibleCore candidate, "capability\t" <> gateCapability spec, "claim\t" <> gateClaim spec])]
       pure (Right GateOutcome {outcomeCandidate = candidate, outcomeHygiene = hygiene, outcomeKillTable = table, outcomeRuns = allRuns, outcomePassed = if candidateGreen candidate then Just (PassedGate (runnerPhase config) opening legacy) else Nothing})
@@ -1165,7 +1298,7 @@ suiteAndOracle scope config source treeRoot suiteTarget oracleTarget withBinary 
       suite = "amoebius:test:" <> Text.unpack (cabalTargetName suiteTarget); oracle = "amoebius:test:" <> Text.unpack (oracleExecutableName oracleTarget)
       native = ownedCabal scope treeRoot (runnerCabal config) (runnerCompiler config)
       direct image args = observeOwnedNative scope (NativeDirectIntent treeRoot image args)
-      profile = lookup (cabalTargetName suiteTarget,oracleExecutableName oracleTarget) [(("layout-suite","oracle-layout"),let name=if withBinary then "layout.gate.v1" else "layout.full.v1" in (name,"paths.txt",["--oracle-profile",Text.unpack name])),(("plan-decisions-suite","oracle-doc"),("doc.full.v1","plan-decisions.tsv",[])),(("runner-suite","oracle-runner"),("runner.full.v2","runner.tsv",[])),(("toolchain-suite","oracle-toolchain"),let name=if withBinary then "toolchain.gate.v1" else "toolchain.full.v1" in (name,"toolchain.tsv",["--oracle-profile",Text.unpack name])),(("wire-preparation","oracle-dsl"),("wire.prepare.v1","current/PulsarApi.proto",["--oracle-profile","wire.prepare.v1"])),(("spine-suite","oracle-dsl"),let name=if withBinary then "spine.gate.v1" else "spine.full.v1" in (name,"complete.marker",["--oracle-profile",Text.unpack name,"--builddir",".build/dist-native","--cabal",runnerCabal config] <> maybe [] (\compiler -> ["--ghc",compiler]) (runnerCompiler config)))]
+      profile = lookup (cabalTargetName suiteTarget,oracleExecutableName oracleTarget) [(("layout-suite","oracle-layout"),let name=if withBinary then "layout.gate.v1" else "layout.full.v1" in (name,"paths.txt",["--oracle-profile",Text.unpack name])),(("plan-decisions-suite","oracle-doc"),("doc.full.v1","plan-decisions.tsv",[])),(("runner-suite","oracle-runner"),("runner.full.v2","runner.tsv",[])),(("toolchain-suite","oracle-toolchain"),let name=if withBinary then "toolchain.gate.v1" else "toolchain.full.v1" in (name,"toolchain.tsv",["--oracle-profile",Text.unpack name])),(("wire-preparation","oracle-dsl"),("wire.prepare.v1","current/PulsarApi.proto",["--oracle-profile","wire.prepare.v1"])),(("spine-suite","oracle-dsl"),let name=if withBinary then "spine.gate.v1" else "spine.full.v1" in (name,"complete.marker",["--oracle-profile",Text.unpack name,"--builddir",".build/dist-native","--cabal",runnerCabal config] <> maybe [] (\compiler -> ["--ghc",compiler]) (runnerCompiler config))),(("substrates-suite","oracle-dsl"),let name=if withBinary then "substrates.gate.v1" else "substrates.full.v1" in (name,"complete.marker",["--oracle-profile",Text.unpack name,"--builddir",".build/dist-native","--cabal",runnerCabal config] <> maybe [] (\compiler -> ["--ghc",compiler]) (runnerCompiler config))),(("extensions-suite","oracle-extensions"),let name=if withBinary then "extensions.gate.v1" else "extensions.full.v1" in (name,"complete.marker",["--oracle-profile",Text.unpack name,"--builddir",".build/dist-native","--cabal",runnerCabal config] <> maybe [] (\compiler -> ["--ghc",compiler]) (runnerCompiler config)))]
       invalid runs = pure (runs,parseLedger Nothing "")
   recordNativeScope scope (CompletionFact "request" (showText (capturedSourceDigest source,treeRoot,workRoot,runnerCabal config,runnerCompiler config,suiteTarget,oracleTarget,fmap (\(name,_,_)->name) profile)))
   opening <- verifySourceCopy source treeRoot
@@ -1259,8 +1392,13 @@ mergeCompletionLedgers clean custody = let
     ([(key,first,_)],[(other,second,_)]) -> key == other && length first == 3 && length second == 3 && length (nub (first <> second)) == 6
     _ -> False
   in parsed {ledgerValid=ledgerValid parsed && ledgerValid clean && ledgerValid custody && matched,ledgerImages=ledgerImages custody <> ledgerImages clean,ledgerContexts=contexts}
-mutantMatrix :: NativeScope -> RunnerConfig -> GateSpec -> VerifiedSpec -> Maybe PackageGraph -> Text -> CapturedSource -> IO (KillTable, (Ledger, Either Text (), Bool), [ObservedRun])
-mutantMatrix scope@(NativeScope _ _ calls _) config spec vspec graph digest source = do
+wireRebuild :: Locus -> Bool
+wireRebuild locus = locusModule locus == "Amoebius.Pulsar.Wire" && "[ ProtocolField \"ledgerId\" 99 Required" `Text.isPrefixOf` Text.stripStart (locusAfter locus)
+-- The bounded cold-unit matrix (DL-0045): keyed selection, the unmodified control
+-- judged first, then every selected mutant as an independent cold unit with its own
+-- observation scope; results return, merge and record in selection order.
+matrixSelection :: RunnerConfig -> GateSpec -> VerifiedSpec -> Maybe PackageGraph -> IO [(Text, Locus)]
+matrixSelection config spec vspec graph = do
   let root = runnerRoot config; policy = gateMutants spec
   perModuleLoci <- forM (stageModules policy) $ \stage -> do
     located <- maybe (pure Nothing) (\(g, stanza) -> moduleSourcePath root g stanza stage) ((,) <$> graph <*> Map.lookup stage (verifiedStanzaOf vspec))
@@ -1268,40 +1406,131 @@ mutantMatrix scope@(NativeScope _ _ calls _) config spec vspec graph digest sour
       Nothing -> pure []
       Just file -> do
         contents <- readSourceText (root </> file)
-        pure (sampleLoci (digest <> productionModuleName stage) (perModule policy) (concat [enumerateLoci (productionModuleName stage) file operator contents | operator <- allOperators]))
+        let subject = productionModuleName stage
+            loci = concat [enumerateLoci subject file operator contents | operator <- allOperators]
+            required = filter wireRebuild [locus {locusAfter = Text.replace "\"ledgerId\" 1 " "\"ledgerId\" 99 " (locusBefore locus)}
+              | Legacy.legacyOwnerOrdinal Legacy.LtdSrc003 == Just (runnerPhase config), locus <- loci, locusOperator locus == ConstantFlip, "\"ledgerId\" 1 " `Text.isInfixOf` locusBefore locus]
+            keys = Map.fromList [(locus, key) | (key, locus) <- locusKeys loci <> locusKeys required]
+        pure [(Map.findWithDefault (locusModule locus) locus keys, locus) | locus <- required <> sampleLoci subject (perModule policy - length required) loci]
   -- Round-robin sampling prevents the gate cap from starving later stage modules.
-  let selected = take (maybe (perGateCap policy) (min (perGateCap policy)) (runnerMutantLimit config)) (concat (transpose perModuleLoci))
-  copiedControl <- materializeSource source (runnerRunRoot config </> "mutants" </> "control")
-  (controlRuns, control) <- either (const (pure ([], parseLedger Nothing ""))) (matrixSuite source) copiedControl
+  pure (take (maybe (perGateCap policy) (min (perGateCap policy)) (runnerMutantLimit config)) (concat (transpose perModuleLoci)))
+mutantMatrix :: NativeScope -> RunnerConfig -> GateSpec -> VerifiedSpec -> Maybe PackageGraph -> CapturedSource -> FilePath -> IO (KillTable, (Ledger, Either Text (), Bool), [ObservedRun], (Int, Int))
+mutantMatrix scope@(NativeScope owner _ _ _) config spec vspec graph source liveRoot = do
+  selected <- matrixSelection config spec vspec graph
+  let mutantsRoot = runnerRunRoot config </> "mutants"; diagnostics = diagnosticRoot liveRoot (runnerPhase config); runId = Text.pack (takeFileName (runnerRoot config))
+      record kind key stage outcome detail = Iteration.UnitRecord key kind stage outcome detail "cold" (capturedSourceDigest source) runId
+  copiedControl <- materializeSource source (mutantsRoot </> "control")
+  (controlRuns, control) <- either (const (pure ([], parseLedger Nothing ""))) (matrixSuite scope config spec graph source) copiedControl
   controlSource <- either (pure . Left) (verifySourceCopy source) copiedControl
-  results <- if not (ledgerGreen control && controlSource == Right ()) then pure [] else forM (zip [1 :: Int ..] selected) $ \(index, locus) -> do
-    let copyRoot = runnerRunRoot config </> "mutants" </> show index
-    copied <- materializeSource source copyRoot
-    applied <- either (pure . Left) (`applyLocus` locus) copied
-    case applied of
-      Left problem -> pure ((locus, Nothing, Unapplied problem), [], False)
-      Right witness -> do
-        bytes <- withNativeScope scope (readSourceBytes (copyRoot </> witnessFile witness))
-        withNativeScope scope $ unless (sha256Bytes bytes == witnessAfterDigest witness && (sha256Bytes <$> capturedSourceBytes source (witnessFile witness)) == Just (witnessBeforeDigest witness)) (fail "MatrixSourceWitnessMismatch")
-        changed <- withNativeScope scope (either (fail . Text.unpack) pure (rewriteCapturedSource source (witnessFile witness) bytes))
-        (runs, ledger) <- matrixSuite changed copyRoot
-        retained <- readIORef calls
-        closing <- verifySourceCopy changed copyRoot
-        let stillborn = closing == Right () && matrixCompilationRefused copyRoot locus runs retained
-            images = if complete then boundSuiteImageChange control ledger else Nothing
-            complete = ledgerValid ledger && Set.fromList [name | (name, _, _) <- ledgerRows ledger] == Set.fromList [name | (name, _, _) <- ledgerRows control]
-            imageBound = isJust images && witnessBeforeDigest witness /= witnessAfterDigest witness
-            outcome
-              | stillborn = Stillborn ("compiler refusal at " <> Text.pack (locusFile locus) <> ":" <> showText (locusLine locus))
-              | not (complete && imageBound) || null (ledgerRedRows ledger) || ledgerGreen ledger || not (isAttributed (stageArtefacts policy) (locusModule locus) (ledgerRedRows ledger)) = Survived
-              | otherwise = Killed (Text.intercalate "," (take 3 (ledgerRedRows ledger)))
-        imageBound `seq` Text.length (renderMutantOutcome id outcome) `seq` pure ((locus, Just witness {witnessImages = maybe [] pure images}, outcome), runs, closing == Right () && (stillborn || imageBound && complete))
-  pure (killTable [row | (row, _, _) <- results], (control, controlSource, and [complete | (_, _, complete) <- results]), controlRuns <> concat [runs | (_, runs, _) <- results])
- where matrixSuite bound tree = do { let { needsWire = do { g <- graph; (info,_) <- Map.lookup (cabalTargetName (gateSuite spec)) (graphTestSuites g); pure (Set.member "pulsar-wire" (libraryClosure g (Set.toList (internalDependencies info)))) } }; (preparation,ready) <- case needsWire of { Nothing -> pure ([],Left "SuiteDependencyClosureUnavailable"); Just True -> prepareNativeWireTool scope tree (runnerCabal config) (runnerCompiler config); Just False -> pure ([],Right []) }; case ready of { Left "WirePluginObservationMismatch" -> do { let { work=tree </> ".build" </> "wire-preparation-observation"; actual=tree </> ".build" </> "proto" </> "current"; observed=work </> "suite" </> "current" }; createDirectoryIfMissing True work; (runs,ledger) <- suiteAndOracle scope config bound tree (CabalTarget "wire-preparation") (OracleExecutable "oracle-dsl") False ["wire.prepared-schema","wire.plugin-request"] work; pairs <- readScopeImages scope "wire-preparation-pair" tree [actual </> "PulsarApi.proto",actual </> "plugin.request",observed </> "PulsarApi.proto",observed </> "plugin.request"]; unless (take 2 pairs == drop 2 pairs) (fail "WirePreparationPairMismatch"); pure (preparation <> runs,ledger) }; Left _ -> pure (preparation,parseLedger Nothing ""); Right opening -> do { (runs,ledger) <- suiteAndOracle scope config bound tree (gateSuite spec) (gateOracle spec) False (filter (/= "case:shipped-binary") (requiredSuiteRows spec)) (tree </> ".build" </> "observations"); unless (null opening) (verifyWireGenerated scope tree "wire-matrix-closing" opening); pure (preparation <> runs,ledger) } } }
+  let controlGreen = ledgerGreen control && controlSource == Right ()
+  startUnitLedger diagnostics [record Iteration.ControlUnit "control" "" (if controlGreen then Iteration.UnitGreen else Iteration.UnitRed) (Text.intercalate "," (ledgerRedRows control))]
+  width <- matrixWidth <$> probeHostCapacity liveRoot
+  lock <- newMVar ()
+  results <- if not controlGreen then pure [] else runUnits width (hostAdmission liveRoot) (zip [1 :: Int ..] selected) $ \(index, (key, locus)) -> do
+    unitScope <- NativeScope owner source <$> newIORef [] <*> newIORef []
+    let copyRoot = mutantsRoot </> show index
+    attempted <- try (materializeSource source copyRoot >>= either (\problem -> pure ((locus, Nothing, Unapplied problem), [], False, problem)) (\tree -> mutantUnit unitScope config spec graph source control tree locus)) :: IO (Either SomeException ((Locus, Maybe SubjectChangeWitness, MutantOutcome), [ObservedRun], Bool, Text))
+    let unitRecord = case attempted of
+          Left problem -> record Iteration.MutantUnit key (locusModule locus) Iteration.UnitErrored (Text.pack (show problem))
+          Right ((_, _, outcome), _, complete, reason) -> record Iteration.MutantUnit key (locusModule locus) (unitOutcomeOf complete outcome) reason
+    withMVar lock (\_ -> appendUnitLedger diagnostics [unitRecord])
+    case attempted of
+      Right ((_, _, outcome), _, complete, _) | complete && not (keepTree outcome) -> removePathForcibly copyRoot
+      _ -> pure ()
+    pure (key, unitScope, attempted)
+  -- Merge the unit scopes in selection order: each list is newest-first, so prepending
+  -- them in ascending order reproduces the serial evidence order.
+  mergeUnitScopes scope [unitScope | Right (_, unitScope, _) <- results]
+  adoptFailedTrees diagnostics mutantsRoot (widthValue width) [(key, index) | (index, (key, _), Right (_, _, unit)) <- zip3 [1 :: Int ..] selected results, either (const True) (\((_, _, outcome), _, complete, _) -> not complete || keepTree outcome) unit]
+  case [problem | Left problem <- results] <> [problem | Right (_, _, Left problem) <- results] of
+    problem : _ -> case fromException problem of
+      Just (NativeStopped original _) -> throwIO (NativeStopped original scope)
+      Nothing -> throwIO problem
+    [] -> pure ()
+  let rows = [(key, unit) | Right (key, _, Right unit) <- results]
+      keysAligned = unitKeysAligned (map fst selected) (map fst rows)
+  pure (killTable [row | (_, (row, _, _, _)) <- rows], (control, controlSource, keysAligned && and [complete | (_, (_, _, complete, _)) <- rows]), controlRuns <> concat [runs | (_, (_, runs, _, _)) <- rows], (widthValue width, matrixHardCap))
+ where
+  keepTree outcome = case outcome of Killed _ -> False; Stillborn _ -> False; _ -> True
+  unitOutcomeOf complete outcome = case outcome of
+    Killed _ -> Iteration.UnitKilled
+    Stillborn _ -> Iteration.UnitStillbornAtLocus
+    Survived | complete -> Iteration.UnitSurvived
+    _ -> Iteration.UnitRed
+-- Prepend each unit's newest-first calls and events in selection order.
+mergeUnitScopes :: NativeScope -> [NativeScope] -> IO ()
+mergeUnitScopes (NativeScope _ _ calls events) units = forM_ units $ \(NativeScope _ _ unitCalls unitEvents) -> do
+  unitCallRows <- readIORef unitCalls
+  unitEventRows <- readIORef unitEvents
+  atomicModifyIORef' calls (\prior -> (unitCallRows <> prior, ()))
+  atomicModifyIORef' events (\prior -> (unitEventRows <> prior, ()))
+-- The executor must return exactly the selected units, in selection order.
+unitKeysAligned :: [Text] -> [Text] -> Bool
+unitKeysAligned selected returned = selected == returned
+newNativeScope :: FilePath -> CapturedSource -> IO NativeScope
+newNativeScope root source = NativeScope root source <$> newIORef [] <*> newIORef []
+recordScopeFact :: NativeScope -> Text -> Text -> IO ()
+recordScopeFact scope key value = recordNativeScope scope (CompletionFact key value)
+scopeFactValues :: NativeScope -> IO [Text]
+scopeFactValues (NativeScope _ _ _ events) = (\rows -> [value | CompletionFact _ value <- reverse rows]) <$> readIORef events
+-- One mutant unit in its own tree and scope: a fresh tree for a gate, a warm one for a diagnostic.
+mutantUnit :: NativeScope -> RunnerConfig -> GateSpec -> Maybe PackageGraph -> CapturedSource -> Ledger -> FilePath -> Locus -> IO ((Locus, Maybe SubjectChangeWitness, MutantOutcome), [ObservedRun], Bool, Text)
+mutantUnit scope@(NativeScope _ _ calls _) config spec graph source control copyRoot locus = do
+  applied <- applyLocus copyRoot locus
+  case applied of
+    Left problem -> pure ((locus, Nothing, Unapplied problem), [], False, problem)
+    Right witness -> do
+      bytes <- withNativeScope scope (readSourceBytes (copyRoot </> witnessFile witness))
+      withNativeScope scope $ unless (sha256Bytes bytes == witnessAfterDigest witness && (sha256Bytes <$> capturedSourceBytes source (witnessFile witness)) == Just (witnessBeforeDigest witness)) (fail "MatrixSourceWitnessMismatch")
+      changed <- withNativeScope scope (either (fail . Text.unpack) pure (rewriteCapturedSource source (witnessFile witness) bytes))
+      (runs, ledger) <- matrixSuite scope config spec graph changed copyRoot
+      retained <- readIORef calls
+      closing <- verifySourceCopy changed copyRoot
+      let policy = gateMutants spec
+          stillborn = closing == Right () && matrixCompilationRefused copyRoot locus runs retained
+          images = if complete then boundSuiteImageChange control ledger else Nothing
+          complete = ledgerValid ledger && (let { named l = Set.fromList [name | (name, _, _) <- ledgerRows l] } in named ledger == named control || named ledger == Set.fromList ["wire.prepared-schema", "wire.plugin-request"])
+          imageBound = isJust images && witnessBeforeDigest witness /= witnessAfterDigest witness
+          outcome
+            | stillborn = Stillborn ("compiler refusal at " <> Text.pack (locusFile locus) <> ":" <> showText (locusLine locus))
+            | not (complete && imageBound) || ledgerGreen ledger || not (isAttributed (stageArtefacts policy) (locusModule locus) (ledgerRedRows ledger)) = Survived
+            | wireRebuild locus = let populated = "wire-roundtrip.MessageIdData-populated" in if populated `elem` ledgerRedRows ledger then Killed populated else Survived
+            | otherwise = Killed (Text.intercalate "," (take 3 (ledgerRedRows ledger)))
+          reason = Text.intercalate " " [renderMutantOutcome id outcome, "valid=" <> showText (ledgerValid ledger), "complete=" <> showText complete, "imageBound=" <> showText imageBound, "green=" <> showText (ledgerGreen ledger), "red=" <> Text.intercalate "," (ledgerRedRows ledger), "missing=" <> Text.intercalate "," [n | (n, _, _) <- ledgerRows control, n `notElem` [o | (o, _, _) <- ledgerRows ledger]], "extra=" <> Text.intercalate "," [n | (n, _, _) <- ledgerRows ledger, n `notElem` [o | (o, _, _) <- ledgerRows control]]]
+      imageBound `seq` Text.length reason `seq` pure ((locus, Just witness {witnessImages = maybe [] pure images}, outcome), runs, closing == Right () && (stillborn || imageBound && complete), reason)
+matrixSuite :: NativeScope -> RunnerConfig -> GateSpec -> Maybe PackageGraph -> CapturedSource -> FilePath -> IO ([ObservedRun], Ledger)
+matrixSuite scope config spec graph bound tree = do { let { needsWire = do { g <- graph; (info,_) <- Map.lookup (cabalTargetName (gateSuite spec)) (graphTestSuites g); pure (Set.member "pulsar-wire" (libraryClosure g (Set.toList (internalDependencies info)))) } }; (preparation,ready) <- case needsWire of { Nothing -> pure ([],Left "SuiteDependencyClosureUnavailable"); Just True -> prepareNativeWireTool scope tree (runnerCabal config) (runnerCompiler config); Just False -> pure ([],Right []) }; case ready of { Left problem | problem == "WirePluginObservationMismatch" || problem == "WireGenerationObservationMismatch" -> do { let { work=tree </> ".build" </> "wire-preparation-observation"; actual=tree </> ".build" </> "proto" </> "current"; observed=work </> "suite" </> "current" }; createDirectoryIfMissing True work; (runs,ledger) <- suiteAndOracle scope config bound tree (CabalTarget "wire-preparation") (OracleExecutable "oracle-dsl") False ["wire.prepared-schema","wire.plugin-request"] work; pairs <- readScopeImages scope "wire-preparation-pair" tree [actual </> "PulsarApi.proto",actual </> "plugin.request",observed </> "PulsarApi.proto",observed </> "plugin.request"]; unless (take 2 pairs == drop 2 pairs) (fail "WirePreparationPairMismatch"); pure (preparation <> runs,ledger) }; Left _ -> pure (preparation,parseLedger Nothing ""); Right opening -> do { (runs,ledger) <- suiteAndOracle scope config bound tree (gateSuite spec) (gateOracle spec) False (filter (/= "case:shipped-binary") (requiredSuiteRows spec)) (tree </> ".build" </> "observations"); unless (null opening) (verifyWireGenerated scope tree "wire-matrix-closing" opening); pure (preparation <> runs,ledger) } } }
+-- The diagnostic root holds warm trees and the iteration ledger; no gate reads it (DL-0049).
+diagnosticRoot :: FilePath -> Int -> FilePath
+diagnosticRoot live ordinal = live </> ".build" </> "diagnostics" </> ("phase-" <> (if ordinal < 10 then "0" else "") <> show ordinal)
+startUnitLedger :: FilePath -> [Iteration.UnitRecord] -> IO ()
+startUnitLedger root records = createDirectoryIfMissing True root >> TextIO.writeFile (root </> "ledger.tsv") (Iteration.renderUnitRecords records)
+appendUnitLedger :: FilePath -> [Iteration.UnitRecord] -> IO ()
+appendUnitLedger root records = createDirectoryIfMissing True root >> TextIO.appendFile (root </> "ledger.tsv") (Iteration.renderUnitRecords records)
+-- A red matrix hands the trees of its failed units, and its control, to the diagnostic root.
+adoptFailedTrees :: FilePath -> FilePath -> Int -> [(Text, Int)] -> IO ()
+adoptFailedTrees root mutantsRoot width failed = void (tryIOError (do
+  let units = root </> "units"
+  createDirectoryIfMissing True units
+  forM_ (("control", mutantsRoot </> "control") : [(warmTreeName key, mutantsRoot </> show index) | (key, index) <- take width failed]) $ \(name, tree) -> do
+    present <- doesDirectoryExist tree
+    when present (removePathForcibly (units </> Text.unpack name) >> renameDirectory tree (units </> Text.unpack name))))
+warmTreeName :: Text -> Text
+warmTreeName key = if key == "control" then key else Text.take 24 (sha256Hex key)
+-- A mutant's key survives unrelated edits: its module, operator, the digest of its
+-- before and after text, and its occurrence among identical loci.
+locusKeys :: [Locus] -> [(Text, Locus)]
+locusKeys = snd . mapAccumL step Map.empty
+ where
+  step seen locus =
+    let base = (locusModule locus, renderOperator (locusOperator locus), sha256Hex (locusBefore locus <> "\n" <> locusAfter locus))
+        occurrence = Map.findWithDefault (0 :: Int) base seen
+        (subject, operator, digest) = base
+     in (Map.insert base (occurrence + 1) seen, (subject <> ":" <> operator <> ":" <> Text.take 16 digest <> ":" <> showText occurrence, locus))
 matrixCompilationRefused :: FilePath -> Locus -> [ObservedRun] -> [NativeCall] -> Bool
 matrixCompilationRefused root locus runs retained = case (take 1 (reverse runs),retained) of
   ([build],call:_) -> runCwd build == root && (case nativeIntent call of NativeCabalIntent actual _ _ ("build":_) -> actual == root; _ -> False) && runSpawnFailure build == Nothing && completionTerminal build == Right 1 && any (\line -> (Text.pack (locusFile locus) <> ":" <> showText (locusLine locus) <> ":") `Text.isPrefixOf` line && ": error:" `Text.isInfixOf` line) (Text.lines (runStderr build)) && not ("[-Werror" `Text.isInfixOf` runStderr build) && case ([window | WindowRequestsMatched [window]<-nativeWindowObservations call],[window | WindowJournalClosed window codes<-nativeWindowObservations call,any (\(ordinal,code)->ordinal>0 && code==ExitFailure 1) codes]) of
-    ([window],[closed]) -> window == closed && or [Journal.requestWindowRoot request == window && Journal.requestOrdinal request > 0 && Journal.compilerSite request == Journal.ReAdmittedDelegatedCompiler && Journal.actualRawCompilerReturn returned == Journal.ActualRawSystemReturned (ExitFailure 1) | WindowRecordReturned path (RetainedPlanBytes bytes)<-nativeWindowObservations call,takeFileName path=="return.data",Just returned<-[decodeNativeWindow bytes],let request=Journal.returnRequest returned]
+    ([window],[closed]) -> window == closed && or [Journal.requestWindowRoot request == window && Journal.requestOrdinal request > 0 && Journal.compilerSite request == Journal.ReAdmittedDelegatedCompiler && Journal.actualRawCompilerReturn returned == Journal.ActualRawSystemReturned (ExitFailure 1) | WindowRecordReturned path (RetainedPlanBytes _ _ (Just bytes))<-nativeWindowObservations call,takeFileName path=="return.data",Just returned<-[decodeNativeWindow bytes],let request=Journal.returnRequest returned]
     _ -> False
   _ -> False
 capture :: RunnerConfig -> GateSpec -> VerifiedSpec -> HygieneReport -> Text -> Text -> Text -> (Text, Text) -> KillTable -> (Ledger, Either Text (), Bool) -> Ledger -> Maybe BinaryOutcome -> Maybe SpineOutcome -> [ObservedRun] -> Maybe SeedOutcome -> Maybe DocumentationOutcome -> Set.Set Text -> LegacyCollection -> CapturedSource -> [(Text, Text)] -> Candidate
@@ -1338,6 +1567,10 @@ capture config spec vspec hygiene digest nonce chain (opening, closing) table (m
   spineGreen = maybe (isNothing (gateSpineFact spec)) (\o -> spineDigestsEqual o && all (\stage -> any (\(name, verdict, _) -> verdict == "green" && (stage <> ".") `Text.isPrefixOf` name) (ledgerRows ledger)) (spineStageOrder o)) spine
   predecessorGreen = predecessorMatches config openingSource
   legacyDue = Legacy.legacyIdsOwnedBy (runnerPhase config)
+  ownsWire = Legacy.LtdSrc003 `elem` legacyDue
+  wireRebuilt = not ownsWire || case [outcome | (locus, _, outcome) <- killRows table, wireRebuild locus] of
+    [outcome] -> isKilled outcome
+    _ -> False
   verdictOf condition = if condition then Green else Red
   row category = CandidateRow category verdict observations
    where
@@ -1356,7 +1589,7 @@ capture config spec vspec hygiene digest nonce chain (opening, closing) table (m
       Freshness -> (verdictOf fresh, [("source.opening", opening), ("source.closing", closing), ("run-root", Text.pack (runnerRunRoot config))])
       Qualification -> (verdictOf (if seed then seedOk else mutantsGreen), [("qualification", if seed then "finite-seed-protocol" else "generated-mutant-matrix"), ("matrix.precedes-clean", "true")] <> (if seed then seedObservations else []))
       Cleanroom -> (verdictOf fresh, [("cleanroom.run-root", Text.pack (runnerRunRoot config)), ("cleanroom.tracked-unchanged", Text.pack (show fresh))])
-      LegacyClosure -> (verdictOf (hygieneGreen hygiene && null (auditLegacyCollection (runnerPhase config) openingSource legacy)), renderHygiene hygiene <> [("legacy.due", Text.intercalate "," (map Legacy.renderLegacyId legacyDue))] <> legacyCollectionEvidence legacy)
+      LegacyClosure -> (verdictOf (hygieneGreen hygiene && wireRebuilt && null (auditLegacyCollection (runnerPhase config) openingSource legacy)), renderHygiene hygiene <> [("legacy.due", Text.intercalate "," (map Legacy.renderLegacyId legacyDue))] <> [("legacy.wire-rebuild", showText wireRebuilt) | ownsWire] <> legacyCollectionEvidence legacy)
       Predecessor -> (verdictOf predecessorGreen, [("predecessor", if runnerPhase config == PhaseIdentity.phaseDomainLowerOrdinal then "genesis" else maybe "absent" id (runnerPredecessorDigest config))])
       Residue -> (verdictOf fresh, [("residue.tracked-unchanged", Text.pack (show fresh)), ("residue.unverified", "later-owned capabilities remain UNVERIFIED by construction")])
       PassCriterion -> (verdictOf (all ((== Green) . rowVerdict) nonPassRows), [("pass-criterion", "qualified-gate-pass")])
@@ -1973,9 +2206,9 @@ qualifyLegacy identifier repository destination phase cabal compiler source = do
   pure (either (Left . T.pack . show) Right attempted)
  where
   required = canonicalRequirement phase identifier; wholeBootstrap = identifier == Legacy.LtdSrc008 && required /= Legacy.legacyBootstrapSourceRequirement; oracleName = if identifier `elem` spineLegacy then "oracle-dsl" else if wholeBootstrap || identifier `elem` [Legacy.LtdSrc000,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001] then "oracle-layout" else if identifier `elem` [Legacy.LtdBoot001,Legacy.LtdSrc007,Legacy.LtdSrc009] then "oracle-toolchain" else "oracle-runner"
-  behavioral = wholeBootstrap || identifier `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009] <> spineLegacy
+  behavioral = wholeBootstrap || identifier `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdVal009,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009] <> spineLegacy
   manifest = either (const []) requiredSuiteRows (mkGateSpec SeedGate phaseZeroSpecInput)
-  (stem, makeCases) = case identifier of _ | identifier `elem` spineLegacy -> (T.unpack (Legacy.renderLegacyAnalyzerKey (Legacy.legacyRequirementAnalyzer required)), behavioralCases); Legacy.LtdSrc000 -> ("source-graph", behavioralCases); Legacy.LtdMeta001 -> ("ignore-context", behavioralCases); Legacy.LtdName001 -> ("runtime-identity", behavioralCases); Legacy.LtdSrc001 -> ("tool-source", behavioralCases); Legacy.LtdSrc005 -> ("pulumi-source", behavioralCases); Legacy.LtdSrc006 -> ("test-source", behavioralCases); Legacy.LtdSrc009 -> ("vendor-source", behavioralCases); Legacy.LtdSrc007 -> ("probe-source", behavioralCases); Legacy.LtdBoot001 -> ("admission", behavioralCases); Legacy.LtdVal006 -> ("fresh", behavioralCases); Legacy.LtdVal001 -> ("authority", behavioralCases); Legacy.LtdKrn001 -> ("kernel", kernelCases); Legacy.LtdKrn003 -> ("solver", solverCases); Legacy.LtdSrc008 -> if wholeBootstrap then ("bootstrap-source", behavioralCases) else ("bootstrap", bootstrapCases); Legacy.LtdVal002 -> ("correspondence", behavioralCases); Legacy.LtdVal003 -> ("custody", behavioralCases); Legacy.LtdVal004 -> ("status", behavioralCases); _ -> ("mutation", mutationCases)
+  (stem, makeCases) = case identifier of _ | identifier `elem` spineLegacy -> (T.unpack (Legacy.renderLegacyAnalyzerKey (Legacy.legacyRequirementAnalyzer required)), behavioralCases); Legacy.LtdSrc000 -> ("source-graph", behavioralCases); Legacy.LtdMeta001 -> ("ignore-context", behavioralCases); Legacy.LtdName001 -> ("runtime-identity", behavioralCases); Legacy.LtdSrc001 -> ("tool-source", behavioralCases); Legacy.LtdSrc005 -> ("pulumi-source", behavioralCases); Legacy.LtdSrc006 -> ("test-source", behavioralCases); Legacy.LtdSrc009 -> ("vendor-source", behavioralCases); Legacy.LtdSrc007 -> ("probe-source", behavioralCases); Legacy.LtdBoot001 -> ("admission", behavioralCases); Legacy.LtdVal006 -> ("fresh", behavioralCases); Legacy.LtdVal009 -> ("matrix-iteration", behavioralCases); Legacy.LtdVal001 -> ("authority", behavioralCases); Legacy.LtdKrn001 -> ("kernel", kernelCases); Legacy.LtdKrn003 -> ("solver", solverCases); Legacy.LtdSrc008 -> if wholeBootstrap then ("bootstrap-source", behavioralCases) else ("bootstrap", bootstrapCases); Legacy.LtdVal002 -> ("correspondence", behavioralCases); Legacy.LtdVal003 -> ("custody", behavioralCases); Legacy.LtdVal004 -> ("status", behavioralCases); _ -> ("mutation", mutationCases)
   keys = map Legacy.renderLegacyCaseKey (NE.toList (Legacy.legacyRequirementCases required))
   behavioralCases cap _ = Right (cap, [(key,control,[]) | key <- keys, control <- ["positive","negative"]])
   acquire = do
@@ -2026,7 +2259,7 @@ qualifyLegacy identifier repository destination phase cabal compiler source = do
       mapM_ (\(role,beforeBytes,afterBytes) -> ByteString.writeFile (work </> role <> "-image.before") beforeBytes >> ByteString.writeFile (work </> role <> "-image.after") afterBytes) (zip3 ["subject","oracle"] before after)
       unchanged <- verifySourceCopy source tree; nativeEvidence <- if identifier == Legacy.LtdVal001 || identifier == Legacy.LtdSrc000 || identifier `elem` spineLegacy then nativeScopeEvidence nativeScope else pure []
       let rows = map (T.splitOn "\t") (T.lines output)
-          names = [T.pack stem <> ".discovery"] <> [T.pack stem <> "." <> key <> "." <> control | key <- keys, control <- if behavioral then ["positive","negative"] else ["positive", "negative", "delta"]] <> [T.pack stem <> "." <> field | behavioral, field <- if identifier == Legacy.LtdSrc009 then ["control.fork","control.cleanup"] else if identifier `elem` [Legacy.LtdSrc000,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc008] then ["control.inventory","control.cleanup"] else if identifier `elem` spineLegacy then ["control.complete"] else if identifier == Legacy.LtdBoot001 then ["control.cleanup"] else if identifier == Legacy.LtdVal006 then ["control." <> key | key <- ["stale-sentinel","ignored-captured","source-changed","replayed-copy","authored-restored","ambient-entry","ambient-created","cleanup","collection-unknown","collection-phase","collection-source"]] else if identifier == Legacy.LtdVal001 then ["control." <> key | key <- ["subject-exit","subject-token","constant-probe","missing-probe","cleanup"]] <> ["manifest.seed-names","manifest.seed-positive"] <> ["manifest.omitted." <> key | key <- manifest] <> authoritySeedRows <> authorityTranscriptRows else if identifier == Legacy.LtdVal004 then [part <> "." <> key | part <- ["accept","preview","unchanged"], key <- keys] <> ["control.cleanup"] else if identifier == Legacy.LtdVal002 then ["control.render-collision","snapshot.contracts","snapshot.selected"] <> [part <> "." <> key | part <- ["entry","entry-root"], key <- ["phase-role-swap","byte-copy-equivalence"]] else ["binding.verifier-positive","binding.verifier-negative"] <> ["prefix." <> key | key <- ["publication-prefixes","earlier-whole-changed","latest-whole","uncommitted-observed","metadata-red","prefix-heading","prefix-receipt","prefix-tracker","prefix-phase","prefix-sprint","malformed-target","ambiguous-bound","latest-anchor","current-selection","missing-target","stale-identity","verifier","governance","reset-target","legacy-none","legacy-bytes","legacy-whole","legacy-durable","malformed","repeated","duplicate-reader","corrupt-reader","missing-reader","ambiguous-latest","unknown-phase","inconsistent-surface","public-evidence-refusal","public-evidence-reason","replay-stale-prefix","superseded","voided"]] <> ["control." <> key | key <- ["closure-source","closure-restored","outside-closure","unknown-closure","closure-sentinel","capability-binding","governance-binding","specification-binding","phase-binding"]] <> ["dependency." <> key | key <- ["suite","oracle","custody-suite","entry","build-tool","seed-driver","metadata","bootstrap","documentation","status-projection","cleanup"]]]
+          names = [T.pack stem <> ".discovery"] <> [T.pack stem <> "." <> key <> "." <> control | key <- keys, control <- if behavioral then ["positive","negative"] else ["positive", "negative", "delta"]] <> [T.pack stem <> "." <> field | behavioral, field <- if identifier == Legacy.LtdSrc009 then ["control.fork","control.cleanup"] else if identifier `elem` [Legacy.LtdSrc000,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc008] then ["control.inventory","control.cleanup"] else if identifier `elem` spineLegacy then ["control.complete"] else if identifier == Legacy.LtdBoot001 then ["control.cleanup"] else if identifier == Legacy.LtdVal009 then [] else if identifier == Legacy.LtdVal006 then ["control." <> key | key <- ["stale-sentinel","ignored-captured","source-changed","replayed-copy","authored-restored","ambient-entry","ambient-created","cleanup","collection-unknown","collection-phase","collection-source"]] else if identifier == Legacy.LtdVal001 then ["control." <> key | key <- ["subject-exit","subject-token","constant-probe","missing-probe","cleanup"]] <> ["manifest.seed-names","manifest.seed-positive"] <> ["manifest.omitted." <> key | key <- manifest] <> authoritySeedRows <> authorityTranscriptRows else if identifier == Legacy.LtdVal004 then [part <> "." <> key | part <- ["accept","preview","unchanged"], key <- keys] <> ["control.cleanup"] else if identifier == Legacy.LtdVal002 then ["control.render-collision","snapshot.contracts","snapshot.selected"] <> [part <> "." <> key | part <- ["entry","entry-root"], key <- ["phase-role-swap","byte-copy-equivalence"]] else ["binding.verifier-positive","binding.verifier-negative"] <> ["prefix." <> key | key <- ["publication-prefixes","earlier-whole-changed","latest-whole","uncommitted-observed","metadata-red","prefix-heading","prefix-receipt","prefix-tracker","prefix-phase","prefix-sprint","malformed-target","ambiguous-bound","latest-anchor","current-selection","missing-target","stale-identity","verifier","governance","reset-target","legacy-none","legacy-bytes","legacy-whole","legacy-durable","malformed","repeated","duplicate-reader","corrupt-reader","missing-reader","ambiguous-latest","unknown-phase","inconsistent-surface","public-evidence-refusal","public-evidence-reason","replay-stale-prefix","superseded","voided"]] <> ["control." <> key | key <- ["closure-source","closure-restored","outside-closure","unknown-closure","closure-sentinel","capability-binding","governance-binding","specification-binding","phase-binding"]] <> ["dependency." <> key | key <- ["suite","oracle","custody-suite","entry","build-tool","seed-driver","metadata","bootstrap","documentation","status-projection","cleanup"]] <> ["helper." <> key | key <- custodyHelperControls]]
             <> (["solver-reintroduction.discovery", "solver-reintroduction.baseline"] <> ["solver-reintroduction." <> key <> "." <> field | key <- "clean" : keys, field <- ["runtime", "api", "execution", "source", "images", "teardown"]] >>= \key -> [key | identifier == Legacy.LtdKrn003])
       mapM_ (\(file, body) -> TextIO.writeFile (work </> file) body) [("processes.data", T.pack (show events)), ("identities.data", T.pack (show (Legacy.renderLegacyId identifier, capturedSourceDigest source, cap, keys, zip3 images (map sha256Bytes before) (map sha256Bytes after)))), ("oracle-ledger.tsv", output), ("checks.data", T.pack (show (unchanged, runExit legacySubject, T.null (runStderr legacySubject), runExit oracle, before == after, sort names, sort [name | name : "green" : _ <- rows], length rows)))]
       unless (complete && runExit legacySubject == ExitSuccess && T.null (runStderr legacySubject) && runExit oracle == ExitSuccess && before == after && unchanged == Right ()
@@ -2034,7 +2267,7 @@ qualifyLegacy identifier repository destination phase cabal compiler source = do
       pure (LegacyQualified identifier (Legacy.legacyRequirementScope required) (capturedSourceDigest source) cap keys (sha256Hex (T.pack (show (scope required, map sha256Bytes before, cases, runStdout legacySubject, runStdout oracle, map observedDigest runtimeRuns, Tools.renderAcquisition tools)))) events tools (zip3 images (map sha256Bytes before) (map sha256Bytes after)) nativeEvidence))
       `onException` when (identifier == Legacy.LtdVal001) (writeIORef interrupted True) `finally` (readIORef interrupted >>= \stopped -> unless stopped (removePathForcibly tree))
 qualifiedLegacyReports :: Int -> CapturedSource -> [LegacyQualification] -> [LegacyReport]
-qualifiedLegacyReports phase source = let observed = observeLegacy phase source Nothing in \evidence -> [if reportedIdentity report `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc008,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009] <> spineLegacy && any (\(LegacyQualified identifier scoped digest _ _ _ _ _ _ _) -> identifier == reportedIdentity report && scope (canonicalRequirement phase identifier) == reportedScope report && scoped == Legacy.legacyRequirementScope (canonicalRequirement phase identifier) && digest == capturedSourceDigest source) evidence then report {reportedObservation = AnalyzerFindings []} else report | report <- observed]
+qualifiedLegacyReports phase source = let observed = observeLegacy phase source Nothing in \evidence -> [if reportedIdentity report `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdVal009,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc008,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009] <> spineLegacy && any (\(LegacyQualified identifier scoped digest _ _ _ _ _ _ _) -> identifier == reportedIdentity report && scope (canonicalRequirement phase identifier) == reportedScope report && scoped == Legacy.legacyRequirementScope (canonicalRequirement phase identifier) && digest == capturedSourceDigest source) evidence then report {reportedObservation = AnalyzerFindings []} else report | report <- observed]
 auditQualifiedLegacyReports :: Int -> CapturedSource -> [LegacyQualification] -> [LegacyReport] -> [Text]
 auditQualifiedLegacyReports phase source = audit
  where
@@ -2046,8 +2279,11 @@ auditQualifiedLegacyReports phase source = audit
     <> ["LegacyObservationMismatch" | any (`notElem` expectedReports) reports]
     <> auditReports [(identifier, Legacy.renderLegacyScope scoped) | LegacyQualified identifier scoped digest _ _ _ _ _ _ _ <- evidence, digest == capturedSourceDigest source] phase source reports
 data LegacyCollection = LegacyCollected Int Text [LegacyQualification] [LegacyReport] [Text] deriving (Eq, Show)
-spineLegacy :: [Legacy.LegacyId]; spineLegacy = [Legacy.LtdDsl001, Legacy.LtdDsl002, Legacy.LtdDsl009, Legacy.LtdVal005, Legacy.LtdDoc001, Legacy.LtdSrc002, Legacy.LtdSrc003]
-legacyQualificationSupported :: Legacy.LegacyRequirement -> Bool; legacyQualificationSupported requirement = Legacy.legacyRequirementId requirement /= Legacy.LtdSrc003 && (requirement == Legacy.legacyBootstrapSourceRequirement || Legacy.legacyRequirementId requirement `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc008,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009,Legacy.LtdKrn001,Legacy.LtdKrn002,Legacy.LtdKrn003] <> spineLegacy)
+-- The runner-helper controls the reopened receipt-custody qualification observes beside its cases.
+custodyHelperControls :: [Text]
+custodyHelperControls = ["readiness-survivors", "readiness-ratio", "readiness-offlocus", "rerun-plan", "sync-plan", "meminfo", "df", "admission-progress", "contained"]
+spineLegacy :: [Legacy.LegacyId]; spineLegacy = [Legacy.LtdDsl001, Legacy.LtdDsl002, Legacy.LtdDsl003, Legacy.LtdDsl004, Legacy.LtdDsl009, Legacy.LtdVal005, Legacy.LtdDoc001, Legacy.LtdSrc002, Legacy.LtdSrc003]
+legacyQualificationSupported :: Legacy.LegacyRequirement -> Bool; legacyQualificationSupported requirement = requirement == Legacy.legacyBootstrapSourceRequirement || Legacy.legacyRequirementId requirement `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdVal009,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc008,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009,Legacy.LtdKrn001,Legacy.LtdKrn002,Legacy.LtdKrn003] <> spineLegacy
 collectLegacy :: FilePath -> FilePath -> Int -> Maybe FilePath -> Maybe FilePath -> CapturedSource -> IO LegacyCollection
 collectLegacy repository destination phase cabal compiler source = do
   results <- forM [requirement | requirement <- legacyRequirementsAt phase, (if requirement == Legacy.legacyBootstrapSourceRequirement then Just PhaseIdentity.phaseDomainLowerOrdinal else Legacy.legacyOwnerOrdinal (Legacy.legacyRequirementId requirement)) == Just phase] $ \requirement -> do
@@ -2070,7 +2306,6 @@ legacyCollectionEvidence (LegacyCollected phase digest qualifications reports er
 data Operator = ConstantFlip | BoundaryShift | BranchSwap | FieldDrop | ListTruncation deriving (Bounded, Enum, Eq, Ord, Show)
 allOperators :: [Operator]
 allOperators = [minBound .. maxBound]
--- module that owns none keeps the rule that any red row kills.
 isAttributed :: [(Text, Text)] -> Text -> [Text] -> Bool
 isAttributed owned moduleName reds = not (null reds) && all (\row -> any (`Text.isPrefixOf` row) mine) reds
  where
@@ -2151,24 +2386,10 @@ truncateListLocus :: Locus -> Locus
 truncateListLocus locus = case enumerateLoci (locusModule locus) (locusFile locus) ListTruncation (locusAfter locus) of
   next : _ -> truncateListLocus locus {locusAfter = locusAfter next}
   [] -> locus
+-- Selection ranks each locus by the digest of the seed and its stable key, so an
+-- unrelated edit displaces few members; the sample is deterministic for a seed.
 sampleLoci :: Text -> Int -> [Locus] -> [Locus]
-sampleLoci seed count loci = sortOn (\locus -> (locusLine locus, locusOperator locus)) (go (seedValue seed) count loci)
- where
-  go _ 0 _ = []
-  go _ _ [] = []
-  go state remaining pool =
-    let next = xorshift state
-        index = fromIntegral (next `mod` fromIntegral (length pool))
-        (before, chosen : after) = splitAt index pool
-     in chosen : go next (remaining - 1) (before <> after)
-seedValue :: Text -> Word64
-seedValue seed = max 1 (Text.foldl' (\acc c -> acc * 31 + fromIntegral (fromEnum c)) 7 seed)
-xorshift :: Word64 -> Word64
-xorshift state0 =
-  let state1 = state0 `xor` (state0 `shiftL` 13)
-      state2 = state1 `xor` (state1 `shiftR` 7)
-      state3 = state2 `xor` (state2 `shiftL` 17)
-   in if state3 == 0 then 88172645463325252 else state3
+sampleLoci seed count loci = sortOn (\locus -> (locusLine locus, locusOperator locus)) (map snd (take (max 0 count) (sortOn (\(key, _) -> sha256Hex (seed <> "\n" <> key)) (locusKeys loci))))
 data SubjectChangeWitness = SubjectChangeWitness { witnessFile :: FilePath, witnessLine :: Int, witnessOperator :: Operator , witnessBeforeDigest :: Text, witnessAfterDigest :: Text, witnessDiff :: Text, witnessImages :: [(FilePath, Text, FilePath, Text)] } deriving (Eq, Ord, Show)
 applyLocus :: FilePath -> Locus -> IO (Either Text SubjectChangeWitness)
 applyLocus copyRoot locus = do
@@ -2202,8 +2423,8 @@ renderKillTable :: KillTable -> [Text]
 renderKillTable table = map (Text.intercalate "\t") ([[locusModule locus, Text.pack (locusFile locus) <> ":" <> showText (locusLine locus), renderOperator (locusOperator locus) , maybe "no-witness" (\w -> Text.take 12 (witnessBeforeDigest w) <> "->" <> Text.take 12 (witnessAfterDigest w)) witness , renderMutantOutcome ((":" <>) . Text.take 80) outcome ] | (locus, witness, outcome) <- killRows table] <> [["summary", "killed=" <> showText (killedCount table), "viable=" <> showText (viableCount table), "stillborn=" <> showText (stillbornCount table)]])
 -- Candidate-owned native observations are diagnostic custody, not context admission.
 data CompletionFault = CompletionWire WireFault | InventoryNotDeclared | FullProfileUnsupported | NativeWindowRequestUnavailable [String] | NativePlanImagesUnavailable [Maybe FilePath] [FilePath] deriving (Eq, Show)
-newtype RetainedPlanBytes = RetainedPlanBytes ByteString.ByteString
-instance Show RetainedPlanBytes where show (RetainedPlanBytes bytes) = show (ByteString.length bytes,sha256Bytes bytes)
+data RetainedPlanBytes = RetainedPlanBytes !Int !Text !(Maybe ByteString.ByteString) -- length and digest; bytes only where a record is decoded later
+instance Show RetainedPlanBytes where show (RetainedPlanBytes size digest _) = show (size,digest)
 data NativeImageEvent = ImageBatchStarted Text FilePath [FilePath] | ImagePathResolved FilePath FilePath | ImageFileTypeRead FilePath !Text | ImageBytesRead FilePath !Int !Text | NativePlanRead Text FilePath !RetainedPlanBytes | CompletionFact Text Text | CompletionFailure CompletionFault | OracleIssued !Text (Text,FilePath,Text,FilePath,Text,Text,Text) | OracleFrame Text !(Either CompletionFault WireFrame) deriving Show
 recordNativeScope :: NativeScope -> NativeImageEvent -> IO ()
 recordNativeScope (NativeScope _ _ _ events) event = event `seq` atomicModifyIORef' events (\prior -> (event : prior,()))
@@ -2239,7 +2460,7 @@ readScopePlan :: NativeScope -> Text -> FilePath -> IO ByteString.ByteString
 readScopePlan scope point tree = withNativeScope scope $ do
   let path = tree </> ".build/dist-native/cache/plan.json"
   [bytes] <- readScopeImages scope point tree [path]
-  recordNativeScope scope (NativePlanRead point path (RetainedPlanBytes bytes)); pure bytes
+  recordNativeScope scope (NativePlanRead point path (RetainedPlanBytes (ByteString.length bytes) (sha256Bytes bytes) Nothing)); pure bytes
 productImageBinding :: NativeScope -> FilePath -> FilePath -> Text -> IO (ByteString.ByteString,ByteString.ByteString)
 productImageBinding scope tree image point = withNativeScope scope $ do
   plan <- readScopePlan scope point tree
@@ -2255,7 +2476,7 @@ boundSuiteImageChange control mutant = case (ledgerImages control, ledgerImages 
 data NativeIntent = NativeCabalIntent FilePath FilePath (Maybe FilePath) [String] | NativeDirectIntent FilePath FilePath [String] | NativeFileIntent FilePath FilePath FilePath FilePath FilePath deriving Show
 data NativeStep = ResolveNativeCompiler | EnsureNativeOwner | SelectNativeConfiguration | AssembleNativeRequest | ObserveNativeRequest | NativeTupleReturned | NativeConfigurationBefore | NativeConfigurationAfter deriving Show
 data NativeWindowObservation = WindowNodeStarted FilePath | WindowNodeObserved FilePath FilePath Text | WindowInventoryStarted Text FilePath | WindowInventoryReturned Text FilePath Bool (Maybe [FilePath]) | WindowInputStarted FilePath | WindowInputReturned FilePath RetainedPlanBytes | WindowRequestsMatched [FilePath] | WindowRecordStarted FilePath | WindowRecordReturned FilePath RetainedPlanBytes | WindowJournalInventory Text FilePath [FilePath] | WindowJournalUnclosed FilePath Text | WindowJournalClosed FilePath [(Natural,ExitCode)] deriving Show
-data NativeCall = NativeCall { nativeIntent :: NativeIntent, nativeStep :: NativeStep, nativeCompiler :: Maybe FilePath , nativeOwner :: Maybe FilePath, nativeOwnerEnsured :: Bool , nativeConfigAttempt :: Maybe Tools.NativeCabalConfigAttempt , nativeRequest :: Maybe NativeCabalRequest, nativeActual :: Maybe ActualPreparedTuple, nativeConfigurationReads :: [(NativeStep,FilePath,ByteString.ByteString)], nativeWindowObservations :: [NativeWindowObservation] }
+data NativeCall = NativeCall { nativeIntent :: NativeIntent, nativeStep :: NativeStep, nativeCompiler :: Maybe FilePath , nativeOwner :: Maybe FilePath, nativeOwnerEnsured :: Bool , nativeConfigAttempt :: Maybe Tools.NativeCabalConfigAttempt , nativeRequest :: Maybe NativeCabalRequest, nativeActual :: Maybe ObservedRun, nativeConfigurationReads :: [(NativeStep,FilePath,ByteString.ByteString)], nativeWindowObservations :: [NativeWindowObservation] }
 data NativeScope = NativeScope FilePath CapturedSource (IORef [NativeCall]) (IORef [NativeImageEvent])
 data NativeStopped = NativeStopped IOException NativeScope
 instance Show NativeStopped where show (NativeStopped original _) = show original
@@ -2264,14 +2485,29 @@ nativeDiagnostic :: Text -> Text
 nativeDiagnostic value | ByteString.length (E.encodeUtf8 value) <= 1024 * 1024 = value
 nativeDiagnostic value = "interned-gzip-utf8-base64.v3:" <> E.decodeUtf8 (Base64.encode (Lazy.toStrict (GZip.compress (Lazy.fromStrict (E.encodeUtf8 (intern "\\\\t" (intern ",(" value)))))))
  where
-  intern separator input = showText (names,[dictionary Map.! token | token <- tokens]) where { tokens = case Text.splitOn separator input of { [] -> []; first:rest -> first : map (separator <>) rest }; names = Set.toAscList (Set.fromList tokens); dictionary = Map.fromList (zip names [0 :: Int ..]) }
+  intern separator input = showText (names,[dictionary Map.! token | token <- tokens]) where { tokens = splitEvidence separator input; names = Set.toAscList (Set.fromList tokens); dictionary = Map.fromList (zip names [0 :: Int ..]) }
+splitEvidence :: Text -> Text -> [Text]
+splitEvidence separator = zipWith (<>) ("" : repeat separator) . Text.splitOn separator
+scopeDictionary :: [Text] -> Text
+-- The Binary pair holds first-seen UTF-8 fragments and eight little-endian index byte planes.
+scopeDictionary entries = "native-scope-dictionary.v1:" <> E.decodeUtf8 (Base64.encode (Lazy.toStrict (GZip.compress payload)))
+ where
+  tokenize = concatMap (splitEvidence "\\\\t") . concatMap (splitEvidence "/.build/") . splitEvidence ",("
+  tokens = "[" : concat (intersperse [","] (map tokenize entries)) <> ["]"]
+  (_, reversedNames, reversedIndices) = foldl' intern (Map.empty, [], []) tokens
+  indices = reverse reversedIndices
+  columns = [ByteString.pack [fromIntegral (shiftR index offset) | index <- indices] | offset <- [0,8..56]]
+  payload = Binary.encode (reverse reversedNames, columns)
+  intern (!dictionary, !known, !order) token = case Map.lookup token dictionary of
+    Just index -> (dictionary, known, index : order)
+    Nothing -> let name = Text.copy token; index = Map.size dictionary in (Map.insert name index dictionary, name : known, index : order)
 nativeRestore :: Text -> Maybe Text
 nativeRestore value = case Text.stripPrefix "interned-gzip-utf8-base64.v3:" value of { Nothing -> Just value; Just encoded -> do { compressed <- either (const Nothing) Just (Base64.decode (E.encodeUtf8 encoded)); outer <- either (const Nothing) Just (E.decodeUtf8' (Lazy.toStrict (GZip.decompress (Lazy.fromStrict compressed)))); inner <- expand outer; expand inner } } where { expand input = do { (names,indices) <- readMaybe (Text.unpack input) :: Maybe ([Text],[Int]); Text.concat <$> traverse (`Map.lookup` (Map.fromList (zip [0 :: Int ..] names))) indices } }
 nativeScopeEvidence :: NativeScope -> IO [(Text, Text)]
 nativeScopeEvidence (NativeScope root source calls events) = do
   retained <- reverse <$> readIORef calls
   images <- reverse <$> readIORef events
-  pure ([("native.scope.owner", Text.pack root), ("native.scope.opening-source", capturedSourceDigest source), ("native.scope.source-runs", showText (capturedSourceRuns source)), ("native.scope.calls", nativeDiagnostic (showText (map view retained)))] <> [("native.scope.image-events", nativeDiagnostic (showText images)) | not (null images)])
+  pure ([("native.scope.owner", Text.pack root), ("native.scope.opening-source", capturedSourceDigest source), ("native.scope.source-runs", showText (capturedSourceRuns source)), ("native.scope.calls", scopeDictionary (map (showText . view) retained))] <> [("native.scope.image-events", scopeDictionary (map showText images)) | not (null images)])
  where view call = (nativeIntent call, nativeStep call, nativeCompiler call, nativeOwner call, nativeOwnerEnsured call, Tools.projectNativeCabalConfigAttempt <$> nativeConfigAttempt call, nativeRequest call,nativeActual call,[(point,path,ByteString.length bytes,sha256Bytes bytes) | (point,path,bytes)<-nativeConfigurationReads call],nativeWindowObservations call)
 finishNativeStop :: NativeStopped -> IO a
 finishNativeStop (NativeStopped original scope@(NativeScope root _ _ _)) = do
@@ -2318,7 +2554,7 @@ associateNativeWindows scope root (cabal,_,_,config,compiler) arguments before a
       if not regular then pure Nothing else do
         recordNativeWindow scope (WindowInputStarted path)
         bytes <- ByteString.readFile path
-        recordNativeWindow scope (WindowInputReturned path (RetainedPlanBytes bytes))
+        recordNativeWindow scope . WindowInputReturned path $! RetainedPlanBytes (ByteString.length bytes) (sha256Bytes bytes) Nothing
         pure $ case either (const Nothing) (readMaybe . Text.unpack) (E.decodeUtf8' bytes) of
           Just input | Journal.requestedConfig input == Just config && canonicalWindowInput input bytes && Journal.windowProfile input == Journal.CabalWindow && Journal.freshPhysicalWindowRoot input == window && equalFilePath (Journal.checkedRepositoryRoot input) root && Journal.requestedNativeCompiler input == compiler && Journal.requestedCabal input == Just cabal && Journal.selectedCabalCommand input == Just command && Journal.receivedCabalArguments input == received && Journal.exactForwardedCabalArguments input == ["--config-file="<>config,command,"--offline","--jobs=1","--with-compiler="<>(window </> "compiler/ghc.exe"),"--with-hc-pkg="<>packageTool] <> received -> Just (window,input,bytes)
           _ -> Nothing
@@ -2348,7 +2584,7 @@ nativeWindowBytes scope root window path = do
   regular <- inspectNativeWindow scope root FTFile path
   journalRequire scope window regular "record-not-owned-regular"
   bytes <- ByteString.readFile path
-  recordNativeWindow scope (WindowRecordReturned path (RetainedPlanBytes bytes)); pure bytes
+  recordNativeWindow scope . WindowRecordReturned path $! RetainedPlanBytes (ByteString.length bytes) (sha256Bytes bytes) (if takeFileName path == "return.data" then Just bytes else Nothing); pure bytes
 nativeWindowRecord :: (Read a, Show a) => NativeScope -> FilePath -> FilePath -> FilePath -> IO a
 nativeWindowRecord scope root window path = nativeWindowBytes scope root window path >>= maybe (stopNativeJournal scope window "record-not-canonical") pure . decodeNativeWindow
 journalOrdinals :: [Journal.CallFiles] -> Bool
@@ -2428,7 +2664,7 @@ prepareNativeWireTool scope tree cabal compiler = withNativeScope scope $ do
           unless (runExit started == ExitSuccess && isNothing (runSpawnFailure started) && matches started [schema,request]) (fail "WirePreparationObservationMismatch"); opening <- readScopeImages scope "wire-input-before" tree [schema,request]; forM_ [response,errors] $ \path -> do { present <- doesPathExist path; linked <- pathIsSymbolicLink path `catch` (\problem -> if isDoesNotExistError problem then pure False else throwIO (problem :: IOException)); when (present || linked) (fail "WirePluginOutputNotFresh") }
           pluginRun <- observeOwnedNative scope (NativeFileIntent tree plugin request response errors); if runExit pluginRun /= ExitSuccess || isJust (runSpawnFailure pluginRun) then do { inputAfter <- readScopeImages scope "wire-input-after-refusal" tree [schema,request]; helperAfter <- readScopeImages scope "wire-helper-after-refusal" tree [helper]; pluginAfter <- readScopeImages scope "wire-plugin-after-refusal" (takeDirectory plugin) [plugin]; closing <- readScopePlan scope "wire-tool-after-refusal" tree; unless (opening == inputAfter && helperBefore == helperAfter && pluginBefore == pluginAfter && plan == closing) (fail "WireRefusalObservationMismatch"); pure (runs <> [started,pluginRun],Left "WirePluginObservationMismatch") } else do
             afterPlugin <- readScopeImages scope "wire-input-after-plugin" tree [schema,request,response]; finished <- observeOwnedNative scope (NativeDirectIntent tree helper ["finish-plugin","current"]); helperAfter <- readScopeImages scope "wire-helper-after" tree [helper]; pluginAfter <- readScopeImages scope "wire-plugin-after" (takeDirectory plugin) [plugin]; closing <- readScopePlan scope "wire-tool-after" tree
-            unless (runExit finished == ExitSuccess && isNothing (runSpawnFailure finished) && plan == closing && helperBefore == helperAfter && pluginBefore == pluginAfter && take 2 afterPlugin == opening && matches finished outputs) (fail "WireGenerationObservationMismatch"); files <- readScopeImages scope "wire-generated" tree paths; unless (take 1 files == take 1 opening && drop 4 files == drop 1 afterPlugin) (fail "WireGeneratedInputMismatch"); pure (runs <> [started,pluginRun,finished],Right files)
+            if runExit finished /= ExitSuccess || isJust (runSpawnFailure finished) then do { unless (plan == closing && helperBefore == helperAfter && pluginBefore == pluginAfter && take 2 afterPlugin == opening) (fail "WireGenerationObservationMismatch"); pure (runs <> [started,pluginRun,finished],Left "WireGenerationObservationMismatch") } else do { unless (plan == closing && helperBefore == helperAfter && pluginBefore == pluginAfter && take 2 afterPlugin == opening && matches finished outputs) (fail "WireGenerationObservationMismatch"); files <- readScopeImages scope "wire-generated" tree paths; unless (take 1 files == take 1 opening && drop 4 files == drop 1 afterPlugin) (fail "WireGeneratedInputMismatch"); pure (runs <> [started,pluginRun,finished],Right files) }
         _ -> pure (runs,Left "WireToolPlanMismatch")
 -- Opening and closing reads are post-return observations, not an execution seal.
 nativeHelperContext :: NativeScope -> FilePath -> FilePath -> (FilePath -> IO ByteString.ByteString) -> Journal.WindowInput -> IO (IO ())
@@ -2527,14 +2763,14 @@ observeOwnedNative scope@(NativeScope _ _ calls _) intent = withNativeScope scop
       update (\call -> call {nativeStep=ObserveNativeRequest})
       tuple <- observeActualTuple root cabal forwarded
       pure (tuple,Just (config,before,root,(cabal,forwarded,root,config,ghc),arguments,windows))
-  update (\call -> call {nativeActual=Just actual,nativeStep=NativeTupleReturned})
+  let { observed = compatibilityObservation actual }; evaluate (Text.length (runStdout observed) + Text.length (runStderr observed)) >> update (\call -> call {nativeActual=Just observed,nativeStep=NativeTupleReturned})
   (parent,_,_) <- either throwIO pure result
   forM_ configurationInput $ \(path,before,root,request,arguments,windows) -> do
     after <- readNativeConfiguration scope NativeConfigurationAfter path
     unless (before == after) (fail "NativeConfigurationChanged")
     closing <- readNativeWindows scope "after" root
     associateNativeWindows scope root request arguments windows closing parent
-  pure (compatibilityObservation actual)
+  pure observed
 data ObservedRun = ObservedRun { runExecutable :: FilePath, runArgv :: [String], runCwd :: FilePath , runEnvironment :: [(String, String)] , runEnvironmentPolicy :: Text, runExit :: ExitCode, runStdout :: Text, runStderr :: Text , runSpawnFailure :: Maybe Text } deriving (Eq, Show)
 type ActualPreparedTuple = (FilePath, [String], FilePath, [(String, String)], Text, Either IOException (ExitCode, String, String))
 observeActualTuple :: FilePath -> FilePath -> [String] -> IO ActualPreparedTuple
@@ -2597,7 +2833,7 @@ sha256Hex = sha256Bytes . E.encodeUtf8
 renderTsv :: [[Text]] -> Text
 renderTsv = Text.unlines . map (Text.intercalate "\t")
 requiredSuiteRows :: GateSpec -> [Text]
-requiredSuiteRows spec | Just _ <- gateSeed spec = ["phase.cardinality","phase.table","phase.resource-required","phase.paths","gap","integrity.problems","legacy.cardinality","legacy.owners","decision.ids","frozen.paths","frozen.digests","frozen.decisions","frozen.amendments","frozen.amendment-digests","evidence-path.cardinality","evidence-path.results","evidence-parser.bundle-only","evidence-parser.void-only","evidence-parser.void-fields","doc.findings","doc.governed-count-observed","negative.discovery"] <> ["negative." <> name | name <- ["broken-link","stale-backlink","missing-status-line","non-frontier-status-vector","unauthorised-frozen-edit","uncited-module-claim","gate-spec-block-mismatch","decision-log-out-of-order","receipt-line-unexpected"]] <> ["role." <> PhaseIdentity.renderPhaseRole role | role <- PhaseIdentity.allPhaseRoles] <> [kind <> "." <> Text.pack (show ordinal) | (kind,Just ordinal) <- [("predecessor",Just PhaseIdentity.phaseDomainLowerOrdinal),("predecessor",PhaseIdentity.successorOrdinal PhaseIdentity.phaseDomainLowerOrdinal),("predecessor",PhaseIdentity.roleOrdinal PhaseIdentity.BootstrapHandoff),("successor",PhaseIdentity.roleOrdinal PhaseIdentity.DslBarrier),("successor",Just PhaseIdentity.phaseDomainUpperOrdinal)]]
+requiredSuiteRows spec | Just _ <- gateSeed spec = ["phase.cardinality","phase.table","phase.resource-required","phase.paths","domain","integrity.problems","legacy.cardinality","legacy.owners","decision.ids","frozen.paths","frozen.digests","frozen.decisions","frozen.amendments","frozen.amendment-digests","evidence-path.cardinality","evidence-path.results","evidence-parser.bundle-only","evidence-parser.void-only","evidence-parser.void-fields","doc.findings","doc.governed-count-observed","negative.discovery"] <> ["negative." <> name | name <- ["broken-link","stale-backlink","missing-status-line","non-frontier-status-vector","unauthorised-frozen-edit","uncited-module-claim","gate-spec-block-mismatch","decision-log-out-of-order","receipt-line-unexpected"]] <> ["role." <> PhaseIdentity.renderPhaseRole role | role <- PhaseIdentity.allPhaseRoles] <> [kind <> "." <> Text.pack (show ordinal) | (kind,Just ordinal) <- [("predecessor",Just PhaseIdentity.phaseDomainLowerOrdinal),("predecessor",PhaseIdentity.successorOrdinal PhaseIdentity.phaseDomainLowerOrdinal),("predecessor",PhaseIdentity.roleOrdinal PhaseIdentity.BootstrapHandoff),("successor",PhaseIdentity.roleOrdinal PhaseIdentity.DslBarrier),("successor",Just PhaseIdentity.phaseDomainUpperOrdinal)]]
 requiredSuiteRows spec = [caseName item | item <- gateCases spec, "case:" `Text.isPrefixOf` caseName item]
 data PackageGraph = PackageGraph { graphLibraries :: Map.Map Text (Set Text, Set Text, [FilePath]) {- stanza -> (modules, internal library deps, source dirs) -} , graphExecutables :: Map.Map Text BuildInfo {- retain source directories as well as dependencies -} , graphTestSuites :: Map.Map Text (BuildInfo, [TestSuiteInterface]) {- retain every declared interface -} , graphOraclePolicy :: [Text] , graphFlags :: [Text] } deriving (Eq, Show)
 data SpecProblem = PackageDescriptionUnparsable Text | PackageDescriptionUnscanned [Text] | SubjectNotInPackage ProductionModule | SubjectInMultipleStanzas ProductionModule [Text] | SubjectOutsideClosure ProductionModule Text | ProductExecutableMissing | SuiteStanzaMissing CabalTarget | OracleStanzaMissing OracleExecutable | OracleDependsOnPackage OracleExecutable | OracleSourceDirectoryMissing OracleExecutable FilePath | OracleConditionalCompilation FilePath | OracleTemplateHaskell FilePath | OracleForeignImport FilePath | OracleSourceUnscanned FilePath | OracleBuildBoundary OracleExecutable Text deriving (Eq, Ord, Show)

@@ -32,11 +32,10 @@ zeroResources = ResourceVector 0 0 0 0
 addResources :: ResourceVector -> ResourceVector -> ResourceVector
 addResources left right =
   ResourceVector
-    { resourceCpu = resourceCpu left + resourceCpu right
-    , resourceMemory = resourceMemory left + resourceMemory right
-    , resourceEphemeralStorage = resourceEphemeralStorage left + resourceEphemeralStorage right
-    , resourcePodSlots = resourcePodSlots left + resourcePodSlots right
-    }
+    (resourceCpu left + resourceCpu right)
+    (resourceMemory left + resourceMemory right)
+    (resourceEphemeralStorage left + resourceEphemeralStorage right)
+    (resourcePodSlots left + resourcePodSlots right)
 
 -- | The difference of two quantities of one unit, with a result below zero held at zero.
 monus :: Quantity unit -> Quantity unit -> Quantity unit

@@ -3,12 +3,23 @@
 -- | Closed completion inventory for the independently authored typed-spine
 -- oracle. These names are separate from the check execution, so an omitted
 -- oracle row cannot silently shrink its own required transcript.
-module DslInventory (spineInventory) where
+module DslInventory (spineInventory, substratesInventory) where
 
 import Data.Text (Text)
+import Data.Text qualified as Text
 
 spineInventory :: Bool -> [Text]
 spineInventory withBinary = fullRows <> [row | withBinary, row <- binaryRows]
+
+-- | The substrate gate's authored input is an rke2 topology, whose binary run
+-- carries no wire observation and no single-node numbers.
+substratesInventory :: Bool -> [Text]
+substratesInventory withBinary = fullRows <> [row | withBinary, row <- substrateBinaryRows]
+
+substrateBinaryRows :: [Text]
+substrateBinaryRows = "binary.input-contract" : filter (not . kindOnly) binaryRows
+ where
+  kindOnly row = row `elem` ["binary.input-numbers", "binary.nonce-shape"] || "binary.wire-" `Text.isPrefixOf` row
 
 fullRows :: [Text]
 fullRows =
@@ -901,12 +912,14 @@ fullRows =
   , "volume.size-explicit"
   , "volume.table"
   , "wire-fork.discovery"
+  , "wire-fork.connect"
   , "wire-fork.flow"
   , "wire-fork.ping"
   , "wire-fork.send"
   , "wire-native.connect"
   , "wire-native.decoded"
   , "wire-native.discovery"
+  , "wire-native.ids"
   , "wire-roundtrip.AuthData"
   , "wire-roundtrip.BaseCommand"
   , "wire-roundtrip.CommandAck"
@@ -1019,12 +1032,14 @@ binaryRows =
   , "binary.render.objects"
   , "binary.sentinel-absent"
   , "binary.wire-fork.discovery"
+  , "binary.wire-fork.connect"
   , "binary.wire-fork.flow"
   , "binary.wire-fork.ping"
   , "binary.wire-fork.send"
   , "binary.wire-native.connect"
   , "binary.wire-native.decoded"
   , "binary.wire-native.discovery"
+  , "binary.wire-native.ids"
   , "binary.wire-roundtrip.AuthData"
   , "binary.wire-roundtrip.BaseCommand"
   , "binary.wire-roundtrip.CommandAck"

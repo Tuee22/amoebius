@@ -46,7 +46,7 @@ projection =
     <> [ Text.intercalate "\t" ["role", Identity.renderPhaseRole role, maybe "none" showText (Identity.roleOrdinal role)]
        | role <- Identity.allPhaseRoles
        ]
-    <> [ Text.intercalate "\t" ["gap", showText (fst Identity.reservedGap), showText (snd Identity.reservedGap)]
+    <> [ Text.intercalate "\t" ["domain", showText Identity.phaseDomainLowerOrdinal, showText Identity.phaseDomainUpperOrdinal]
        ]
     <> [ Text.intercalate "\t" ["integrity", problem]
        | problem <- Identity.phaseIdentityIntegrityProblems <> Legacy.legacyOwnerProblems
@@ -117,7 +117,7 @@ evidencePathExamples =
   , ("void-uppercase-target", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-00-" <> Text.replicate 64 "C" <> "-" <> voidDigest <> ".tsv")
   , ("void-short-digest", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-00-" <> bundleDigest <> "-" <> Text.replicate 63 "d" <> ".tsv")
   , ("void-uppercase-digest", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-00-" <> bundleDigest <> "-" <> Text.replicate 64 "D" <> ".tsv")
-  , ("void-unregistered-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-10-" <> bundleDigest <> "-" <> voidDigest <> ".tsv")
+  , ("void-unregistered-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-56-" <> bundleDigest <> "-" <> voidDigest <> ".tsv")
   , ("void-unpadded-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-0-" <> bundleDigest <> "-" <> voidDigest <> ".tsv")
   , ("void-traversal", "validation-records/generation-aaaaaaaaaaaaaaaa/voids/../phase-00-" <> bundleDigest <> "-" <> voidDigest <> ".tsv")
   , ("void-absolute", "/" <> goodVoidPath)
@@ -135,7 +135,7 @@ evidencePathExamples =
   , ("missing-bundle-digest", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-00-" <> digest <> "/receipt.tsv")
   , ("short-bundle-digest", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-00-" <> digest <> "-" <> Text.replicate 63 "c" <> "/receipt.tsv")
   , ("uppercase-bundle-digest", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-00-" <> digest <> "-" <> Text.replicate 64 "C" <> "/receipt.tsv")
-  , ("unregistered-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-10-" <> digest <> "-" <> bundleDigest <> "/receipt.tsv")
+  , ("unregistered-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-56-" <> digest <> "-" <> bundleDigest <> "/receipt.tsv")
   , ("unpadded-phase", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-0-" <> digest <> "-" <> bundleDigest <> "/receipt.tsv")
   , ("traversal", "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/../phase-00-" <> digest <> "-" <> bundleDigest <> "/receipt.tsv")
   , ("absolute", "/" <> good <> "/receipt.tsv")
@@ -146,8 +146,8 @@ evidencePathExamples =
   bundleDigest = Text.replicate 64 "c"
   voidDigest = Text.replicate 64 "d"
   good = "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-00-" <> digest <> "-" <> bundleDigest
-  lastPhase = "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-95-" <> digest <> "-" <> bundleDigest
-  lastVoid = "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-95-" <> bundleDigest <> "-" <> voidDigest <> ".tsv"
+  lastPhase = "validation-records/generation-aaaaaaaaaaaaaaaa/receipts/phase-55-" <> digest <> "-" <> bundleDigest
+  lastVoid = "validation-records/generation-aaaaaaaaaaaaaaaa/voids/phase-55-" <> bundleDigest <> "-" <> voidDigest <> ".tsv"
 
 renderResource :: Identity.ResourceProvisionRequirement -> Text
 renderResource requirement = case requirement of

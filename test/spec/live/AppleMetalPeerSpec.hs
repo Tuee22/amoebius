@@ -15,7 +15,7 @@ import System.FilePath ((</>), takeDirectory)
 main :: IO ()
 main = do
   root <- projectRoot
-  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_53/apple-host-live.json")
+  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_13/apple-host-live.json")
   value <- either die pure (eitherDecodeStrict' bytes)
   validate value
   putStrLn "apple-metal-host-live-gate: PASS-SCOPED (portable host/resource/loopback/lifecycle/numerical contracts; physical Apple/Lima/Metal UNVERIFIED)"

@@ -103,7 +103,16 @@ checkExtensionSources sources =
   sameObservation a b = violationModulePath a == violationModulePath b
     && violationSpan a == violationSpan b && violationReason a == violationReason b
   observationOrder v = (violationModulePath v, violationSpan v,
-    if violationNode v == "name-reference" then (1 :: Int) else 0)
+    violationNode v == "name-reference")
+
+forbiddenExtensions :: [Extension.Extension]
+forbiddenExtensions = [Extension.Cpp]
+
+languageReason :: Text
+languageReason = "language-pragma"
+
+optionsReason :: Text
+optionsReason = "options-pragma"
 
 -- GHC's getOptions throws SourceError for malformed input. The pure admission
 -- boundary instead consumes native pragma tokens and the total toArgs result.
@@ -140,7 +149,7 @@ parseOne path source = do
         Just refusal -> Left [refusal]
         Nothing -> Right enabled
   language enabled state = case unP (lexer False pure) state of
-    PFailed _ -> Left [plain path UnsafeOperation "language-pragma"]
+    PFailed _ -> Left [plain path UnsafeOperation languageReason]
     POk next token -> case unLoc token of
       ITconid name -> do
         updated <- select token enabled (unpackFS name)
@@ -148,17 +157,17 @@ parseOne path source = do
           POk after separator -> case unLoc separator of
             ITcomma -> language updated after
             ITclose_prag -> header updated after
-            _ -> Left [atSpan path (getLoc separator) UnsafeOperation "language-pragma"]
-          PFailed _ -> Left [plain path UnsafeOperation "language-pragma"]
-      _ -> Left [atSpan path (getLoc token) UnsafeOperation "language-pragma"]
+            _ -> Left [atSpan path (getLoc separator) UnsafeOperation languageReason]
+          PFailed _ -> Left [plain path UnsafeOperation languageReason]
+      _ -> Left [atSpan path (getLoc token) UnsafeOperation languageReason]
   select token enabled name
     | Just edition <- lookup name languages = Right (Set.fromList (languageExtensions (Just edition)))
     | Just extension <- lookup name extensionNames =
-        if extension == Extension.Cpp then Left [atSpan path (getLoc token) UnsafeOperation "language-pragma"]
+        if extension `elem` forbiddenExtensions then Left [atSpan path (getLoc token) UnsafeOperation languageReason]
           else Right (enable extension enabled)
     | Just rest <- stripPrefix "No" name, Just extension <- lookup rest extensionNames =
         Right (Set.delete extension enabled)
-    | otherwise = Left [atSpan path (getLoc token) UnsafeOperation "language-pragma"]
+    | otherwise = Left [atSpan path (getLoc token) UnsafeOperation languageReason]
   extensionNames = [(flagSpecName flag, flagSpecFlag flag) | flag <- xFlags]
   enable extension enabled = foldl' imply (Set.insert extension enabled)
     [(turnOn, dependency) | (parent, turnOn, dependency) <- impliedXFlags, parent == extension]
@@ -178,9 +187,9 @@ parseOne path source = do
     _ -> Nothing
   optionsRefusal token text = case getLoc token of
     RealSrcSpan span_ _ -> case toArgs (realSrcSpanStart span_) text of
-      Right (first : _) -> atSpan path (getLoc first) UnsafeOperation "options-pragma"
-      _ -> atSpan path (getLoc token) UnsafeOperation "options-pragma"
-    _ -> plain path UnsafeOperation "options-pragma"
+      Right (first : _) -> atSpan path (getLoc first) UnsafeOperation optionsReason
+      _ -> atSpan path (getLoc token) UnsafeOperation optionsReason
+    _ -> plain path UnsafeOperation optionsReason
 
 judge :: FilePath -> Set Text -> HsModule GhcPs -> [AstViolation]
 judge path local tree = moduleProblems <> importProblems <> exportProblems

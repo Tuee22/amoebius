@@ -19,7 +19,7 @@ and DL-0037's unmodified-control rule remains normative ([DL-0038](../decision_l
 
 **Status**: Authoritative source
 **Supersedes**: documents/engineering/conformance_harness_doctrine.md
-**Referenced by**: DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/phase_53_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/reading_order.md
+**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_03_typed_spine.md, DEVELOPMENT_PLAN/phase_04_witness_manifests_capacity_storage.md, DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md, DEVELOPMENT_PLAN/phase_06_extension_admission_attested_scope.md, DEVELOPMENT_PLAN/phase_07_child_clusters_obligation_teardown.md, DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/phase_13_apple_engine_bringup.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/system_components.md, documents/decision_log.md, documents/engineering/README.md, documents/engineering/conformance_harness_doctrine.md, documents/engineering/deterministic_simulation_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gateway_migration_model_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_failure_iteration.md, documents/engineering/testing_spoof_resistance.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -72,7 +72,7 @@ libraries. Its fields are:
 | `OracleExecutable` | The separate oracle executable for the area, with no dependency on any product or validator library. |
 | `CabalTarget` | The suite that writes bytes for the oracle to judge. |
 | `ExactCase` | One positive control or paired negative: its input, the exact tag and stage of the expected refusal, or the expected manifest delta. |
-| `MutantPolicy` | `stageModules`, `perModule = 8`, `perGateCap = 40`, `killRatio = 0.6`. Stillborn mutants that fail to compile are excluded from the ratio. |
+| `MutantPolicy` | `stageModules`, `perModule = 8`, `perGateCap = 40`, `killRatio = 0.6`. Stillborn mutants that fail to compile are excluded from the ratio. The matrix width is neither a `MutantPolicy` nor a gate-specification field; the verifier derives it as [§3](#3-the-runner) specifies ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)). |
 | `BinaryFact` | A public `amoebius` command, the perturbation the runner applies to its input, and the output files the runner digests. Mandatory for every non-seed specification. |
 | `SpineFact` | The rendered example file, the ordered stages, and the applied-digest file that must equal the render digest. Mandatory for the `DSL_BARRIER` specification. |
 | `Substrate` | `HardwareFree` or one catalog member; a hardware token is refused before the barrier receipt exists. |
@@ -87,8 +87,11 @@ describe a gate the runner will not execute.
 
 **Qualification boundary** ([DL-0034](../decision_log.md#dl-0034--phase-0-acceptance-qualifies-the-finite-seed-boundary)).
 
-The generic runner must execute the finite seed protocol, collect the source-bound legacy qualifications
-serially, capture all eighteen gate rows and verify owned-root cleanup at the accepted kernel ratchet.
+The generic runner must execute the finite seed protocol and collect the source-bound legacy qualifications,
+both serially, capture all eighteen gate rows and verify owned-root cleanup, within the kernel cap of the
+hygiene row. The seed gate runs no generated-mutant matrix, and no legacy qualification enters the bounded
+cold-unit matrix
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
 [Phase 0](../../DEVELOPMENT_PLAN/phase_00_documentation_suite.md#sprint-04-gate-specification-and-runner-core-) owns
 this finite boundary; a component observation or historical receipt cannot establish its current pass
 ([DL-0039](../decision_log.md#dl-0039--recursive-custody-preserves-accepted-completed-prefixes)).
@@ -112,37 +115,79 @@ generated-output bytes during the run; owned cleanup removed them afterward. The
 observations and embedded bytes, not those deleted physical artifacts. These bounded implementation
 observations require fresh numerical replay after the lifecycle/governance amendment ([DL-0038](../decision_log.md#dl-0038--a-qualified-repaired-toolchain-pass-retires-its-three-bindings)).
 
-The following ordered stages define the product-gate protocol. Qualification remains bounded to each
-accepted subject and source; spine perturbation
+The following stages, in the runner's execution order, define the product-gate protocol
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+Qualification remains bounded to each accepted subject and source; spine perturbation
 retains its [DSL-barrier owner](../../DEVELOPMENT_PLAN/phase_09_dsl_barrier.md):
 
 1. **`verifySpec`.** Map every `ProductionModule` to exactly one library stanza, compute the executable's
    closure from the package description, and refuse any subject outside it. Check the oracle stanza's hygiene:
    no product or validator dependency, no conditional compilation, no Template Haskell, no foreign imports.
-2. **Clean run.** Build the suite serially and run it under a `ProcessObserver`, capturing argv, environment
-   policy, exit, and complete output. The suite writes bytes; it prints no verdict.
-3. **Generated mutants.** Apply operators from a fixed catalogue (constant flip, boundary shift, branch swap,
-   field drop, list truncation) with deterministic sampling to copies of the stage modules beneath
-   `.build/runs/**`, rebuild serially, and rerun. First require an unmodified source control with a complete
-   green ledger under the same matrix context and admitted output-root policy. A mutant is killed when the
-   oracle refuses its changed bytes at the following stage while unrelated controls remain green; context
-   failure supplies no kill. The control observations and kill table are part of the receipt
-   ([DL-0037](../decision_log.md#dl-0037--an-unmodified-matrix-control-prevents-harness-only-kills)).
-4. **Binary and spine perturbation.** Rewrite the `BinaryFact` input (sentinel to nonce, replica count
+2. **Hygiene row.** Before any subject runs, record the kernel line count and refuse when it exceeds the cap.
+   The cap is the smaller of fourteen thousand and the last accepted count. The one exception is the window
+   that the reset naming DL-0045 opens: until the first later receipt records a kernel count, the cap is the
+   absolute budget, and that count then becomes the ratchet
+   ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+   Refuse any conditional-compilation line, any per-phase run module (a path segment ending in `Run`; the
+   generic runner is not one), any phase-number literal, or a second phase table in the kernel. Refuse a
+   second definition of any vocabulary type inside the validator roots, and observe duplicates elsewhere under
+   `src/` as debt owed to the vocabulary library's phase
+   ([DL-0012](../decision_log.md#dl-0012--the-hygiene-rows-roots-run-module-pattern-and-run-directory-convention)).
+3. **Legacy qualifications.** Collect the phase's source-bound legacy qualifications serially against the
+   captured source, before any matrix unit runs; none of them enters the bounded matrix
+   ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+4. **Unmodified matrix control.** Build an unmodified copy of the captured source cold, with every build
+   serial, in its own tree beneath the run leaf, and run the suite and oracle under the same matrix context and
+   admitted output-root policy as every mutant. No mutant is dispatched until this control completes with a
+   complete green ledger and a matching source guard. A red or mismatched control grants no kill; its
+   observations, like the kill table, are part of the receipt
+   ([DL-0037](../decision_log.md#dl-0037--an-unmodified-matrix-control-prevents-harness-only-kills),
+   [DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+5. **Generated mutants.** Apply operators from a fixed catalogue (constant flip, boundary shift, branch swap,
+   field drop, list truncation) with deterministic sampling to copies of the stage modules. A mutant is killed
+   when the oracle refuses its changed bytes at the following stage while unrelated controls remain green;
+   context failure supplies no kill. The selected mutants form the bounded cold-unit matrix
+   ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)):
+   - Each unit is an independent cold build of one mutant in its own tree beneath the run leaf
+     `.build/runs/<phase>/<run-id>/**`, with `--jobs=1` and `-j1`, followed by the suite and oracle.
+   - No more units than the matrix width run at once. The verifier derives the width from the host's
+     processor count, available memory, and free disk under a compiled cap; no argument, environment variable,
+     gate-specification field, or agent sets or raises it.
+   - That resource admission supplies no verdict, digest input, or substrate claim. It schedules rather than
+     contains: enforced process-tree ceilings remain owed by
+     [Phase 10](../../DEVELOPMENT_PLAN/phase_10_host_assert_cli.md).
+   - Each unit records into its own observation scope, and the scopes merge into the gate's observations in
+     selection order.
+   - Outcomes enter the kill table in selection order regardless of completion order, and the recorded unit
+     keys must equal the selected keys, or the Mutants row is red.
+   - The executor drains and never cancels. When a unit stops on an infrastructure fault, its sibling units
+     still finish and record their outcomes; only then is the earliest stop in selection order rethrown as a
+     refusal, with every stopped unit's tree retained. A stop never supplies a kill.
+   - A unit's tree is removed from the run leaf once its outcome is recorded without a stop, so disk use stays
+     bounded by the width.
+   - Of the admission, only the width and its compiled cap enter the archived candidate, never the host basis
+     behind them. Both stay outside the reproducible digest, so a gate at another width re-derives the same
+     digest.
+   - The gate persists every unit outcome beneath the diagnostic root `.build/diagnostics/<phase>/**` for
+     `diagnose`. No gate reads that root, no candidate admits it as an input, and the seed gate, which runs no
+     matrix, leaves nothing there.
+6. **Binary and spine perturbation.** Rewrite the `BinaryFact` input (sentinel to nonce, replica count
    changed), run the public command through the shipped binary, and recover the nonce from every declared
    output. For a `SpineFact`, rewrite the rendered example and require the fake-applied digest to equal the
    render digest.
-5. **Hygiene row.** Record the kernel line count and refuse when it exceeds the smaller of fourteen thousand
-   and the last accepted count; refuse any conditional-compilation line, any per-phase run module (a path
-   segment ending in `Run`; the generic runner is not one), any phase-number literal, or a second phase table
-   in the kernel; refuse a second definition of any vocabulary type inside the validator roots and observe
-   duplicates elsewhere under `src/` as debt owed to the vocabulary library's phase
-   ([DL-0012](../decision_log.md#dl-0012--the-hygiene-rows-roots-run-module-pattern-and-run-directory-convention)).
-6. **Capture.** Fill the eighteen-row candidate from the observations above; no row is caller-supplied.
+7. **Clean run.** Build the suite with every build serial
+   ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix))
+   and run it under a `ProcessObserver`, capturing argv, environment policy, exit, and complete output. It
+   runs after the binary and spine facts, whose outputs sit inside its directory for the independent oracle to
+   judge. The suite writes bytes; it prints no verdict.
+8. **Capture.** Fill the eighteen-row candidate from the observations above; no row is caller-supplied.
 
 The kernel budget covers the runner, the gate-specification library, and the retained custody core together:
-every Haskell line under `src/validation-kernel` and `src/gate-spec`. The documentation checker under
-`src/doc-check` carries its own recorded cap. The count only ratchets down once accepted.
+every Haskell line under `src/validation-kernel` and `src/gate-spec`. The bounded executor, its resource
+admission, and the iteration helpers are runner code inside that budget. The documentation checker under
+`src/doc-check` carries its own recorded cap. Apart from the single raise window of the hygiene row, the count
+only ratchets down once accepted
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
 
 ## 4. Runner-held verdicts and the oracle protocol
 
@@ -222,27 +267,57 @@ archived bytes remain unchanged. The human commit makes the series durable; it i
 ([DL-0039](../decision_log.md#dl-0039--recursive-custody-preserves-accepted-completed-prefixes),
 [DL-0016](../decision_log.md#dl-0016--acceptance-and-replay-publish-the-archive-with-the-status-projection)).
 
+`accept` keeps this recursive re-derivation, together with every exact-read, publication, ancestry, and
+compatibility check above. `replay` threads its passes instead: its ordered gates run on unchanged source, and
+each green phase's exact-source pass becomes the predecessor pass of the next phase. Each threaded pass is a
+complete re-derivation at the current verifier and governance digests, so every successor still runs on a
+fully re-derived predecessor. A source change during the fold leaves a threaded pass unmatched, and its
+successor refuses instead of reusing it
+([DL-0048](../decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
+
 ## 6. Commands, generations, and receipts
 
 Every command is agent-run; none requires a privilege the agent lacks
 ([DL-0013](../decision_log.md#dl-0013--validation-authority-is-mechanical-and-receipts-are-reproducible)). They are:
 
 - `amoebius-validate preview phase NN` — runs the complete gate, prints the would-be receipt, and mints
-  nothing;
-- `amoebius-validate accept --phase NN` — runs the complete gate again and, when every row is green, prints
-  the Claim, specification digest, kill table, spine outcome, and corpus delta, applies exactly one phase's
-  status patch and receipt line, and publishes the immutable accepted bundle against that status postimage;
-- `amoebius-validate replay [--through NN]` — re-runs each Done phase in table order whose tracked bundle is
-  absent, malformed, incompatible, or recorded under another verifier or governance digest; a green re-run
-  publishes a new immutable bundle and refreshes the digest beside Done status as an identity status
-  projection, then re-acquires that status before the next phase; a red re-run appends a void marker for the
-  current bundle and makes it and dependent later receipts unusable while the Done line awaits green replay
-  or explicit reset ([DL-0019](../decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record));
+  nothing; it is optional and never a required step
+  ([DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate));
+- `amoebius-validate accept --phase NN` — runs the complete gate after re-deriving its predecessor chain
+  recursively ([DL-0048](../decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold)).
+  When every row is green, it prints the Claim, specification digest, kill table, spine outcome, and corpus
+  delta, applies exactly one phase's status patch and receipt line, and publishes the immutable accepted
+  bundle against that status postimage;
+- `amoebius-validate replay [--through NN]` — re-runs every Done phase in table order, through `NN` when
+  given, as one fold of complete gates on unchanged source that threads each green phase's pass into its
+  successor ([§5](#5-preflight-refusals-and-predecessor-chaining)). After the fold it publishes the green
+  prefix in table order, once archive stability is re-checked. Each published phase receives a new immutable
+  bundle with its own status patch and postimage, and the digest beside its Done status refreshes as an
+  identity status projection. When a phase is red or refused, the green prefix before it is published first,
+  and voiding starts at that phase. Void markers then make that phase's current bundle and each later Done
+  phase's recorded bundle unusable while their Done lines await green replay or explicit reset. A crash during
+  the fold publishes nothing
+  ([DL-0019](../decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record),
+  [DL-0048](../decision_log.md#dl-0048--replay-threads-its-passes-and-publishes-after-the-fold));
 - `amoebius-validate reset --decision DL-NNNN --product-gap LTD-XXX-NNN` — records a receipt-bearing reset
   whose `ResetCause` names a validator gap and a product-gap legacy identifier with an owning phase, and moves
   the frontier no higher than that phase;
 - `amoebius-validate demo --file <path>` — records the digest of an operator-authored input for the barrier's
-  `OperatorDemonstration`.
+  `OperatorDemonstration`;
+- `amoebius-validate diagnose phase NN --units <failed|unreached|pending|list|key,...>` — a non-minting
+  component diagnostic for
+  [failure-driven iteration](./testing_failure_iteration.md#15-failure-driven-iteration). It runs the chosen
+  units in warm trees beneath the diagnostic root `.build/diagnostics/<phase>/**`, rebuilding only what
+  changed, through the same bounded executor and with every build serial. The unit outcomes that matrix gates
+  persist there seed its `failed` and `unreached` sets, `pending` names both, `list` prints the current selection keys, and the
+  output ends with [`ready-for-gate`](./testing_failure_iteration.md#154-readiness) or the remaining keys. It
+  writes no generation entry, receipt, status, archive bundle, void marker, or source-bound pass, and its
+  outcomes are never phase evidence. It refuses the seed gate, the operator demonstration, and every
+  hardware-bearing unit; a resource-provisioning unit runs only where its phase's resource-provision contract
+  covers diagnostics. `preview`, `accept`, and `replay` take no unit or mutant
+  subset selector
+  ([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix),
+  [DL-0046](../decision_log.md#dl-0046--failure-driven-iteration-precedes-one-full-cold-gate)).
 
 A generation identifier is the content address of the verifier; a generation is entered by the first
 `accept` or `replay` under that verifier. The canonical accepted store is the tracked archive
@@ -315,11 +390,17 @@ The first product-gate qualification belongs to [Phase 1](../../DEVELOPMENT_PLAN
 the typed DSL spine belongs to [Phase 3](../../DEVELOPMENT_PLAN/phase_03_typed_spine.md). The `SpineFact`
 and `OperatorDemonstration` retain [Phase 9](../../DEVELOPMENT_PLAN/phase_09_dsl_barrier.md) as their owner.
 
+Phase 0 also owns iteration custody — threaded replay, gate commands without subset selectors, and the single
+ratchet raise — together with the reusable runner helpers. Phase 1 owns the bounded cold-unit matrix and
+`diagnose`, because its gate is the first to run generated mutants
+([DL-0045](../decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)).
+
 ## Related Documents
 
 - [Gate integrity](../../DEVELOPMENT_PLAN/development_plan_gate_integrity.md) — the eighteen-row contract this runner fills
 - [Validation-frame doctrine](./validation_frame_doctrine.md) — bootstrap trust and native execution
 - [Testing spoof resistance](./testing_spoof_resistance.md) — the threat model the refusals answer
 - [Testing doctrine](./testing_doctrine.md) — registers and the example corpus
+- [Testing failure iteration](./testing_failure_iteration.md) — the failure-driven method that `diagnose` serves
 - [Conformance harness doctrine](./conformance_harness_doctrine.md) — superseded by this document
 - [Decision log](../decision_log.md) — DL-0007, DL-0009, DL-0012, DL-0013

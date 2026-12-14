@@ -17,7 +17,7 @@ that active inventory to readers.
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/decision_log.md, documents/documentation_standards.md, documents/engineering/README.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md, documents/reading_order.md
+**Referenced by**: AGENTS.md, DEVELOPMENT_PLAN/README.md, DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_01_toolchain_spike.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/README.md, documents/decision_log.md, documents/documentation_standards.md, documents/engineering/README.md, documents/engineering/daemon_topology_doctrine.md, documents/engineering/generated_artifacts_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/pulsar_client_doctrine.md, documents/engineering/substrate_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_failure_iteration.md, documents/engineering/validation_frame_doctrine.md, documents/glossary.md, documents/reading_order.md
 **Generated sections**: none
 
 </details>
@@ -67,7 +67,7 @@ The non-source input set is also closed:
 gate verdict, host an oracle, select phase status, or remain in control after the Haskell binary exists. Phase
 0 requires the exact current captured bytes to satisfy the bounded Haskell admission predicate; Phase 2 owns
 the complete `VALIDATION_PB_GRAMMAR` selector/oracle suite and owner-level source-closure proof. Phase 0 through
-the DSL barrier (Phase 9) invoke Haskell directly; Phase 50 alone uses Haskell tests and an independent OS-boundary observer to
+the DSL barrier (Phase 9) invoke Haskell directly; Phase 10 alone uses Haskell tests and an independent OS-boundary observer to
 validate `pb` as an external process.
 
 Governance prose is not an executable registry. A checker may inspect Markdown structure, links, and status
@@ -102,6 +102,8 @@ All other files are one of these untracked classes:
 |---|---|
 | Lazily generated artifact | `.build/**` |
 | Run evidence | `.build/runs/**` or `.build/evidence-store/**` |
+| Matrix unit tree | Its own absent namespace beneath its gate's run leaf `.build/runs/<phase>/<run-id>/**`, removed once the unit's outcome is recorded ([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)) |
+| Diagnostic iteration state | The diagnostic root `.build/diagnostics/<phase>/**`: warm diagnostic trees, the iteration ledger, and persisted unit outcomes; never read by a gate and never a candidate input ([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)) |
 | Resolved dependency or tool | `.build/toolchain/**`, `.build/locks/**`, or `.build/vendor/**` |
 | Production runtime state | `.data/**` |
 | Harness-owned runtime state | `.test_data/**` |
@@ -243,6 +245,7 @@ never an input to a semantic oracle ([DL-0015](../decision_log.md#dl-0015--accep
 ├── checkers/**                           emitted formal-checker inputs
 ├── dist-newstyle/**                      Cabal build root
 ├── dhall/**/*.dhall                      reflected schemas and runtime/test values
+├── diagnostics/<phase>/**                warm diagnostic trees, iteration ledger, and unit outcomes
 ├── docker/**/Dockerfile                  rendered image recipes
 ├── docs/**                               generated reports and indexes
 ├── evidence-store/**                     optional disposable cache of accepted receipts
@@ -251,7 +254,7 @@ never an input to a semantic oracle ([DL-0015](../decision_log.md#dl-0015--accep
 ├── metal/**                              emitted Objective-C/C bridge and Metal shader source
 ├── proto/**                              emitted Proto and generated bindings
 ├── pulumi/**                             emitted provider programs
-├── runs/<phase>/<run-id>/**              logs, ledgers, receipts, traces, and observations
+├── runs/<phase>/<run-id>/**              logs, ledgers, receipts, traces, observations, and unit trees
 ├── sql/**                                emitted schema, statements, and policies
 ├── test-corpora/**                       encoded positives, negatives, oracles, and mutants
 ├── test-surfaces/**                      generated coverage enumeration
@@ -261,6 +264,10 @@ never an input to a semantic oracle ([DL-0015](../decision_log.md#dl-0015--accep
 ├── ui/**                                 emitted PureScript/JavaScript/assets and bundles
 └── tmp/**                                bounded disposable scratch space
 ```
+
+Each matrix unit builds in its own absent namespace beneath its gate's run leaf, and that unit tree is removed
+once the unit's outcome is recorded. The diagnostic root is never read by a gate and is never a candidate input
+([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)).
 
 ### 3.2 Build, compiler, package-manager, and cache output
 
@@ -363,6 +370,16 @@ issuance is not newer than the current bundle; it cannot become the current poin
 establish it as current, even when the reproducible digest is unchanged. Done status remains
 until that replay or an explicit verifier reset, but a voided current receipt cannot satisfy a predecessor
 ([DL-0019](../decision_log.md#dl-0019--red-replay-leaves-an-immutable-revocation-record)).
+
+Each unit of the [bounded cold-unit matrix](./gate_runner_doctrine.md#3-the-runner) builds in its own absent
+namespace beneath the gate's run leaf `.build/runs/<phase>/<run-id>/**`. A unit's tree is removed from the run
+leaf once its outcome is recorded; a red gate may move a failed unit's tree into the diagnostic root
+`.build/diagnostics/<phase>/**` instead of deleting it. That root also holds warm diagnostic trees, the
+iteration ledger, and persisted unit outcomes. No gate reads it, no candidate admits it as an input, and no
+receipt, accepted bundle, void marker, or status projection draws on it
+([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)). The
+[failure-driven iteration slice](./testing_failure_iteration.md#152-cold-gate-units-and-warm-diagnostic-units)
+owns how those trees are used.
 
 Only a complete qualified phase gate may move a phase or sprint to Done or Validated. `accept`
 records that result with a reproducible receipt and its tracked bundle after the gate's oracle-independence checks, sabotage controls, predecessor chain, typed

@@ -35,9 +35,9 @@ writeAuthorityCheckers directory = do
 seedAuthorityRows :: [Text]
 seedAuthorityRows =
   ["phase.cardinality","phase.table","phase.resource-required","phase.paths"
-  ,"predecessor.50","predecessor.0","predecessor.1","successor.9","successor.95"
+  ,"predecessor.10","predecessor.0","predecessor.1","successor.9","successor.55"
   ,"role.DSL_BARRIER","role.BOOTSTRAP_HANDOFF","role.HOST_ENSURE","role.FIRST_HARDWARE","role.REGISTRY_BOUNDARY"
-  ,"gap","integrity.problems","legacy.cardinality","legacy.owners","decision.ids"
+  ,"domain","integrity.problems","legacy.cardinality","legacy.owners","decision.ids"
   ,"frozen.paths","frozen.digests","frozen.decisions","frozen.amendments","frozen.amendment-digests"
   ,"evidence-path.cardinality","evidence-path.results","evidence-parser.bundle-only","evidence-parser.void-only","evidence-parser.void-fields"
   ,"doc.findings","doc.governed-count-observed","negative.discovery"

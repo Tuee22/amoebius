@@ -13,7 +13,7 @@ development plan, or register definitions, which belong to
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_50_host_assert_cli.md, DEVELOPMENT_PLAN/phase_55_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_66_app_tenancy.md, DEVELOPMENT_PLAN/phase_68_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_72_ui_program_release.md, DEVELOPMENT_PLAN/phase_81_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_83_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_84_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_85_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_88_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_91_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_93_jitml_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/engineering/README.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md
+**Referenced by**: DEVELOPMENT_PLAN/development_plan_gate_integrity.md, DEVELOPMENT_PLAN/development_plan_phase_model.md, DEVELOPMENT_PLAN/development_plan_standards.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_00_documentation_suite.md, DEVELOPMENT_PLAN/phase_09_dsl_barrier.md, DEVELOPMENT_PLAN/phase_10_host_assert_cli.md, DEVELOPMENT_PLAN/phase_15_bootstrap_coordinator_kind.md, DEVELOPMENT_PLAN/phase_26_app_tenancy.md, DEVELOPMENT_PLAN/phase_28_user_tenant_isolation_live.md, DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md, DEVELOPMENT_PLAN/phase_32_ui_program_release.md, DEVELOPMENT_PLAN/phase_41_ui_single_tenant_live.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, DEVELOPMENT_PLAN/phase_43_ui_rollout_reconnect.md, DEVELOPMENT_PLAN/phase_44_ui_ha_multizone.md, DEVELOPMENT_PLAN/phase_45_offline_replay_receipts.md, DEVELOPMENT_PLAN/phase_48_offline_multizone_continuity.md, DEVELOPMENT_PLAN/phase_51_infernix_rederivation.md, DEVELOPMENT_PLAN/phase_53_jitml_rederivation.md, DEVELOPMENT_PLAN/system_components.md, README.md, documents/engineering/README.md, documents/engineering/evidence_calculus_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/formal_model_doctrine.md, documents/engineering/gate_runner_doctrine.md, documents/engineering/testing_doctrine.md, documents/engineering/testing_failure_iteration.md, documents/engineering/validation_frame_doctrine.md, documents/engineering/workflow_calculus_doctrine.md, documents/glossary.md
 **Generated sections**: none
 
 </details>
@@ -209,7 +209,12 @@ chunk. A polling loop without an outer deadline has the same defect for time rat
 **The rule.** Every effectful supervisor acquires fixed-size challenges with a fixed-count operation, checks the
 exact returned length, and runs the complete subject/observer process tree inside a runner-owned memory ceiling
 and monotonic deadline. The external harness records both limits, the observed termination reason, and cleanup.
-An exhausted limit, deadline, missing length check, or unavailable containment mechanism is red.
+An exhausted limit, deadline, missing length check, or unavailable containment mechanism is red. The memory
+admission of the [bounded cold-unit matrix](./gate_runner_doctrine.md#3-the-runner) is soft scheduling, never
+such a ceiling: it supplies no evidence, and enforced process-tree ceilings remain owed by the
+[Phase-10 supervisor](./validation_frame_doctrine.md#23-the-handoff-supervisor-is-resource-bounded) that
+`LTD-VAL-007` records
+([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)).
 
 **What it forecloses.** No whole-stream read from a non-terminating entropy or device source, post-read truncation,
 unbounded wait, or host-global OOM kill can be accepted as validation progress. The qualification corpus includes
@@ -258,8 +263,11 @@ They do not create a routine request for human approval at every sprint or phase
 ### 12.8 Source and cleanroom boundary
 
 All product, test, gate, oracle, fake, generator, and mutation logic is Haskell source. The sole non-Haskell
-source exception, `pb/**`, may only make the minimum platform distinction needed to establish the pinned
-Haskell toolchain, build the source-bound binary, and exec it with every user argument unchanged. Haskell
+source exception, `pb/**`, may only make the minimum platform distinction needed to establish a
+version-compatible Haskell toolchain, build the source-bound binary, and exec it with every user argument
+unchanged
+([DL-0025](../decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier),
+[DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)). Haskell
 owns host-floor policy, help, version, validation, and every other public command. Source admission and runtime
 handoff are separate obligations. Their finite bootstrap, complete grammar, and external-observation ownership
 is defined by [validation_frame_doctrine.md](./validation_frame_doctrine.md#2-the-bootstrap-boundary).
@@ -272,6 +280,12 @@ privileged host. Source and receipt hashes remain custody checks; compiler corre
 ([DL-0025](../decision_log.md#dl-0025--native-version-checks-replace-toolchain-pins-before-the-dsl-barrier)).
 Unlisted caches and generated fallbacks are unavailable. Production `.data/**` remains inaccessible; validation
 never deletes production state to manufacture an empty cleanroom.
+
+Each concurrent unit of the bounded cold-unit matrix begins in its own fresh, absent namespace beneath the
+gate's run leaf, and no gate unit starts from a warm or pre-existing tree.
+[Warm diagnostic trees](./testing_failure_iteration.md#152-cold-gate-units-and-warm-diagnostic-units) beneath
+`.build/diagnostics/<phase>/**` are never candidate inputs, and no gate reads them
+([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)).
 
 ### 12.9 Residue and limits
 

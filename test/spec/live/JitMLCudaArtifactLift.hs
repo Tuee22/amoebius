@@ -86,7 +86,7 @@ instance FromJSON Honesty where
 main :: IO ()
 main = do
   root <- projectRoot
-  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_51/jitml-cuda-live.json")
+  bytes <- ByteString.readFile (root </> "DEVELOPMENT_PLAN/evidence/phase_11/jitml-cuda-live.json")
   evidence <- either die pure (eitherDecodeStrict' bytes)
   verify evidence
   putStrLn "jitml-cuda-artifact-lift-live-gate: PASS-SCOPED (physical host CUDA, 10M parameters, 200 steps, retained MinIO commit/conflict, cleanup)"

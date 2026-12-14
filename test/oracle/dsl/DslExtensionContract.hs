@@ -210,6 +210,7 @@ loweringControls =
   , ("missing-explicit-inference-binding", "InferenceBindingRequired")
   , ("vllm-on-cpu", "EngineFamilyUnavailable")
   , ("missing-peer-configuration", "ExtensionConfigurationMissing")
+  , ("missing-issuer-configuration", "ExtensionConfigurationMissing")
   , ("wrong-peer-schema", "ExtensionConfigurationMismatch")
   , ("unknown-extension-request", "UnboundCapability")
   , ("coordination-reference-unbound", "ExtensionDependencyBindingRequired")

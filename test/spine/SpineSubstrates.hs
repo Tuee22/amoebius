@@ -2,7 +2,7 @@
 
 -- | Observations only. The independent oracle owns expected cardinalities,
 -- duplicate refusals, placements, and the table of lanes.
-module SpineSubstrates (substrateSection) where
+module SpineSubstrates (substrateSection, substrateLegacyPairs) where
 
 import Amoebius.Capacity.Types
 import Amoebius.Capacity.Vector (ResourceVector (..))
@@ -63,6 +63,27 @@ writeRows path = TextIO.writeFile path . Text.unlines . map (Text.intercalate "\
 node :: Text -> Node
 node name = Node name name NativeLinux (NodeCapacity (ResourceVector 16 64 500 110) NoCpuOvercommit Map.empty) Set.empty (linuxCpuDetected Amd64) Rke2Agent
 
+substrateLegacyPairs :: [(Text, Text, Text)]
+substrateLegacyPairs =
+  [ ("duplicate-host", topology (Three a b c), topology (Three a b b))
+  , ("tainted-only-host", placed "tainted-first", placed "tainted-only")
+  ]
+ where
+  a = node "server-a"
+  b = node "server-b"
+  c = node "server-c"
+  topology quorum = either refusal (commas . map nodeHostId . nodes) (mkRke2Topology quorum [])
+  refusal (DuplicateHostId _) = "DuplicateHostId"
+  refusal problem = Text.pack (show problem)
+  placed scenario = case [result | [name, result] <- taintRows, name == scenario] of
+    [result] -> result
+    _ -> "inventory-mismatch"
+
+nodes :: Topology -> [Node]
+nodes topology = case topologySupply topology of
+  FixedSupply members -> NonEmpty.toList members
+  ElasticSupply {} -> []
+
 quorumRows :: [[Text]]
 quorumRows =
   [ positive "single" (Single a) []
@@ -84,11 +105,6 @@ quorumRows =
     Left (DuplicateHostId _) -> "DuplicateHostId"
     Left problem -> Text.pack (show problem)
     Right _ -> "accepted"]
-  nodes :: Topology -> [Node]
-  nodes topology = case topologySupply topology of
-    FixedSupply members -> NonEmpty.toList members
-    ElasticSupply {} -> []
-
 taintRows :: [[Text]]
 taintRows =
   [ observation "untainted" a b Set.empty

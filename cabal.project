@@ -17,7 +17,7 @@ tests: True
 -- The infernix and jitML cores are seeds, not dependencies: amoebius links no seed package,
 -- so this file declares no source-repository-package (lift_and_compose_doctrine.md section 2).
 -- The lib:infernix and lib:jitml sublibraries and the suites that link them are non-buildable
--- legacy seed consumers retired by Phases 91 and 93 (LTD-SEED-001, LTD-SEED-002).
+-- legacy seed consumers retired by Phases 51 and 53 (LTD-SEED-001, LTD-SEED-002).
 --
 -- The maintained Pulsar compatibility source is Haskell under src/vendor/**. Its
 -- generated Proto transport and probe package are derived lazily beneath .build/**

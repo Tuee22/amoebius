@@ -12,7 +12,7 @@ import Amoebius.Image.Resolver (runResolverCommand)
 import Amoebius.Layout.Report (runLayoutReport)
 import Amoebius.Pulsar.Compat.Diagnostics (forkWireObservation)
 import Amoebius.Pulsar.Compat.RoundTrip (wireRoundTripObservations)
-import Amoebius.Pulsar.Diagnostics (connectWireObservation)
+import Amoebius.Pulsar.Diagnostics (connectWireObservation, idObservation)
 import Amoebius.Pulsar.Wire.Generate (WireGeneration (..), generateWireBindings, materializeForkProject, materializeNativeProject)
 import Amoebius.Host.LinuxEngine (runLinuxEngineGuestPass)
 import Amoebius.Image.Build (runAdmittedBuildxOci, runBakeInventory, runRenderBakeDockerfile)
@@ -66,11 +66,11 @@ dispatch arguments =
     "astcheck" : options -> runAstcheck options
     "apply" : options -> runApply options
     ["--version"] -> putStrLn "amoebius 0.1.0.0"
-    ["dev", "observe-pulsar-wire", "native"] -> either (die . show) Text.putStr connectWireObservation
+    ["dev", "observe-pulsar-wire", "native"] -> idObservation >>= \ids -> either (die . show) (Text.putStr . (<> ids)) connectWireObservation
     ["dev", "observe-pulsar-wire", "fork"] -> Text.putStr forkWireObservation
     ["dev", "observe-pulsar-wire", "roundtrip"] -> Text.putStr wireRoundTripObservations
     ["dev", "observe-pulsar-source-ownership"] -> mapM_ print (protoSourceAttribution protoSourceExamples)
-    ["dev", "observe-pulsar-wire", "native", "--output", path] -> either (die . show) (writeWireObservation path) connectWireObservation
+    ["dev", "observe-pulsar-wire", "native", "--output", path] -> idObservation >>= \ids -> either (die . show) (writeWireObservation path . (<> ids)) connectWireObservation
     ["dev", "observe-pulsar-wire", "fork", "--output", path] -> writeWireObservation path forkWireObservation
     ["dev", "observe-pulsar-wire", "roundtrip", "--output", path] -> writeWireObservation path wireRoundTripObservations
     ["dev", "generate-pulsar-bindings", runName, protoc, plugin]

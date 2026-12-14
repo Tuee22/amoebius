@@ -17,7 +17,7 @@ or put an untyped payload on the wire. The numbering belongs to
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/phase_67_pulsar_client.md, DEVELOPMENT_PLAN/phase_82_ui_multi_tenant_live.md, documents/engineering/pulsar_client_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_techniques.md
+**Referenced by**: DEVELOPMENT_PLAN/phase_27_pulsar_client.md, DEVELOPMENT_PLAN/phase_42_ui_multi_tenant_live.md, documents/engineering/pulsar_client_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_techniques.md
 **Generated sections**: none
 
 </details>
@@ -99,7 +99,7 @@ on the *consume* side (the total
 **not** a `live-effect` locus: there is no runtime-checked claim that a received body is valid — the decode
 either succeeds or fails fast.
 
-**Permanently invalidated Phase-67 run report.** realized. The exported producer surface accepts only typed `Serialise` values, the
+**Permanently invalidated Phase-27 run report.** realized. The exported producer surface accepts only typed `Serialise` values, the
 `CborPayload` constructor is private, and a fixture importing `produceRaw` fails for the pinned missing-export
 reason. This historical statement supplies no current evidence. The replacement contract requires a
 separately authored Haskell API expectation and `.hs` re-added-raw-arm mutation operator; any compiler input,
@@ -108,7 +108,7 @@ diagnostic, or transport bytes are generated lazily beneath `.build/**`. A malfo
 
 ### 3.82 A browser effect or provider call escaping the server-mediated capability boundary
 
-Phase 70 forecloses the pure escape arms with typed stale-plan, hostile-text, foreign-origin, hardcoded-
+Phase 30 forecloses the pure escape arms with typed stale-plan, hostile-text, foreign-origin, hardcoded-
 challenge, and unsafe-projection cases plus changed-production mutations. Browser packet observation and
 server/provider enforcement remain explicit post-barrier obligations.
 
@@ -166,13 +166,13 @@ red at exact loci. Thirteen generated classes meet their floor, the real five-ca
 behavior, provider authentication, and live isolation remain UNVERIFIED. See
 [Phase 8](../../DEVELOPMENT_PLAN/phase_08_ui_program_language_binding.md).
 
-**Permanently invalidated Phase 70 run report.** The Register-2 generic bundle renders untrusted values through `textContent`, accepts
+**Permanently invalidated Phase 30 run report.** The Register-2 generic bundle renders untrusted values through `textContent`, accepts
 only its closed PureScript event arms, and emits same-origin HTTP/WebSocket requests in real Chrome. An
 independent bundle scanner, browser-enforced CSP canary, fresh request nonce, navigation-only link observation,
 and OS-enforced loopback-only network observer all pass; raw-sink, direct-provider, stale-plan,
 sequential-write, focus, CSP, and canned-response mutants turn red. The real five-calculus projection accounts
 for 72 units. Server authorization, provider authentication, and live isolation remain
-UNVERIFIED. See [Phase 70](../../DEVELOPMENT_PLAN/phase_70_ui_projection_runtime.md).
+UNVERIFIED. See [Phase 30](../../DEVELOPMENT_PLAN/phase_30_ui_projection_runtime.md).
 
 ---
 

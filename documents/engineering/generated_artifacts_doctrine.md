@@ -14,7 +14,7 @@ the doctrine that defines each output.
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_58_object_reconciler.md, DEVELOPMENT_PLAN/phase_72_ui_program_release.md, DEVELOPMENT_PLAN/phase_87_offline_release_evolution.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/formal_model_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/migration_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md
+**Referenced by**: DEVELOPMENT_PLAN/later_phases.md, DEVELOPMENT_PLAN/overview.md, DEVELOPMENT_PLAN/phase_02_repository_layout_conformance.md, DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_18_object_reconciler.md, DEVELOPMENT_PLAN/phase_32_ui_program_release.md, DEVELOPMENT_PLAN/phase_47_offline_release_evolution.md, DEVELOPMENT_PLAN/system_components.md, documents/engineering/README.md, documents/engineering/browser_offline_runtime_doctrine.md, documents/engineering/dsl_doctrine.md, documents/engineering/extension_conformance_doctrine.md, documents/engineering/extension_conformance_transactions.md, documents/engineering/formal_model_doctrine.md, documents/engineering/image_build_doctrine.md, documents/engineering/jit_artifact_doctrine.md, documents/engineering/lift_and_compose_doctrine.md, documents/engineering/low_code_ui_runtime_doctrine.md, documents/engineering/migration_doctrine.md, documents/engineering/repository_layout_doctrine.md, documents/engineering/test_derivation_analysis.md, documents/engineering/testing_doctrine.md, documents/engineering/validation_frame_doctrine.md, documents/illegal_state/illegal_state_lifecycle.md, documents/illegal_state/illegal_state_techniques.md
 **Generated sections**: none
 
 </details>
@@ -53,7 +53,7 @@ Phase 8 names `emit-client-offline-plan` and `emit-server-replay-plan` as the tw
 one validated Haskell `OfflineSource`. Their bytes are lazy `.build/**` products; neither generated plan nor a
 serialized expectation is tracked source.
 
-Phase 70 adds a pure Haskell projection of the generic browser interpreter. The projection's structure is
+Phase 30 adds a pure Haskell projection of the generic browser interpreter. The projection's structure is
 checked in Haskell for trusted text and same-origin request primitives and for the absence of evaluation,
 remote imports, provider SDKs, and browser persistence mechanisms; generated browser-language bytes remain
 ignored `.build/**` output.
@@ -74,6 +74,8 @@ ignored `.build/**` output.
 | Python outside `pb/**`, shell, and other external-language check helpers | Haskell checker/workflow declarations | `.build/tools/**` |
 | Mutated source and negative corpora | Haskell mutation operators and positive Haskell seeds | `.build/test-corpora/**` |
 | Rendered plans, diagnostic reports, ledgers, candidate receipts, and traces | Haskell execution and observation values | `.build/runs/**`, `.build/docs/**` |
+| Generated-mutant matrix unit trees | the captured Haskell source and the runner's Haskell mutation operators | beneath the gate's run leaf `.build/runs/<phase>/<run-id>/**`, each removed once its outcome is recorded ([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)) |
+| Iteration ledger, persisted unit outcomes, and warm diagnostic trees | Haskell observation values and the captured Haskell source | the diagnostic root `.build/diagnostics/<phase>/**`, which no gate reads and no candidate admits ([DL-0049](../decision_log.md#dl-0049--unit-trees-and-the-diagnostic-root-join-the-canonical-layout)) |
 
 Operator-authored runtime values are a distinct case. They are external or untracked inputs supplied to the
 binary; they are not repository examples, fixtures, or application source. A gate may

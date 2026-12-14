@@ -177,7 +177,7 @@ surface-provider-vs-build discipline owned by [`cluster_lifecycle_doctrine.md`](
 arm is surfaced; runtime-checked residue — that the provider's hybrid mechanism actually joins the node.
 **Validation-locus:** `dhall-typecheck` (the closed provider-arm union — the hybrid arm is absent, so a full member node on a hostless `Managed Eks` control plane has no constructor and fails `dhall type`) + `live-effect` (that the provider's hybrid mechanism actually joins the node, once a provider-native arm is surfaced).
 
-The Phase-77 target must pair a pure contract with a retained-kind object inventory to exercise the closed
+The Phase-37 target must pair a pure contract with a retained-kind object inventory to exercise the closed
 managed/self-managed shape and the `NoHostSubstrateOnManagedEks` refusal without claiming provider runtime
 proof. Actual Managed EKS
 host-foreclosure readback remains a `live-effect` obligation because AWS authority could not create the child.

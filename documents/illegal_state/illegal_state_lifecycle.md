@@ -18,7 +18,7 @@ be observed as having happened. The numbering belongs to
 
 **Status**: Authoritative source
 **Supersedes**: N/A
-**Referenced by**: DEVELOPMENT_PLAN/phase_56_base_image_registry.md, DEVELOPMENT_PLAN/phase_71_release_lifecycle.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_security.md, documents/illegal_state/illegal_state_techniques.md
+**Referenced by**: DEVELOPMENT_PLAN/phase_16_base_image_registry.md, DEVELOPMENT_PLAN/phase_31_release_lifecycle.md, documents/engineering/chaos_failover_doctrine.md, documents/engineering/platform_services_doctrine.md, documents/engineering/readiness_ordering_doctrine.md, documents/engineering/release_lifecycle_doctrine.md, documents/illegal_state/README.md, documents/illegal_state/illegal_state_catalog.md, documents/illegal_state/illegal_state_ml_asset.md, documents/illegal_state/illegal_state_security.md, documents/illegal_state/illegal_state_techniques.md
 **Generated sections**: none
 
 </details>
@@ -135,7 +135,7 @@ foreclosure layer above.
 
 ### 3.26 An unverified environment promotion (promote → prod without the required evidence)
 
-**Delivery-owner:** `Phase-71`
+**Delivery-owner:** `Phase-31`
 
 **Case-family:** `lifecycle`
 
@@ -160,11 +160,11 @@ actually ran and that prod actually converged on the promoted `Release`, owned b
 doctrines). Per the validation-locus axis of [`illegal_state_techniques.md`](./illegal_state_techniques.md),
 orthogonal to the foreclosure layer above.
 
-**Phase-71 target instance — NOT VALIDATED:** the gate must compile the closed
+**Phase-31 target instance — NOT VALIDATED:** the gate must compile the closed
 `Environment`/opaque-`EvidenceWitness` boundary and exercise it live. Runtime- and Protocol-missing fixtures
 must return their specific refusal tags and produce no pointer mutation; the Runtime witness must produce the
 only Prod advance. Even successful live wiring would be tested, never proven; Phase 7 owns only the pure
-test-workflow/evidence algebra, while Phase 90 owns later live topology derivation and execution after the
+test-workflow/evidence algebra, while Phase 50 owns later live topology derivation and execution after the
 [DSL barrier](../../DEVELOPMENT_PLAN/phase_09_dsl_barrier.md) (`DSL_BARRIER`; [DL-0028](../decision_log.md#dl-0028--hardware-boundaries-follow-the-dsl-barrier-role)).
 
 ### 3.43 An unmonitored workflow or extension (or an unauthenticated monitoring surface)
@@ -247,7 +247,7 @@ component as the drill assumes). Per the validation-locus axis of
 
 ### 3.74 A container image amoebius did not generate
 
-**Delivery-owner:** `Phase-56`
+**Delivery-owner:** `Phase-16`
 
 **Case-family:** `image`
 
@@ -274,7 +274,7 @@ fails `dhall type` before any binary runs, exactly as an engine named by URL doe
 
 ### 3.75 A container whose process is unnamed
 
-**Delivery-owner:** `Phase-56`
+**Delivery-owner:** `Phase-16`
 
 **Case-family:** `image`
 
@@ -305,7 +305,7 @@ land at the decoder, per the validation-locus axis of
 
 ### 3.76 A build stage whose content is unmodeled
 
-**Delivery-owner:** `Phase-56`
+**Delivery-owner:** `Phase-16`
 
 **Case-family:** `image`
 
@@ -336,7 +336,7 @@ infrastructure; the Haskell negative declaration and oracle remain the tracked s
 
 ### 3.77 A worker naming an extension its own binary does not link
 
-**Delivery-owner:** `Phase-56`
+**Delivery-owner:** `Phase-16`
 
 **Case-family:** `image`
 
@@ -435,7 +435,7 @@ foreclosure layer above.
 
 ### 3.89 A one-shot command run holding a daemon role
 
-**Delivery-owner:** `Phase-55`
+**Delivery-owner:** `Phase-15`
 
 **Case-family:** `topology`
 
@@ -467,7 +467,7 @@ it does not type-check.
 
 ### 3.90 A role whose cardinality contradicts it
 
-**Delivery-owner:** `Phase-55`
+**Delivery-owner:** `Phase-15`
 
 **Case-family:** `topology`
 

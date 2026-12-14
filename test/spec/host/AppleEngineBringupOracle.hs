@@ -58,7 +58,7 @@ expectedDockerArchitecture =
   , "version", "--format", "{{.Server.Arch}}"
   ]
 
--- Phase 51's two verified-only floor rows issue no command.  These are all five
+-- Phase 11's two verified-only floor rows issue no command.  These are all five
 -- executable rows of its independently authored Linux-CPU plan, in plan order.
 expectedLiftedPlan :: [[String]]
 expectedLiftedPlan =
@@ -75,7 +75,7 @@ expectedColimaLiftedPlan =
   | row <- expectedLiftedPlan
   ]
 
--- The live challenge uses this non-mutating Phase-51-typed step to prove that the
+-- The live challenge uses this non-mutating Phase-11-typed step to prove that the
 -- structurally checked envelope really crosses the owned Colima boundary.
 expectedLiftedStep :: [[String]]
 expectedLiftedStep =
