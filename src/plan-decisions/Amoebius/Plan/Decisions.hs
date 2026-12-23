@@ -93,6 +93,7 @@ data DecisionId
   | DL0068
   | DL0069
   | DL0070
+  | DL0071
   deriving (Bounded, Enum, Eq, Ord, Show)
 
 allDecisionIds :: [DecisionId]
@@ -170,6 +171,7 @@ renderDecisionId identifier = case identifier of
   DL0068 -> "DL-0068"
   DL0069 -> "DL-0069"
   DL0070 -> "DL-0070"
+  DL0071 -> "DL-0071"
 
 parseDecisionId :: Text -> Maybe DecisionId
 parseDecisionId rendered =
@@ -288,5 +290,5 @@ frozenBaseline =
   , FrozenRow "DEVELOPMENT_PLAN/development_plan_standards.md" "2aa02cd63cf474cf8820b8b103d5d7f553ee544bac0b4ff6c20246c6cb71d7a4" DL0052
   , FrozenRow "DEVELOPMENT_PLAN/development_plan_phase_model.md" "5b0f960f8a7a684195e335a5e46b2a0ecf41ec18a23c41c3bcedd166d83297cb" DL0052
   , FrozenRow "DEVELOPMENT_PLAN/development_plan_gate_integrity.md" "7f4d8acf3ee10d61abc61195c8e0b2f284cfeedc73bf2dce021d6e9b1bcd14b3" DL0052
-  , FrozenRow "DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md" "9db7deb26974e7ca1e6ba60e1d4bc009074e77c7e105deb5c24e7d5148c3d56e" DL0068
+  , FrozenRow "DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md" "ba8d0f476b9504686df3d6b668057bf92da2ff9c163ed9dffb738d988b7408a6" DL0071
   ]

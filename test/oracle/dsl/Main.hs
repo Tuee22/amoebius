@@ -1,6 +1,6 @@
 module Main (main) where
 
-import DslLegacy (legacyKeys, legacyRows)
+import DslLegacy (attestedScopeRows, legacyKeys, legacyRows, linkedExtensionsRows)
 import DslLowering (loweringRows)
 import DslWireDefaults (wireRoundTripRows, wireLinkedRoundTripRows)
 import DslForkWire (forkWireRows)
@@ -50,6 +50,14 @@ main = do
       exitWith (if not (null rows) && all rowGreen rows then ExitSuccess else ExitFailure 1)
     ["--decoded-lowering", directory] -> do
       rows <- loweringRows directory
+      mapM_ (putStrLn . renderRow) rows
+      exitWith (if not (null rows) && all rowGreen rows then ExitSuccess else ExitFailure 1)
+    ["--attested-scope", directory, cabal, compiler] -> do
+      rows <- attestedScopeRows directory cabal compiler
+      mapM_ (putStrLn . renderRow) rows
+      exitWith (if not (null rows) && all rowGreen rows then ExitSuccess else ExitFailure 1)
+    ["--linked-extensions", directory, cabal, compiler] -> do
+      rows <- linkedExtensionsRows directory cabal compiler
       mapM_ (putStrLn . renderRow) rows
       exitWith (if not (null rows) && all rowGreen rows then ExitSuccess else ExitFailure 1)
     [flag, directory] | ('-' : '-' : key) <- flag, pack key `elem` legacyKeys -> do

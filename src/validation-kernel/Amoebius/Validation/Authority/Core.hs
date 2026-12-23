@@ -694,9 +694,9 @@ cleanDiagnostic scope config spec source tree = do
   binary <- case (gateBinaryFact spec, built) of
     (Just fact, Right (Just binaryPath)) -> Just <$> runBinaryFact scope (runnerCabal config) (runnerCompiler config) source tree binaryRoot binaryPath fact nonce
     _ -> pure Nothing
-  _ <- traverse (runSpineFact binaryRoot) (gateSpineFact spec)
+  spine <- traverse (runSpineFact binaryRoot) (gateSpineFact spec)
   (_, clean) <- suiteAndOracle scope config source tree (gateSuite spec) (gateOracle spec) (isJust (gateBinaryFact spec)) (requiredSuiteRows spec) (runRoot </> "clean")
-  pure (isRight built && ledgerGreen clean, Text.intercalate "," (ledgerRedRows clean) <> maybe "" (const " binary-observed") binary)
+  pure (isRight built && ledgerGreen clean && null (challengeFailures spec binary spine clean), Text.intercalate "," (ledgerRedRows clean <> challengeFailures spec binary spine clean))
 demoFile :: CustodyConfig -> FilePath -> IO CommandOutcome
 demoFile config path = do
   exists <- doesFileExist path
@@ -1221,7 +1221,7 @@ executeCopy scope config spec vspec hygiene openingSource liveRoot = do
     _ -> pure Nothing
   spine <- traverse (runSpineFact binaryRoot) (gateSpineFact spec)
   (cleanRuns, clean) <- suiteAndOracle scope config openingSource root (gateSuite spec) (gateOracle spec) (isJust (gateBinaryFact spec)) (requiredSuiteRows spec) (runRoot </> "clean")
-  when (isNothing (gateSeed spec)) (appendUnitLedger (diagnosticRoot liveRoot (runnerPhase config)) [Iteration.UnitRecord "clean" Iteration.CleanUnit "" (if ledgerGreen clean && isRight built then Iteration.UnitGreen else Iteration.UnitRed) (Text.intercalate "," (ledgerRedRows clean)) "cold" opening (Text.pack (takeFileName root))])
+  when (isNothing (gateSeed spec)) (appendUnitLedger (diagnosticRoot liveRoot (runnerPhase config)) [Iteration.UnitRecord "clean" Iteration.CleanUnit "" (if ledgerGreen clean && isRight built && null (challengeFailures spec binary spine clean) then Iteration.UnitGreen else Iteration.UnitRed) (Text.intercalate "," (ledgerRedRows clean <> challengeFailures spec binary spine clean)) "cold" opening (Text.pack (takeFileName root))])
   forM_ wireOpening (verifyWireGenerated scope root "wire-closing")
   let ledger = if isNothing (gateSeed spec) then clean else mergeCompletionLedgers clean custody
   nativeEvidence <- nativeScopeEvidence scope
@@ -1561,10 +1561,6 @@ capture config spec vspec hygiene digest nonce chain (opening, closing) table (m
       && all stageKilled (stageModules (gateMutants spec))
   productShipsNoValidator = not (Set.null productClosure) && not (any isValidatorStanza (Set.toList productClosure))
   isValidatorStanza stanza = stanza `elem` ["validation-kernel", "validation-runner", "doc-check", "plan-decisions", "gate-spec"]
-  binaryGreen = case binary of
-    Nothing -> isNothing (gateBinaryFact spec)
-    Just outcome -> null (binaryProblems outcome) && not (null (binaryRuns outcome)) && not (null (binaryNonceRecovered outcome)) && all snd (binaryNonceRecovered outcome)
-  spineGreen = maybe (isNothing (gateSpineFact spec)) (\o -> spineDigestsEqual o && all (\stage -> any (\(name, verdict, _) -> verdict == "green" && (stage <> ".") `Text.isPrefixOf` name) (ledgerRows ledger)) (spineStageOrder o)) spine
   predecessorGreen = predecessorMatches config openingSource
   legacyDue = Legacy.legacyIdsOwnedBy (runnerPhase config)
   ownsWire = Legacy.LtdSrc003 `elem` legacyDue
@@ -1583,7 +1579,7 @@ capture config spec vspec hygiene digest nonce chain (opening, closing) table (m
       PairedNegatives -> (verdictOf (not (null negatives) && ledgerGreen ledger && all ledgerCaseGreen negatives && (not seed || (seedOk && docOk))), [("negative.count", showText (length negatives)), ("ledger.red-rows", Text.intercalate "," (ledgerRedRows ledger))] <> docObservations)
       Mutants -> (if seed then verdictOf seedOk else verdictOf mutantsGreen, if seed then seedObservations else [("mutants.killed", showText (killedCount table)), ("mutants.viable", showText (viableCount table)), ("mutants.stillborn", showText (stillbornCount table)), ("mutants.ratio", Text.pack (show (killRatioObserved table))), ("mutants.rows", showText (length (killRows table))), ("matrix.control.source", Text.pack (show controlSource)), ("matrix.control.valid", Text.pack (show (ledgerValid matrixControl))), ("matrix.control.exit", Text.pack (show (ledgerExit matrixControl))), ("matrix.control.rows", Text.intercalate "," [name | (name, _, _) <- ledgerRows matrixControl]), ("matrix.control.ledger-sha256", ledgerDigest matrixControl), ("matrix.control.red-rows", Text.intercalate "," (ledgerRedRows matrixControl)), ("matrix.control.raw", nativeDiagnostic (Text.pack (show [run | run <- runs, runCwd run == runnerRunRoot config </> "mutants" </> "control"]))), ("matrix.applied", Text.pack (show matrixApplied)), ("matrix.image-witnesses", showText [(locus,witnessBeforeDigest witness,witnessAfterDigest witness,witnessImages witness) | (locus,Just witness,_) <- killRows table])] <> [("mutant." <> showText i, line) | (i, line) <- zip [1 :: Int ..] (renderKillTable table)])
       Discovery -> (verdictOf (not (Set.null (verifiedClosure vspec)) && length (verifiedStanzaOf vspec) == length (gateSubjects spec)), [("closure.stanzas", Text.intercalate "," (Set.toList (verifiedClosure vspec))), ("subjects.mapped", showText (Map.size (verifiedStanzaOf vspec))), ("subjects.declared", showText (length (gateSubjects spec)))])
-      Challenge -> (verdictOf (if seed then seedOk else binaryGreen && spineGreen), [("challenge.nonce", nonce), ("challenge.kind", if seed then "pure predicate judged by the independent driver" else "runner-perturbed input"), ("challenge.binary", maybe "absent" (\o -> Text.pack (show (binaryNonceRecovered o))) binary), ("challenge.spine", maybe "absent" (\o -> Text.pack (show (spineDigestsEqual o))) spine)] <> maybe [] binaryEvidence binary)
+      Challenge -> (verdictOf (if seed then seedOk else null (challengeFailures spec binary spine ledger)), [("challenge.nonce", nonce), ("challenge.kind", if seed then "pure predicate judged by the independent driver" else "runner-perturbed input"), ("challenge.binary", maybe "absent" (\o -> Text.pack (show (binaryNonceRecovered o))) binary), ("challenge.spine", maybe "absent" (\o -> Text.pack (show (spineDigestsEqual o))) spine)] <> maybe [] binaryEvidence binary)
       Observer -> (verdictOf observed, concat [renderObserved ("run." <> showText i) run | (i, run) <- zip [1 :: Int ..] runs] <> nativeEvidence)
       AuthorityBypass -> (verdictOf productShipsNoValidator, [("closure.validator-free", Text.pack (show productShipsNoValidator)), ("closure.product", Text.intercalate "," (Set.toList productClosure)), ("subjects.validator", showText (length (filter isValidatorModule (gateSubjects spec))))])
       Freshness -> (verdictOf fresh, [("source.opening", opening), ("source.closing", closing), ("run-root", Text.pack (runnerRunRoot config))])
@@ -1593,6 +1589,10 @@ capture config spec vspec hygiene digest nonce chain (opening, closing) table (m
       Predecessor -> (verdictOf predecessorGreen, [("predecessor", if runnerPhase config == PhaseIdentity.phaseDomainLowerOrdinal then "genesis" else maybe "absent" id (runnerPredecessorDigest config))])
       Residue -> (verdictOf fresh, [("residue.tracked-unchanged", Text.pack (show fresh)), ("residue.unverified", "later-owned capabilities remain UNVERIFIED by construction")])
       PassCriterion -> (verdictOf (all ((== Green) . rowVerdict) nonPassRows), [("pass-criterion", "qualified-gate-pass")])
+challengeFailures :: GateSpec -> Maybe BinaryOutcome -> Maybe SpineOutcome -> Ledger -> [Text]
+challengeFailures spec binary spine ledger = binaryFailures <> spineFailures where
+  binaryFailures = maybe ["binary outcome missing" | isJust (gateBinaryFact spec)] (\o -> binaryProblems o <> ["binary observations absent" | null (binaryRuns o) || null (binaryNonceRecovered o)] <> ["nonce absent in " <> Text.pack path | (path, False) <- binaryNonceRecovered o]) binary
+  spineFailures = maybe ["spine outcome missing" | isJust (gateSpineFact spec)] (\o -> ["render and apply digests differ" | not (spineDigestsEqual o)] <> ["spine stage missing: " <> stage | stage <- spineStageOrder o, not (any (\(name, verdict, _) -> verdict == "green" && (stage <> ".") `Text.isPrefixOf` name) (ledgerRows ledger))]) spine
 newtype Nonce = Nonce Text deriving (Eq, Show)
 freshNonce :: FilePath -> Text -> IO Nonce
 freshNonce runRoot chain = do
@@ -2252,7 +2252,7 @@ qualifyLegacy identifier repository destination phase cabal compiler source = do
           legacySubject <- observe tree subjectImage (if behavioral then ["--" <> T.unpack (Legacy.renderLegacyAnalyzerKey (Legacy.legacyRequirementAnalyzer required)),work] else [stem <> "-observe", "--input", input])
           unless behavioral (TextIO.writeFile (work </> (stem <> "-output.data")) (runStdout legacySubject))
           runtimeRuns <- if identifier == Legacy.LtdKrn003 then runSolverReintroductions source (work </> "solver-runtime") (Tools.acquisitionPackageTool tools) (Tools.acquisitionCompiler tools) else pure []
-          oracle <- observe tree oracleImage (if behavioral then ["--" <> T.unpack (Legacy.renderLegacyAnalyzerKey (Legacy.legacyRequirementAnalyzer required)),work] else ["--legacy-" <> stem, work, tree])
+          oracle <- observe tree oracleImage (if behavioral then ["--" <> T.unpack (Legacy.renderLegacyAnalyzerKey (Legacy.legacyRequirementAnalyzer required)),work] <> (if identifier `elem` [Legacy.LtdDsl005,Legacy.LtdDsl008] then [cabalPath,Tools.acquisitionCompiler tools] else []) else ["--legacy-" <> stem, work, tree])
           after <- if wire then readScopeImages nativeScope "legacy-after" tree images else readImages tree images; afterPlan <- if wire then readScopePlan nativeScope "legacy-after" tree else pure ByteString.empty; unless (beforePlan == afterPlan) (fail "LegacyQualificationPlanChanged"); when wire (verifyWireGenerated nativeScope tree "wire-legacy-closing" wireOpening)
           pure (preparation <> builds <> [legacySubject] <> runtimeRuns <> [oracle],images,before,legacySubject,runtimeRuns,oracle,after,runStdout oracle,True)
       when behavioral (TextIO.writeFile (work </> (stem <> "-output.data")) (runStdout legacySubject))
@@ -2282,7 +2282,7 @@ data LegacyCollection = LegacyCollected Int Text [LegacyQualification] [LegacyRe
 -- The runner-helper controls the reopened receipt-custody qualification observes beside its cases.
 custodyHelperControls :: [Text]
 custodyHelperControls = ["readiness-survivors", "readiness-ratio", "readiness-offlocus", "rerun-plan", "sync-plan", "meminfo", "df", "admission-progress", "contained"]
-spineLegacy :: [Legacy.LegacyId]; spineLegacy = [Legacy.LtdDsl001, Legacy.LtdDsl002, Legacy.LtdDsl003, Legacy.LtdDsl004, Legacy.LtdDsl009, Legacy.LtdVal005, Legacy.LtdDoc001, Legacy.LtdSrc002, Legacy.LtdSrc003]
+spineLegacy :: [Legacy.LegacyId]; spineLegacy = [Legacy.LtdDsl001, Legacy.LtdDsl002, Legacy.LtdDsl003, Legacy.LtdDsl004, Legacy.LtdDsl005, Legacy.LtdDsl007, Legacy.LtdDsl008, Legacy.LtdDsl009, Legacy.LtdVal005, Legacy.LtdDoc001, Legacy.LtdSrc002, Legacy.LtdSrc003]
 legacyQualificationSupported :: Legacy.LegacyRequirement -> Bool; legacyQualificationSupported requirement = requirement == Legacy.legacyBootstrapSourceRequirement || Legacy.legacyRequirementId requirement `elem` [Legacy.LtdVal001,Legacy.LtdVal002,Legacy.LtdVal003,Legacy.LtdVal004,Legacy.LtdVal006,Legacy.LtdVal009,Legacy.LtdBoot001,Legacy.LtdSrc000,Legacy.LtdSrc008,Legacy.LtdSrc001,Legacy.LtdSrc005,Legacy.LtdSrc006,Legacy.LtdName001,Legacy.LtdMeta001,Legacy.LtdSrc007,Legacy.LtdSrc009,Legacy.LtdKrn001,Legacy.LtdKrn002,Legacy.LtdKrn003] <> spineLegacy
 collectLegacy :: FilePath -> FilePath -> Int -> Maybe FilePath -> Maybe FilePath -> CapturedSource -> IO LegacyCollection
 collectLegacy repository destination phase cabal compiler source = do

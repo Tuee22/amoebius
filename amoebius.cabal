@@ -1721,6 +1721,7 @@ common spine-components
         SpineFake
         SpineLowering
         SpineLegacy
+        SpineExtensionLegacy
         SpineWitness
         SpineSections
         SpineSubstrates

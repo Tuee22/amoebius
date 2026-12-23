@@ -2,7 +2,7 @@
 
 -- Observe the actual pipeline and renderer over shipped operator examples.
 -- Expected inventories and refusal tags belong to the independent oracle.
-module SpineExtensionRuntime (extensionRuntimeSection) where
+module SpineExtensionRuntime (extensionRuntimeSection, inferenceRenderInputs, renderScopeOutcome) where
 
 import Amoebius.Capacity.Provision
 import Amoebius.Capacity.RenderSource (RenderSourceOwner (CapabilityServiceOwner))
@@ -10,7 +10,7 @@ import Amoebius.Dsl.Examples.Extensions (Example (..), exampleNamed)
 import Amoebius.Dsl.Examples.Extensions qualified as Examples
 import Amoebius.Dsl.Examples.Substrates qualified as Substrates
 import Amoebius.Dsl.Decode (decodeRoot)
-import Amoebius.Dsl.Extensions (attestDeployment, scopeAuthorities, contributedSteps)
+import Amoebius.Dsl.Extensions (AttestedDeployment, attestDeployment, scopeAuthorities, contributedSteps)
 import Amoebius.Dsl.Import (freezeText)
 import Amoebius.Dsl.Lower
 import Amoebius.Dsl.Pipeline (PipelineError (ExtensionChainFailed), renderPipelineError, applyToDirectory, compileToDirectory)
@@ -21,7 +21,7 @@ import Amoebius.Extension.Linked qualified as Linked
 import Amoebius.Extension.Monitoring qualified as Monitoring
 import Amoebius.Test.ScopeFixture (fixtureIdentityText)
 import Amoebius.Manifest (renderAll)
-import Amoebius.Manifest.Render (renderRefusalTag)
+import Amoebius.Manifest.Render (ScopeAuthorities, renderRefusalTag)
 import Control.Exception (SomeException, evaluate, try)
 import Data.Map.Strict qualified as Map
 import Data.Text (Text)
@@ -44,25 +44,14 @@ extensionRuntimeSection directory = do
     [("cpu-amd64", "infernix-linked"), ("cpu-arm64", "attested-scope"),
      ("cuda-amd64", "cuda-on-cuda-sibling"), ("cuda-arm64", "cuda-arm64-linked"),
      ("mixed", "mixed-inference-runtimes")]
-  example <- getExample "infernix-linked"
-  frozen <- freezeText directory (exampleText example) >>= checked
-  root <- checked (decodeRoot frozen)
-  lowered <- checked (lowerDeployment root)
-  planned <- checked (planInfrastructure (loweredSupply lowered) (loweredDeployment lowered))
-  observation <- checked (observationFromPlanningResult planned)
-  context <- checked (mkProvisionContext deploymentLabel provisionGeneration provisionPolicy emptyPriorProvisionCatalog observation)
-  provisioned <- checked (provisionWithEngineOfferings
-    (fakeEngineOfferings (loweredTopology lowered) (loweredDeployment lowered)) context
-    (loweredTopology lowered) (loweredDeployment lowered))
-  attested <- checked (attestDeployment lowered)
+  (lowered, provisioned, attested) <- inferenceRenderInputs directory
   rendered <- checked (renderAll (scopeAuthorities attested) provisioned)
   steps <- checked (contributedSteps attested rendered)
   Text.writeFile (directory </> "chain-stage-controls.tsv") ("legal\taccepted:" <> Text.pack (show (length steps)) <> "\n" <>
     "missing-provider-objects\t" <> either (renderPipelineError . ExtensionChainFailed)
       (\values -> "accepted:" <> Text.pack (show (length values)) <> "\n") (contributedSteps attested []))
   let authorities = scopeAuthorities attested
-      outcome = either renderRefusalTag (\objects -> "accepted:" <> Text.pack (show (length objects)))
-      render values = outcome (renderAll values provisioned)
+      render = renderScopeOutcome provisioned
   Text.writeFile (directory </> "scope-controls.tsv") (Text.unlines
     ["attested\t" <> render authorities,
      "missing-authorities\t" <> render Map.empty,
@@ -150,7 +139,31 @@ extensionRuntimeSection directory = do
     _ <- compileToDirectory input (output </> "compiled")
     _ <- applyToDirectory False image input (output </> "applied")
     pure ()
-  getExample name = maybe (fail ("missing shipped example " <> Text.unpack name)) pure (exampleNamed name)
-  checked :: Show problem => Either problem value -> IO value
-  checked = either (fail . show) pure
   renderRows = Text.unlines . map (\(name, value) -> name <> "\t" <> value)
+
+inferenceRenderInputs :: FilePath -> IO (Lowered, ProvisionedSpec, AttestedDeployment)
+inferenceRenderInputs directory = do
+  example <- getExample "infernix-linked"
+  frozen <- freezeText directory (exampleText example) >>= checked
+  root <- checked (decodeRoot frozen)
+  lowered <- checked (lowerDeployment root)
+  let topology = loweredTopology lowered
+      deployment = loweredDeployment lowered
+  planned <- checked (planInfrastructure (loweredSupply lowered) deployment)
+  observation <- checked (observationFromPlanningResult planned)
+  context <- checked (mkProvisionContext deploymentLabel provisionGeneration provisionPolicy emptyPriorProvisionCatalog observation)
+  provisioned <- checked (provisionWithEngineOfferings
+    (fakeEngineOfferings topology deployment) context topology deployment)
+  attested <- checked (attestDeployment lowered)
+  pure (lowered, provisioned, attested)
+
+renderScopeOutcome :: ProvisionedSpec -> ScopeAuthorities -> Text
+renderScopeOutcome provisioned authorities =
+  either renderRefusalTag (\objects -> "accepted:" <> Text.pack (show (length objects)))
+    (renderAll authorities provisioned)
+
+getExample :: Text -> IO Example
+getExample name = maybe (fail ("missing shipped example " <> Text.unpack name)) pure (exampleNamed name)
+
+checked :: Show problem => Either problem value -> IO value
+checked = either (fail . show) pure

@@ -371,7 +371,7 @@ expectedLegacy =
   ]
 
 expectedDecisions :: [Text]
-expectedDecisions = ["DL-0001", "DL-0002", "DL-0003", "DL-0004", "DL-0005", "DL-0006", "DL-0007", "DL-0008", "DL-0009", "DL-0010", "DL-0011", "DL-0012", "DL-0013", "DL-0014", "DL-0015", "DL-0016", "DL-0017", "DL-0018", "DL-0019", "DL-0020", "DL-0021", "DL-0022", "DL-0023", "DL-0024", "DL-0025", "DL-0026", "DL-0027", "DL-0028", "DL-0029", "DL-0030", "DL-0031", "DL-0032", "DL-0033", "DL-0034", "DL-0035", "DL-0036", "DL-0037", "DL-0038", "DL-0039", "DL-0040", "DL-0041", "DL-0042", "DL-0043", "DL-0044", "DL-0045", "DL-0046", "DL-0047", "DL-0048", "DL-0049", "DL-0050", "DL-0051", "DL-0052", "DL-0053", "DL-0054", "DL-0055", "DL-0056", "DL-0057", "DL-0058", "DL-0059", "DL-0060", "DL-0061", "DL-0062", "DL-0063", "DL-0064", "DL-0065", "DL-0066", "DL-0067", "DL-0068", "DL-0069", "DL-0070"]
+expectedDecisions = ["DL-0001", "DL-0002", "DL-0003", "DL-0004", "DL-0005", "DL-0006", "DL-0007", "DL-0008", "DL-0009", "DL-0010", "DL-0011", "DL-0012", "DL-0013", "DL-0014", "DL-0015", "DL-0016", "DL-0017", "DL-0018", "DL-0019", "DL-0020", "DL-0021", "DL-0022", "DL-0023", "DL-0024", "DL-0025", "DL-0026", "DL-0027", "DL-0028", "DL-0029", "DL-0030", "DL-0031", "DL-0032", "DL-0033", "DL-0034", "DL-0035", "DL-0036", "DL-0037", "DL-0038", "DL-0039", "DL-0040", "DL-0041", "DL-0042", "DL-0043", "DL-0044", "DL-0045", "DL-0046", "DL-0047", "DL-0048", "DL-0049", "DL-0050", "DL-0051", "DL-0052", "DL-0053", "DL-0054", "DL-0055", "DL-0056", "DL-0057", "DL-0058", "DL-0059", "DL-0060", "DL-0061", "DL-0062", "DL-0063", "DL-0064", "DL-0065", "DL-0066", "DL-0067", "DL-0068", "DL-0069", "DL-0070", "DL-0071"]
 
 expectedFrozenAmendments :: [(Text, Text)]
 expectedFrozenAmendments =
@@ -379,7 +379,7 @@ expectedFrozenAmendments =
   , ("DEVELOPMENT_PLAN/development_plan_gate_integrity.md", "DL-0052")
   , ("DEVELOPMENT_PLAN/development_plan_phase_model.md", "DL-0052")
   , ("DEVELOPMENT_PLAN/development_plan_standards.md", "DL-0052")
-  , ("DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md", "DL-0068")
+  , ("DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md", "DL-0071")
   , ("documents/documentation_standards.md", "DL-0047")
   , ("documents/engineering/README.md", "DL-0052")
   , ("documents/engineering/app_vs_deployment_doctrine.md", "DL-0053")
@@ -459,7 +459,7 @@ expectedFrozenAmendmentDigests =
   , ("DEVELOPMENT_PLAN/development_plan_gate_integrity.md", "7f4d8acf3ee10d61abc61195c8e0b2f284cfeedc73bf2dce021d6e9b1bcd14b3")
   , ("DEVELOPMENT_PLAN/development_plan_phase_model.md", "5b0f960f8a7a684195e335a5e46b2a0ecf41ec18a23c41c3bcedd166d83297cb")
   , ("DEVELOPMENT_PLAN/development_plan_standards.md", "2aa02cd63cf474cf8820b8b103d5d7f553ee544bac0b4ff6c20246c6cb71d7a4")
-  , ("DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md", "9db7deb26974e7ca1e6ba60e1d4bc009074e77c7e105deb5c24e7d5148c3d56e")
+  , ("DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md", "ba8d0f476b9504686df3d6b668057bf92da2ff9c163ed9dffb738d988b7408a6")
   , ("documents/documentation_standards.md", "895dec75ab230dc3e60759479dbfb78b812c184d934df79dacbee32d30a78ed7")
   , ("documents/engineering/README.md", "698c7a2e4aaeeccc0a0e8d0893071842d40fc50e68c5eeb3bc31917eaf71c7da")
   , ("documents/engineering/app_vs_deployment_doctrine.md", "e6b32e6f71f16338c4132458bd610ba849a755146b009e79479ee856da6fcb06")

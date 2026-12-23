@@ -35,7 +35,7 @@ extensions, child clusters, or the UI language, which the later slice phases own
 ## Phase Status
 
 ✅ Done.
-**Receipt**: c7695b2329b32bf28f7c4dbde7b701356a1968bc9ec255287f3a8f69ccfc4c42
+**Receipt**: 6dcc1db4418b6cbe9f7db1a5ece8cfbf00ae0ccadc4b32346a0979ac00bfe374
 
 The earlier certification was revoked when the inherited legacy evidence join was missing. The first
 complete run after reopening found missing shipped-binary wire observations and zero attributed kills.

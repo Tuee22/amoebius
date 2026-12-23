@@ -42,7 +42,7 @@ belong to this phase's predecessor, [Phase 0](phase_00_documentation_suite.md).
 ## Phase Status
 
 ✅ Done.
-**Receipt**: ccf47f4e3cbab79946b49713390d7ccb2f99c315d9133bd897aa876987bb4545
+**Receipt**: c72a1421ce44bf705a600ed194cb4540d3c9189fb141b6ad2f1284f178afde9c
 
 **Reopening on 2026-11-27 — DL-0045.**
 [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)

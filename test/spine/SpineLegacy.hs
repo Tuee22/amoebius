@@ -9,6 +9,7 @@ module SpineLegacy (fakeWirePlugin, legacySection) where
 import SpineRecipeControls (recipeLegacyPairs)
 import SpineSubstrates (substrateLegacyPairs)
 import SpineWitness (witnessRenderingSection)
+import SpineExtensionLegacy (linkedExtensionsSection, extensionAstSection', attestedScopeSection)
 import Amoebius.Dsl.Decode (decodeFrozen, decodeRefusalTag, decodeRoot)
 import Amoebius.Dsl.Encode (encodeRoot)
 import Amoebius.Dsl.Examples.Capacity (Example (..), corpus, renderExampleFiles)
@@ -48,6 +49,9 @@ legacySection analyzer suite = case analyzer of
   "semantic-inputs" -> semanticInputs suite
   "witness-rendering" -> witnessRenderingSection suite
   "substrate-recipes" -> substrateRecipes suite
+  "linked-extensions" -> linkedExtensionsSection suite
+  "extension-ast" -> extensionAstSection' suite
+  "attested-scope" -> attestedScopeSection suite
   _ -> pure ()
 
 tabs :: [Text] -> Text

@@ -74,6 +74,7 @@ binaryRuntimeRows :: FilePath -> IO [Row]
 binaryRuntimeRows suite = do
   input <- readText (suite </> "binary/input/root.dhall")
   frozen <- readText (suite </> "binary/compiled/frozen.dhall")
+  attestations <- readTable (suite </> "binary/compiled/scope.tsv")
   let nonce = do
         root <- input >>= normal
         app <- listAt "rootApps" root >>= one
@@ -85,10 +86,28 @@ binaryRuntimeRows suite = do
     Nothing -> pure [check "binary.extensions.input" False "missing or invalid challenged input"]
     Just value -> do
       rows <- runtimeView "binary.extensions" value (suite </> "binary/compiled") (suite </> "binary/applied")
+      let chainRows = ["workflow.binary.extensions.chain", "workflow.binary.extensions.manifest-order",
+                       "workflow.binary.extensions.consumed"]
+          extensionChain = all (\name -> [rowGreen row | row <- rows, rowNamed row == name] == [True]) chainRows
       pure ([check "binary.extensions.input-contract" ((input >>= extensionChallenge) == Just value)
                 "the input differs from the independent four-need CPU challenge",
              check "binary.extensions.freeze-equivalent" ((input >>= normal) /= Nothing && (input >>= normal) == (frozen >>= normal))
-                "the frozen program differs from the submitted input"] <> rows)
+                "the frozen program differs from the submitted input",
+             expectEqual "attest.binary.extensions" (challengedAttestations value) attestations,
+             check "extension-chain.binary.extensions" extensionChain
+                "the challenged chain is missing an exact contributed workflow, step, or manifest-order observation"] <> rows)
+
+challengedAttestations :: Text -> [[Text]]
+challengedAttestations nonce =
+  [ ["scope." <> need <> "." <> fieldName, observed]
+  | (name, issuer) <- [("assets", "core/ObjectStore"), ("engine", "extension/infernix"),
+                       ("events", "core/MessageBus"), ("images", "core/Registry")]
+  , let need = name <> "-" <> nonce
+  , (fieldName, observed) <- [("issuer", issuer), ("application", app), ("need", need),
+                             ("scope-label", attestedScopeLabel issuer app need)]
+  ]
+ where
+  app = "notes-" <> nonce
 
 extensionChallenge :: Text -> Maybe Text
 extensionChallenge source = do

@@ -38,7 +38,7 @@ slice phases own in order. Its predecessor is [Phase 2](phase_02_repository_layo
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 44941bb04e08e5039cc1f6d7f34d14bd4f9dce8ebd9a7b8aeb1da3258545d992
+**Receipt**: 7a82adb03902f594d7c53abf77c71de2ed00ac02387c17eb02fff194c73ef2aa
 
 **Reset note — DL-0045.** The receipt-bearing reset that
 [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)

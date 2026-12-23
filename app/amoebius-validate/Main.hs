@@ -95,7 +95,7 @@ usage =
   , "  doc-check | doc-negatives [--out DIR] the documentation checker and its rendered negatives"
   , "  authority-observe --input PATH        collect source-bound native observations; mint nothing"
   , "  legacy-audit --phase NN              print untrusted reports and prequalification refusals; mint nothing"
-  , "  legacy-qualify --phase NN [--analyzer kernel|mutation|solver|bootstrap|correspondence|custody|status|authority|fresh|admission|probe-source|vendor-source|test-source|tool-source|pulumi-source|runtime-identity|ignore-context|source-graph|bootstrap-source|wire-schema|matrix-iteration|witness-rendering|substrate-recipes] [--out DIR] mint no phase evidence"
+  , "  legacy-qualify --phase NN [--analyzer kernel|mutation|solver|bootstrap|correspondence|custody|status|authority|fresh|admission|probe-source|vendor-source|test-source|tool-source|pulumi-source|runtime-identity|ignore-context|source-graph|bootstrap-source|wire-schema|matrix-iteration|witness-rendering|substrate-recipes|linked-extensions|extension-ast|attested-scope] [--out DIR] mint no phase evidence"
   , "  spec phase NN                         print the registered specification's rendering (the gate-spec block)"
   ]
 
@@ -139,6 +139,9 @@ legacyQualifyDiagnostic config phase analyzer output = do
     "matrix-iteration" -> pure (qualifyLegacy Legacy.LtdVal009)
     "witness-rendering" -> pure (qualifyLegacy Legacy.LtdDsl003)
     "substrate-recipes" -> pure (qualifyLegacy Legacy.LtdDsl004)
+    "linked-extensions" -> pure (qualifyLegacy Legacy.LtdDsl005)
+    "extension-ast" -> pure (qualifyLegacy Legacy.LtdDsl007)
+    "attested-scope" -> pure (qualifyLegacy Legacy.LtdDsl008)
     _ -> TextIO.putStrLn "LegacyQualificationAnalyzerUnknown" >> exitFailure
   result <- qualify (custodyRoot config) output phase (custodyCabal config) (custodyCompiler config) source
   case result of

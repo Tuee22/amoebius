@@ -1670,9 +1670,9 @@ inventoryChecks rows =
   bootstrap = [fields | ("legacy-bootstrap" : fields) <- rows]
   supported = [fields | ("legacy-supported" : fields) <- rows]
   qualified = ["LTD-VAL-001","LTD-VAL-002","LTD-VAL-003","LTD-VAL-004","LTD-VAL-006","LTD-VAL-009","LTD-KRN-001","LTD-KRN-002","LTD-KRN-003","LTD-BOOT-001","LTD-SRC-000","LTD-SRC-008","LTD-SRC-001","LTD-SRC-005","LTD-SRC-006","LTD-NAME-001","LTD-META-001","LTD-SRC-007","LTD-SRC-009"
-    ,"LTD-DSL-001","LTD-DSL-002","LTD-DSL-003","LTD-DSL-004","LTD-DSL-009","LTD-VAL-005","LTD-DOC-001","LTD-SRC-002","LTD-SRC-003"]
+    ,"LTD-DSL-001","LTD-DSL-002","LTD-DSL-003","LTD-DSL-004","LTD-DSL-005","LTD-DSL-007","LTD-DSL-008","LTD-DSL-009","LTD-VAL-005","LTD-DOC-001","LTD-SRC-002","LTD-SRC-003"]
   expected = [(identifier, [owner, if identifier `elem` retired then "retired" else "active", "snapshot", analyzer, cases]) | (identifier, owner, analyzer, cases) <- obligations]
-  retired = ["LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003", "LTD-BOOT-001", "LTD-SRC-007", "LTD-SRC-009", "LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001", "LTD-SRC-002", "LTD-SRC-003", "LTD-VAL-005", "LTD-DOC-001", "LTD-DSL-001", "LTD-DSL-002", "LTD-DSL-003", "LTD-DSL-009"]
+  retired = ["LTD-VAL-001", "LTD-VAL-002", "LTD-VAL-003", "LTD-VAL-004", "LTD-VAL-006", "LTD-VAL-009", "LTD-KRN-001", "LTD-KRN-002", "LTD-KRN-003", "LTD-BOOT-001", "LTD-SRC-007", "LTD-SRC-009", "LTD-SRC-000", "LTD-SRC-001", "LTD-SRC-005", "LTD-SRC-006", "LTD-SRC-008", "LTD-META-001", "LTD-NAME-001", "LTD-SRC-002", "LTD-SRC-003", "LTD-VAL-005", "LTD-DOC-001", "LTD-DSL-001", "LTD-DSL-002", "LTD-DSL-003", "LTD-DSL-004", "LTD-DSL-009"]
   obligations =
     [ ("LTD-SRC-000", "repository_layout_conformance", "source-graph", "path-omitted,mode-changed,bytes-changed,foreign-behavior-disguised,effect-unattributed")
     , ("LTD-SRC-001", "repository_layout_conformance", "tool-source", "tracked-python-gate,renamed-tool-root")

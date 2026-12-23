@@ -1482,8 +1482,8 @@ legacyRows output = do
       initialized <- observe root "git" ["init", "--quiet"]
       unless (runExit initialized == ExitSuccess) (fail "qualification source fixture initialization failed")
       source <- captureSource root >>= either (fail . Text.unpack) pure
-      owner <- maybe (fail "unsupported analyzer has no owner") pure (Legacy.legacyOwnerOrdinal Legacy.LtdDsl005)
-      refused <- Analyzers.qualifyLegacy Legacy.LtdDsl005 "." unsupported owner Nothing Nothing source
+      owner <- maybe (fail "unsupported analyzer has no owner") pure (Legacy.legacyOwnerOrdinal Legacy.LtdDsl006)
+      refused <- Analyzers.qualifyLegacy Legacy.LtdDsl006 "." unsupported owner Nothing Nothing source
       unsupportedCreated <- doesPathExist unsupported
       rows <- mapM (\(name, enabled, candidateOrdinal) -> do
         let runRoot = root </> ".build" </> "runs" </> Text.unpack name

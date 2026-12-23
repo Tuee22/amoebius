@@ -6,7 +6,7 @@
 -- message. Nothing here is tracked.
 module DslTwins
   ( twinRows, twinRowsWithCabal
-  , Diagnostic (..), compileWithLibraries
+  , Diagnostic (..), compileUsing, compileWithOptions, compileWithLibraries
   ) where
 
 import Control.Exception (SomeException, try)
@@ -76,14 +76,17 @@ compileWithLibraries :: [Text] -> Maybe FilePath -> FilePath -> FilePath -> Text
 compileWithLibraries = compileUsing Nothing
 
 compileUsing :: Maybe FilePath -> [Text] -> Maybe FilePath -> FilePath -> FilePath -> Text -> Text -> IO (Maybe (ExitCode, [Diagnostic]))
-compileUsing cabal libraries compiler buildDirectory directory name source = do
+compileUsing cabal = compileWithOptions cabal []
+
+compileWithOptions :: Maybe FilePath -> [String] -> [Text] -> Maybe FilePath -> FilePath -> FilePath -> Text -> Text -> IO (Maybe (ExitCode, [Diagnostic]))
+compileWithOptions cabal options libraries compiler buildDirectory directory name source = do
   let path = directory </> Text.unpack name <> ".hs"
   createDirectoryIfMissing True (directory </> Text.unpack name <> "-out")
   writeFile path (Text.unpack source)
   packageIds <- acquiredPackageIds libraries (buildDirectory </> "cache" </> "plan.json")
   let compilerOptions = maybe [] (\executable -> ["--with-compiler=" <> executable]) compiler
       compilerExecutable = maybe "ghc" id compiler
-      arguments ids = ["exec", "--jobs=1", "--builddir=" <> buildDirectory] <> compilerOptions <> ["--", compilerExecutable, "-j1", "-fdiagnostics-as-json", "-fno-code", "-fforce-recomp", "-XGHC2024"] <> concatMap (\identity -> ["-package-id", identity]) ids <> ["-outputdir", directory </> Text.unpack name <> "-out", path]
+      arguments ids = ["exec", "--jobs=1", "--builddir=" <> buildDirectory] <> compilerOptions <> ["--", compilerExecutable, "-j1", "-fdiagnostics-as-json", "-fno-code", "-fforce-recomp", "-XGHC2024"] <> options <> concatMap (\identity -> ["-package-id", identity]) ids <> ["-outputdir", directory </> Text.unpack name <> "-out", path]
   outcome <- try (case packageIds of
     Left problem -> fail (Text.unpack problem)
     Right ids -> readProcessWithExitCode (maybe "cabal" id cabal) (arguments ids) "") :: IO (Either SomeException (ExitCode, String, String))

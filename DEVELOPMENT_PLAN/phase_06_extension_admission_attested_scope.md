@@ -137,6 +137,26 @@ previous reset defect. The verifier published a durable nongate reset event, reo
 affected phase and blocked its successors. Its eight-file status patch preserved all other document
 content. The full owner-analyzer and source-bound evidence path remains unfinished.
 
+The December 19 acceptance run reproduced Phases 0–5 and passed the Phase 6 mutation matrix.
+It reported failures in the Challenge and Legacy closure rows and issued no Phase 6 receipt.
+The repairs add independent observations of challenged attestations and the extension chain and restore inheritance
+of Phase 5's substrate and recipe qualification. The Phase 6 legacy cases now exercise the same
+inference need with and without the linked catalog, native compile refusals, and the renderer's
+refusal of a missing scope. The warm `clean` diagnostic reported green for the repaired challenge.
+[DL-0071](../documents/decision_log.md#dl-0071--the-reproduced-phase-5-pass-retires-the-substrate-and-recipe-binding)
+records the Phase-5 retirement required for inheritance. The three Phase-6 legacy diagnostics passed
+42 independent rows. The calculus-removal pair uses the selected package databases with explicit
+package exposure. With the workflow calculus hidden, the same consumer source fails at both workflow
+imports. The unreached-unit diagnostic reported `ready-for-gate`. Acceptance preflight returned
+`PredecessorNotReproduced` for Phases 0–5 under the updated verifier. Replay of that prefix is required
+before the full Phase-6 gate can start.
+
+The first replay stopped at Phase 0. The nested authority and solver checks resolved GHC 9.14.1
+through `PATH`, and the solver's Cabal invocation refused its incompatible `base` version. With
+`PATH` selecting the same GHC 9.12.4 installation as the verifier, the focused authority and solver
+qualifications passed 355 and 27 oracle rows respectively. The documentation check reported zero
+findings, and all nine documentation negatives produced their expected findings.
+
 ## Phase Summary
 
 Phase 6 makes infernix one `ExtensionSpec` record linked into the shipped binary
@@ -394,11 +414,9 @@ until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
-The runtime and scope oracle rows, generic source-sibling rebuild boundary, extended oracle and guarded
-build transport are implemented. The source delta was promoted with status and archive bytes preserved.
-Completion requires the authenticated legacy analyzer repair, then separate complete gates and mechanical
-acceptance for every numerical predecessor at the final source. Only then may the complete
-`accept --phase 06` run; the component observations above supply no phase receipt.
+The linked-extensions, extension AST, and attested-scope diagnostics are green. The verifier must
+reproduce the accepted predecessor chain and run the complete `accept --phase 06` gate before it
+can record this phase's receipt.
 
 ## Documentation Requirements
 

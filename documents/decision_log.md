@@ -721,6 +721,15 @@ reservation of publication to the human.
 **Replaces**: N/A
 **Replaced by**: N/A
 
+### DL-0071 — The reproduced Phase-5 pass retires the substrate and recipe binding
+
+**Date**: 2026-12-19
+**Decision**: The [reproduced Phase-5 receipt](../validation-records/generation-968f711955298217/receipts/phase-05-0dcffd61620a320be7413da4ee220d82436d3ce7af3794119b8e376711109260-80d8bc1248c7dd6cd7332ebd04be2720a5115d82b23700129ae11c4ddcbf93ab/receipt.tsv) carries the complete owning qualification for `LTD-DSL-004`. Record its Retired state in Haskell and remove its active reader row. Retain the analyzer, its six canonical case pairs and the exact-source predecessor join. Reconcile the Phase-5 plan with the recorded result. The lifecycle and governance changes require numerical replay before the next integrated gate. Image execution and publication retain their existing owners.
+**Rejected alternatives**: Keeping the binding Active leaves Phase 6 with an unrecorded lifecycle transition. Dropping the analyzer or its cases discards the required inherited qualification.
+**Affected documents**: `DEVELOPMENT_PLAN/legacy_tracking_for_deletion.md`, `DEVELOPMENT_PLAN/phase_05_substrates_lanes_image_recipe.md`
+**Replaces**: N/A
+**Replaced by**: N/A
+
 ## 3. Errata register
 
 Each erratum names the passage corrected and the entry that decided the correction. The corrected passage

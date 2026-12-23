@@ -3,24 +3,30 @@
 -- | The independent judge of the typed-spine legacy bindings. It reads the observation table
 -- the shipped suite wrote, compares every row with a literal typed here, and recounts the
 -- shipped tree itself for the source-scan bindings. It imports no product module.
-module DslLegacy (legacyRows, legacyKeys) where
+module DslLegacy (attestedScopeRows, linkedExtensionsRows, legacyRows, legacyKeys) where
 
 import Control.Exception (SomeException, try)
 import Control.Monad (forM)
+import Data.Aeson (eitherDecodeStrict', withObject, (.:))
+import Data.Aeson.Types (parseEither)
 import Data.ByteString qualified as ByteString
 import Data.List (intercalate, isSuffixOf, sort)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Text.Encoding qualified as Encoding
 import DslParse (Row (..), check)
+import DslTables (sentinel)
+import DslTwins (Diagnostic (..), compileUsing, compileWithOptions)
 import DslWireSchema (expectedWireSchema)
 import DslWireDescriptor (descriptorMatchesLedgerNumber, requestMatchesLedgerNumber, pluginResponseMatchesGenerated)
 import System.Directory (doesDirectoryExist, doesPathExist, getCurrentDirectory, listDirectory)
+import System.Exit (ExitCode (ExitSuccess, ExitFailure))
 import System.FilePath (splitDirectories, (</>))
+import System.Process (readProcessWithExitCode)
 
 -- | The analyzer keys this judge owns.
 legacyKeys :: [Text]
-legacyKeys = ["dhall-source", "wire-schema", "endpoint-consumption", "typed-root", "spine-handoffs", "semantic-inputs", "witness-rendering", "substrate-recipes"]
+legacyKeys = ["dhall-source", "wire-schema", "endpoint-consumption", "typed-root", "spine-handoffs", "semantic-inputs", "witness-rendering", "substrate-recipes", "extension-ast"]
 
 -- | Every (case, role, expected value) of one analyzer, typed from the binding's contract.
 expected :: Text -> [(Text, Text, Text)]
@@ -58,7 +64,30 @@ expected key = case key of
     , ("architecture-mismatch", "positive", "build --file recipe.Dockerfile --tag amoebius-base-cpu-amd64 --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg TARGETARCH=amd64 context")
     , ("architecture-mismatch", "negative", "BuildArchitectureMismatch amd64 arm64")
     ]
+  "linked-extensions" ->
+    [ ("unlinked-extension", "positive", "extension/infernix" <> inferenceBinding)
+    , ("unlinked-extension", "negative", "UnboundCapability" <> inferenceBinding <> ":InferenceEngine") ]
+  "extension-ast" ->
+    concat [ [(name, "positive", "accepted"), (name, "negative", refusal)]
+    | (name, refusal) <-
+      [ ("qualified-forbidden-name", located 3 8 "RawIO" "identifier")
+      , ("forbidden-reexport", located 1 18 "UnsafeOperation" "module-reexport")
+      , ("template-haskell-splice", located 3 9 "TemplateHaskell" "splice-expression")
+      , ("cpp-definition", located 1 14 "UnsafeOperation" "language-pragma")
+      , ("foreign-import", located 3 1 "ForeignCall" "foreign-declaration")
+      , ("string-built-name", Text.intercalate "|" [located 3 1 "UnsanctionedImport" "import-declaration", located 4 8 "TemplateHaskell" "splice-expression", located 4 10 "UnsanctionedImport" "identifier", located 4 18 "UnsafeOperation" "identifier"])
+      , ("comment-split-token", located 2 19 "RawIO" "type-variable")
+      , ("raw-io", Text.intercalate "|" [located 2 1 "RawIO" "name-reference", located 3 8 "RawIO" "identifier"])
+      , ("unsafe-call", located 3 8 "UnsafeOperation" "identifier")
+      , ("orphan-instance", located 3 1 "OrphanInstance" "instance-declaration")
+      , ("unsanctioned-import", located 2 1 "UnsanctionedImport" "import-declaration") ] ]
+  "attested-scope" ->
+    [ ("foreign-tenant-reentry", "positive", "accepted:payload"), ("foreign-tenant-reentry", "negative", "ReentryTenantMismatch")
+    , ("missing-scope-label", "positive", "accepted:22"), ("missing-scope-label", "negative", "UnattestedScope") ]
   _ -> []
+ where
+  inferenceBinding = ":notes-" <> sentinel <> ":engine-" <> sentinel
+  located line column kind node = Text.intercalate ":" ["Contribution.hs", Text.pack (show (line :: Int)), Text.pack (show (column :: Int)), kind, node]
 
 readText :: FilePath -> IO (Maybe Text)
 readText path = do
@@ -174,6 +203,103 @@ independentChecks key directory = do
           registry body = reads body && any (`Text.isInfixOf` body) ["registry.json", "registry.tsv", "registry.yaml"]
       pure (not (null shipped) && not (any markdown bodies) && not (any registry bodies))
     _ -> pure True
+
+-- These clients are emitted by the suite. Judge the exact refusals using the
+-- selected native compiler and the public scope library from the same build.
+attestedScopeRows :: FilePath -> FilePath -> FilePath -> IO [Row]
+attestedScopeRows directory cabal compiler = do
+  runtime <- legacyRows "attested-scope" directory
+  listing <- try (listDirectory clients) :: IO (Either SomeException [FilePath])
+  types <- concat <$> mapM observe cases
+  let expectedClients = sort [Text.unpack name <> suffix <> ".hs" | (name, _, _, _) <- cases, suffix <- ["-legal", "-illegal"]]
+      complete = either (const False) ((== expectedClients) . sort) listing
+  pure (map (bindDiscovery complete) runtime <> types)
+ where
+  clients = directory </> "scope-clients"
+  cases =
+    [ ("text-minted-scope", 76037, 3, ["withRequestScope", "Amoebius.Scope.Attested"])
+    , ("claimed-identity", 83865, 5, ["Api.Attested", "Api.Claimed", "principalAttestation"])
+    , ("scope-coercion", 18872, 7, ["ScopeAlpha", "ScopeBeta", "coerce"])
+    ]
+  bindDiscovery complete row@(Row name _ _)
+    | name == "attested-scope.discovery" && not complete =
+        check name False "the native scope client inventory is incomplete"
+    | otherwise = row
+  observe (name, code, line, fragments) = do
+    legal <- readText (clients </> Text.unpack name <> "-legal.hs")
+    illegal <- readText (clients </> Text.unpack name <> "-illegal.hs")
+    let output = directory </> "compiler-negative" </> Text.unpack name
+        compile = compileUsing (Just cabal) ["scope-index"] (Just compiler) (".build" </> "dist-native") output
+        prefix = "attested-scope." <> name <> "."
+    admitted <- maybe (pure Nothing) (compile "Legal") legal
+    refused <- maybe (pure Nothing) (compile "Illegal") illegal
+    let positive = case admitted of
+          Just (ExitSuccess, diagnostics) -> all ((/= "Error") . diagnosticSeverity) diagnostics
+          _ -> False
+        negative = case refused of
+          Just (ExitFailure 1, [item]) ->
+            diagnosticSeverity item == "Error" && diagnosticCode item == code
+              && diagnosticLine item == line && diagnosticColumn item == 9
+              && all (`Text.isInfixOf` diagnosticMessage item) fragments
+          _ -> False
+    pure [Row (prefix <> "positive") positive (describeDiagnostics admitted), Row (prefix <> "negative") negative (describeDiagnostics refused)]
+
+-- Compile the shipped consumer twice with identical source and compiler. The
+-- removed dependency must be the only cause of the negative diagnostics.
+linkedExtensionsRows :: FilePath -> FilePath -> FilePath -> IO [Row]
+linkedExtensionsRows directory cabal compiler = do
+  runtime <- legacyRows "linked-extensions" directory
+  source <- readText ("src" </> "extension-calculi" </> "Amoebius" </> "Extension" </> "Calculi.hs")
+  let buildDirectory = ".build" </> "dist-native"
+  databases <- compilerDatabaseFlags cabal compiler buildDirectory
+  let flags = databases <> ["-hide-all-packages", "-package", "base", "-package", "text"]
+      compile libraries name = maybe (pure Nothing)
+        (compileWithOptions (Just cabal) flags libraries (Just compiler) buildDirectory
+          (directory </> "compiler-negative" </> "consumed-calculus") name) source
+  admitted <- compile ("workflow-calculus" : dependencies) "Legal"
+  refused <- compile dependencies "Illegal"
+  let accepted = case admitted of
+        Just (ExitSuccess, diagnostics) -> all ((/= "Error") . diagnosticSeverity) diagnostics
+        _ -> False
+      refusedAtImports = case refused of
+        Just (ExitFailure 1, diagnostics) ->
+          let errors = filter ((== "Error") . diagnosticSeverity) diagnostics
+              matches (line, name) item = diagnosticCode item == 87110 && diagnosticLine item == line
+                && diagnosticColumn item == 1 && name `Text.isInfixOf` diagnosticMessage item
+                && "hidden package" `Text.isInfixOf` diagnosticMessage item
+                && ":workflow-calculus'" `Text.isInfixOf` diagnosticMessage item
+           in length errors == 2 && all (\locus -> any (matches locus) errors)
+                [(21, "Amoebius.Calculus.Workflow.Arm"), (22, "Amoebius.Calculus.Workflow.Run")]
+        _ -> False
+      prefix = "linked-extensions.consumed-calculus-removed."
+  pure (runtime <>
+    [Row (prefix <> "positive") accepted (describeDiagnostics admitted),
+     Row (prefix <> "negative") refusedAtImports (describeDiagnostics refused)])
+ where
+  dependencies =
+    ["artifact-calculus", "budget-calculus", "calculus-composition", "capacity-topology", "evidence-calculus",
+     "extension-config", "extension-declaration", "extension-graph", "lift-calculus", "scope-index", "vocabulary"]
+
+-- Cabal's generated GHC environment can expose workflow-calculus through a
+-- previous target. Use the selected databases with only the case's exposures.
+compilerDatabaseFlags :: FilePath -> FilePath -> FilePath -> IO [String]
+compilerDatabaseFlags cabal compiler buildDirectory = do
+  (status, output, errors) <- readProcessWithExitCode cabal
+    ["path", "--offline", "--jobs=1", "--builddir=" <> buildDirectory,
+     "--with-compiler=" <> compiler, "--output-format=json", "--compiler-info"] ""
+  case status of
+    ExitSuccess -> do
+      (identifier, store) <- either fail pure (eitherDecodeStrict' (Encoding.encodeUtf8 (Text.pack output)) >>= parseEither paths)
+      pure ["-package-env", "-", "-clear-package-db", "-global-package-db",
+            "-package-db", store </> "package.db", "-package-db", buildDirectory </> "packagedb" </> identifier]
+    ExitFailure _ -> fail ("Cabal compiler database query failed: " <> errors)
+ where
+  paths = withObject "Cabal paths" $ \root -> root .: "compiler" >>= withObject "Cabal compiler"
+    (\entry -> (,) <$> entry .: "id" <*> entry .: "store-path")
+
+describeDiagnostics :: Maybe (ExitCode, [Diagnostic]) -> Text
+describeDiagnostics = Text.pack . show . fmap (\(status, items) ->
+  (status, [(diagnosticCode item, diagnosticLine item, diagnosticColumn item) | item <- items]))
 
 -- | The ledger rows for one analyzer and one suite directory.
 legacyRows :: Text -> FilePath -> IO [Row]

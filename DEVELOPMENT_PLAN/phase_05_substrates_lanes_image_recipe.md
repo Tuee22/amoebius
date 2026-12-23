@@ -36,12 +36,12 @@ publishing an image; publication is owed by Phase 16. Its predecessor is
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 1c1d3bee8d10bf9099401a0b51f06ad3c74225906553efeb639f72a7be1f16ac
+**Receipt**: 0dcffd61620a320be7413da4ee220d82436d3ce7af3794119b8e376711109260
 
-The verifier revoked the selected receipt and reopened the documentation gate after finding the missing
-inherited legacy analyzer/evidence join. Earlier runs observed native constructor and factory refusals,
-mutation kills and nonce-bearing compiled/fake-applied bytes. Those immutable observations do not
-establish a current complete gate pass or close `LTD-DSL-004`. Fresh numerical qualification is required.
+An earlier verifier revoked the prior receipt after finding a missing inherited legacy qualification.
+The complete numerical replay reproduced this phase and published the receipt above. The replay retained
+the independent checks for native constructor and factory refusals, generated mutants, and the nonce in
+the compiled and fake-applied bytes.
 
 The implementation consolidates natural architecture, lane offers, and Linux frame in one private
 `SubstrateProfile`. Lowering and host policy consume that catalog. The independent oracle covers the complete
@@ -55,9 +55,9 @@ Linux bootstrap directory, compiler byte pin, hardware discovery, or particular 
 
 The [Phase 4](phase_04_witness_manifests_capacity_storage.md) acceptance closed witness rendering.
 [DL-0068](../documents/decision_log.md#dl-0068--a-qualified-phase-4-pass-retires-the-witness-rendering-binding)
-records the retirement of that binding and requires replay through Phase 4. This phase now supplies the
-six observed pairs that qualify `LTD-DSL-004`, with an independent expected result for each boundary.
-Image execution and publication retain their later owners.
+records the retirement of that binding. This phase's gate qualified six case pairs for `LTD-DSL-004`.
+[DL-0071](../documents/decision_log.md#dl-0071--the-reproduced-phase-5-pass-retires-the-substrate-and-recipe-binding)
+records its retirement. Image execution and publication retain their later owners.
 
 ## Phase Summary
 
@@ -252,7 +252,7 @@ require each twin to fail at its named locus.
 
 ### Remaining Work
 
-Qualify the quorum, duplicate-host, and taint controls in the current gate, including the legacy pairs.
+The recorded gate qualified the quorum, duplicate-host, and taint controls, including the legacy pairs.
 
 ## Sprint 5.2: Detected and lanes on nodes ✅
 
@@ -282,8 +282,8 @@ constructor to fail at the type.
 
 ### Remaining Work
 
-Qualify supplied-read classification, the profile and frame catalog, derived lanes, and the opaque
-construction boundaries. The Apple example stops at lowering and recipe rendering.
+The recorded gate covered supplied-read classification, the profile and frame catalog, derived lanes,
+and the opaque construction boundaries. The Apple example stops at lowering and recipe rendering.
 
 ## Sprint 5.3: The image recipe rendered from the spec ✅
 
@@ -318,9 +318,8 @@ states that the rendered recipe is not the published one.
 
 ### Remaining Work
 
-Qualify the recipe, catalog, base-channel, and native argument outputs against the independent oracle.
-The legacy pairs cover an unrequired lane, a digest-bearing channel, and a requested architecture that
-differs from the supplied observation. Image execution and publication remain explicit residue.
+The recorded gate checked the recipe, catalog, base-channel, and native argument outputs against the
+independent oracle. Image execution and publication remain explicit residue.
 
 ## Sprint 5.4: The Phase 5 gate specification ✅
 
@@ -349,9 +348,8 @@ until `diagnose` reports `ready-for-gate`.
 
 ### Remaining Work
 
-Run one complete acceptance on the current verifier after reproducing Phase 4. The binary challenge must
-carry the nonce and moved taint through all declared outputs and produce matching compile and fake-apply
-digests.
+The recorded gate carried the nonce and moved taint through the declared outputs and observed matching
+compile and fake-apply digests. The retirement amendment requires replay before the successor gate.
 
 ## Documentation Requirements
 

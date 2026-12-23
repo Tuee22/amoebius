@@ -90,6 +90,8 @@ records the owning Phase-3 pass for `LTD-SRC-002`, `LTD-SRC-003`, `LTD-VAL-005`,
 [DL-0068](../documents/decision_log.md#dl-0068--a-qualified-phase-4-pass-retires-the-witness-rendering-binding)
 records the Phase-4 pass for `LTD-DSL-003` and removes its reader row. The witness-rendering analyzer and
 its paired cases remain compiled and pass to the successor through the predecessor handle.
+[DL-0071](../documents/decision_log.md#dl-0071--the-reproduced-phase-5-pass-retires-the-substrate-and-recipe-binding)
+records the Phase-5 retirement. The substrate and recipe qualification remains part of the predecessor handle.
 
 The canonical-file structural seam checks one regular, non-executable UTF-8 register and absence of the
 forbidden archive basename. Ordinary documentation checks may inspect metadata, headings, links, and the
@@ -207,7 +209,6 @@ owning slice phase.
 
 | ID explained for readers | Historical rationale and retained concern | Owner/replacement explanation for readers | Required closure explained for readers |
 |---|---|---|---|
-| `LTD-DSL-004` | Substrate, lane, engine, capability and resource vocabularies had duplicated definitions and disjoint arms, and quantities were unitless. The explanation remains active under [DL-0031](../documents/decision_log.md#dl-0031--unqualified-validation-claims-remain-obligations) until its qualified owner transition. | **Phase 3** for the vocabulary, **Phase 4** for unit-tagged quantities, **Phase 5** for the supplied substrate profile and recipe. `Amoebius.Vocabulary` owns one definition per axis. | The owning Haskell analyzer must report zero duplicate definitions and independently qualify the exact vocabulary, quorum, host identity, taint, unrequired-lane, digest-bearing-channel and architecture-mismatch refusals; a declaration or historical receipt cannot retire the binding. |
 | `LTD-DSL-005` | The calculi, the scope index, the extension algebra, and the transaction vocabulary were not linked into the shipped binary; only the validator reached them. | **Phase 6.** The extension algebra and the calculi it consumes are inside the closure of `executable amoebius`; parked libraries are decided at Phase 9 under `LTD-LIB-001`. | The package-description closure test proves the modules are linked; an unlinked extension is refused at the exact application with `UnboundCapability`. |
 | `LTD-DSL-006` | `UiSource` was a fixed node-kind catalog with no expression, value, or update arm, and the checked program never reached binding. | **Phase 8.** The expression and update algebra, the typed effect-port catalog, and the program-joined binding exist; plans equal the oracle over every effect arm. | `GuardGap`, `TypeMismatch`, `UnboundPort`, and `RequirementWithoutPort` are refused by name; the approval-threshold example renders on the wire. |
 | `LTD-DSL-007` | The extension source checker was a per-line substring scanner with no production caller. | **Phase 6.** A gate-side checker over the compiler's own parse tree rejects raw IO, FFI, Template Haskell, unsafe calls, orphan instances, and unsanctioned imports by node. | Each verified evasion is refused with its exact reason and span; qualified imports and comments containing forbidden words are accepted. |

@@ -38,7 +38,7 @@ validator that judges every later phase, so nothing product-facing is a Phase-0 
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 11659c5d4e318c98f21dd806317cc2f3e236efbe9bca002d72c28a339afc5600
+**Receipt**: b1c0e91318b6df084b28f168f85084d1ab7a80888c8712f399acc7827a93ed98
 
 **Reopening on 2026-11-27 — DL-0045.**
 [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)

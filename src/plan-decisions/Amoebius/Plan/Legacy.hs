@@ -138,7 +138,7 @@ legacyRequirements = map legacyRequirement allLegacyIds
 legacyRequirement :: LegacyId -> LegacyRequirement
 legacyRequirement identifier =
   let (analyzer, cases) = requiredBinding identifier
-      lifecycle = if identifier `elem` [LtdVal001, LtdVal002, LtdVal003, LtdVal004, LtdVal006, LtdVal009, LtdKrn001, LtdKrn002, LtdKrn003, LtdBoot001, LtdSrc007, LtdSrc009, LtdSrc000, LtdSrc001, LtdSrc005, LtdSrc006, LtdSrc008, LtdMeta001, LtdName001, LtdSrc002, LtdSrc003, LtdVal005, LtdDoc001, LtdDsl001, LtdDsl002, LtdDsl003, LtdDsl009] then LegacyRetired else LegacyActive
+      lifecycle = if identifier `elem` [LtdVal001, LtdVal002, LtdVal003, LtdVal004, LtdVal006, LtdVal009, LtdKrn001, LtdKrn002, LtdKrn003, LtdBoot001, LtdSrc007, LtdSrc009, LtdSrc000, LtdSrc001, LtdSrc005, LtdSrc006, LtdSrc008, LtdMeta001, LtdName001, LtdSrc002, LtdSrc003, LtdVal005, LtdDoc001, LtdDsl001, LtdDsl002, LtdDsl003, LtdDsl004, LtdDsl009] then LegacyRetired else LegacyActive
   in LegacyRequirement identifier lifecycle LegacySnapshot analyzer cases
 
 -- The genesis source check supplies no whole-snapshot zero and cannot retire

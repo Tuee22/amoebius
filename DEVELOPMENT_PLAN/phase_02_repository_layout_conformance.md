@@ -36,7 +36,7 @@ from literals. Its predecessor is [Phase 1](phase_01_toolchain_spike.md).
 ## Phase Status
 
 ✅ Done.
-**Receipt**: 77a026f0297c5fc1dadbdd1356f77504d80fe8eb4a83b03aa392988a42149ffa
+**Receipt**: ae06539367b9ee28b18b5da1fc12103536178987c8cc70f85656e4675aa56f5a
 
 **Reset note — DL-0045.** The receipt-bearing reset that
 [DL-0045](../documents/decision_log.md#dl-0045--phase-0-reopens-for-iteration-custody-and-phase-1-owns-the-bounded-cold-matrix)

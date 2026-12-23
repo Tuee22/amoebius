@@ -1321,7 +1321,8 @@ baseRows =
 
 binaryRows :: [Text]
 binaryRows =
-  [ "bake.runtime.binary.extensions.image.catalog"
+  [ "attest.binary.extensions"
+  , "bake.runtime.binary.extensions.image.catalog"
   , "bake.runtime.binary.extensions.image.files"
   , "bake.runtime.binary.extensions.image.linux-cpu-amd64.built"
   , "bake.runtime.binary.extensions.image.linux-cpu-amd64.host-payload-excluded"
@@ -1337,6 +1338,7 @@ binaryRows =
   , "binary.extensions.source-sibling.source-change"
   , "binary.extensions.source-sibling.unbound-exact-app-need"
   , "build-argv.runtime.binary.extensions.image.arguments"
+  , "extension-chain.binary.extensions"
   , "recipe.runtime.binary.extensions.image.steps"
   , "runtime.binary.extensions.application-endpoints"
   , "runtime.binary.extensions.application-pod"
